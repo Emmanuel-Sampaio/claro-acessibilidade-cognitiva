@@ -5,7 +5,7 @@ description: O que o projeto CLARO entregou, o que a avaliação mostrou, suas l
 
 # Conclusão
 
-**O CLARO cumpriu seu objetivo principal: traduzir a WCAG 2.2 e o W3C COGA num guia em português, organizado por dificuldade, que um time de produto consegue aplicar.** A avaliação analítica mostrou que o checklist funciona como instrumento e que as barreiras cognitivas passam despercebidas pelas ferramentas automáticas. O efeito sobre pessoas reais ainda precisa ser testado.
+**O CLARO cumpriu seu objetivo principal: traduzir a WCAG 2.2 e o W3C COGA num guia em português, organizado por dificuldade, que um time de produto consegue aplicar.** A avaliação analítica — um portal fictício de 7 páginas e 6 tarefas, em duas versões — mostrou que o checklist funciona como instrumento e que as barreiras cognitivas passam despercebidas pelas ferramentas automáticas. O efeito sobre pessoas reais ainda precisa ser testado.
 
 ## O problema de partida
 
@@ -20,15 +20,15 @@ A norma já existia. A prática, não. A WCAG 2.2 deixa grande parte da orienta�
 | **Base normativa organizada**: 46 critérios da WCAG 2.2 ligados à cognição, os 58 padrões do COGA traduzidos e uma matriz que liga tudo | [Normas](normas/index.md) |
 | **Revisão de literatura** com 20 referências comentadas, conferidas na fonte | [Revisão de literatura](literatura.md) |
 | **Checklist de 30 itens**, cada um ligado à norma e à evidência que o sustenta, e **rubrica de 0 a 4** | [Checklist](checklist.md) · [Avaliação](avaliacao.md) |
-| **Avaliação analítica**: a mesma tarefa em duas versões, medida com checklist, rubrica e testes automatizados | [Resultados](resultados.md) |
+| **Avaliação analítica**: portal fictício de clínica com 7 páginas e 6 tarefas, em duas versões, medido com 33 testes automatizados, o checklist e a rubrica | [Resultados](resultados.md) · [Demonstração](demo/index.html) |
 | **Site acessível**, sem violações no axe-core (WCAG 2.2 A/AA) nos temas claro e escuro | Este site |
 
 ## O que a avaliação mostrou
 
-1. **As ferramentas automáticas não bastam.** Na versão original do agendamento, o axe-core apontou 1 problema. O checklist do CLARO apontou 25.
-2. **O checklist separa um serviço com barreiras de um serviço ajustado.** 5 de 30 itens atendidos na versão original, 29 de 30 na ajustada.
+1. **As ferramentas automáticas não bastam.** Nas 7 páginas do portal original, o axe-core só encontrou problemas de contraste. O checklist do CLARO encontrou 29 itens não atendidos, e os testes por tarefa mostraram perda de dados, códigos que expiram, cancelamento sem volta e resultado de exame indicado só por cor.
+2. **O checklist separa um serviço com barreiras de um serviço ajustado — e encontra falhas até no ajustado.** 1 de 30 itens atendidos na versão original, 28 de 30 na ajustada. As 2 falhas da ajustada (nível de leitura não conferido com o público e login sem indicação de etapa) foram encontradas pelo próprio checklist.
 3. **Mudanças simples resolvem barreiras graves.** Guardar o rascunho, tirar o limite de tempo, aceitar o CPF com ou sem pontos e mostrar o valor em reais não exigem tecnologia nova — exigem decisão.
-4. **Parte do checklist pode ser automatizada.** Perda de dados, mudanças sem ação, limites de tempo e permanência das mensagens foram medidos por script.
+4. **Boa parte do checklist pode ser automatizada.** 33 testes por script cobriram perda de dados, limites de tempo, mudanças sem ação, confirmação antes de ações destrutivas, siglas sem explicação e status só por cor.
 
 ## O que a revisão de literatura mostrou
 
@@ -43,9 +43,9 @@ A norma já existia. A prática, não. A WCAG 2.2 deixa grande parte da orienta�
 
 ## Limitações
 
-- A avaliação foi feita por **um único avaliador**, que também construiu as duas versões da demonstração.
+- A avaliação foi feita por **um único avaliador**, que também construiu as duas versões e escreveu os testes.
 - **Nenhuma pessoa usou as versões**: não há dados de tempo, erros, abandono ou carga cognitiva percebida.
-- A demonstração cobre **uma tarefa**, num serviço fictício.
+- A demonstração é um **portal fictício**: a versão original foi montada para reunir barreiras comuns, não copiada de um serviço real.
 - A revisão de literatura é **narrativa**, e há pouca pesquisa brasileira sobre o tema.
 
 ## Trabalho futuro

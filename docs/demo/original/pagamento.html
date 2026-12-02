@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financeiro</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="demo">Demonstração do projeto CLARO · portal fictício · versão <b>original</b> · <a href="../ajustada/pagamento.html">ver versão ajustada</a> · <a href="../index.html">sobre a demonstração</a></p>
+<header>
+  <span>Clínica Exemplo · Portal do Beneficiário</span>
+  <nav><a href="index.html">Início</a><a href="agendar.html">Consultas</a><a href="exame.html">Exames</a><a href="pagamento.html">Financeiro</a><a href="atendimento.html">Atendimento</a></nav>
+</header>
+<main>
+  <h1>Financeiro</h1>
+  <p>Débito em aberto: <b>R$ 150,00</b> — Venc. 15/12</p>
+  <p style="color:#e53935;font-weight:bold">🔥 Oferta de parcelamento expira em <span id="oferta">04:59</span>!</p>
+  <form id="form">
+    <p><label><input type="radio" name="forma" value="vista" style="width:auto"> À vista</label>
+       <label><input type="radio" name="forma" value="12x" style="width:auto"> 12x de R$ 14,90*</label></p>
+    <p class="cinza">*Juros de 2,99% a.m. CET conforme contrato.</p>
+    <button type="submit">Gerar</button>
+  </form>
+  <p id="msg"></p>
+</main>
+<footer>Central de relacionamento: 0800 000 0000.</footer>
+<script>
+  let t = 299;
+  setInterval(() => { t = t > 0 ? t - 1 : 299; oferta.textContent = `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; }, 1000);
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!document.querySelector('input[name=forma]:checked')) { msg.textContent = 'Selecione uma opção.'; return; }
+    msg.textContent = 'Boleto gerado: 23793.38128 60000.000003 00000.000400 1 99990000015000';
+    setTimeout(() => { msg.textContent = ''; }, 3000);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  .captcha { font: italic bold 22px Georgia, serif; letter-spacing: 6px; background: repeating-linear-gradient(45deg,#ddd,#ddd 4px,#f5f5f5 4px,#f5f5f5 8px);
+             padding: 8px 16px; display: inline-block; transform: skew(-12deg) rotate(-3deg); color: #777; user-select: none; }
+</style>
+</head>
+<body>
+<p class="demo">Demonstração do projeto CLARO · portal fictício · versão <b>original</b> · <a href="../ajustada/entrar.html">ver versão ajustada</a> · <a href="../index.html">sobre a demonstração</a></p>
+<header>
+  <span>Clínica Exemplo · Portal do Beneficiário</span>
+  <nav><a href="index.html">Início</a><a href="agendar.html">Consultas</a><a href="exame.html">Exames</a><a href="pagamento.html">Financeiro</a><a href="atendimento.html">Atendimento</a></nav>
+</header>
+<main>
+  <h1>Autenticação</h1>
+  <form id="passo1" novalidate>
+    <p><input id="cpf" placeholder="CPF (000.000.000-00)"></p>
+    <p><input id="senha" type="password" placeholder="Senha" onpaste="return false"></p>
+    <p>Digite os caracteres da imagem: <span class="captcha" aria-hidden="true">x7Kp2</span></p>
+    <p><input id="captcha" placeholder="Caracteres"></p>
+    <button type="submit">OK</button>
+    <p class="erro-geral" id="erro1"></p>
+  </form>
+  <form id="passo2" novalidate hidden>
+    <p>Token enviado via SMS. <span class="timer" id="timer">60</span></p>
+    <p><input id="codigo" placeholder="Token" onpaste="return false"></p>
+    <button type="submit">Validar</button>
+    <p class="erro-geral" id="erro2"></p>
+  </form>
+</main>
+<footer>Esqueceu a senha? Compareça a uma unidade com documento original com foto.</footer>
+<script>
+  document.getElementById('passo1').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = /^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(cpf.value) && senha.value.length >= 4 && captcha.value === 'x7Kp2';
+    if (!ok) { document.getElementById('erro1').textContent = 'Falha na autenticação (cód. 401).'; captcha.value = ''; return; }
+    passo1.hidden = true; passo2.hidden = false;
+    // Código vale 60 s; depois o campo é apagado
+    let t = 60;
+    const id = setInterval(() => {
+      t--; timer.textContent = t;
+      if (t <= 0) { clearInterval(id); codigo.value = ''; document.getElementById('erro2').textContent = 'Token expirado.'; }
+    }, 1000);
+  });
+  document.getElementById('passo2').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (codigo.value === '482913') location.href = 'index.html';
+    else document.getElementById('erro2').textContent = 'Token inválido.';
+  });
+</script>
+</body>
+</html>

@@ -19,7 +19,7 @@ description: Entregáveis do projeto CLARO, como ele terminou na entrega final d
 
 ## Como o projeto terminou
 
-A entrega final foi em **3 de dezembro de 2026**. A auditoria com dois avaliadores e o teste piloto dependiam de outras pessoas e não couberam no prazo. No lugar deles entrou uma **avaliação analítica** — a mesma tarefa em duas versões, medida com o checklist, a rubrica e testes automatizados ([resultados](resultados.md)). A auditoria e os testes com pessoas ficaram como trabalho futuro, com o [kit](avaliacao.md#kit-de-avaliacao) pronto.
+A entrega final foi em **3 de dezembro de 2026**. A auditoria com dois avaliadores e o teste piloto dependiam de outras pessoas e não couberam no prazo. No lugar deles entrou uma **avaliação analítica** — um portal fictício de clínica em duas versões, medido com 33 testes automatizados, o checklist e a rubrica ([resultados](resultados.md)). A auditoria e os testes com pessoas ficaram como trabalho futuro, com o [kit](avaliacao.md#kit-de-avaliacao) pronto.
 
 <div class="claro-timeline">
   <div><strong>29/10</strong>v0.1.0 · Pitch e site</div>
@@ -35,7 +35,7 @@ A entrega final foi em **3 de dezembro de 2026**. A auditoria com dois avaliador
 | v0.1.0 | Pitch | Proposta, princípios, checklist e rubrica em rascunho |
 | v0.2.0 | Perfis e normas | Perfis por dificuldade com código, seção de normas, matriz |
 | v0.3.0 | Fim da revisão de literatura | Referências comentadas; perfis de percepção, comunicação social e fadiga cognitiva; checklist com base de evidência |
-| **v1.0.0 (03/12)** | Entrega final | Avaliação analítica (demonstração antes × depois), resultados, conclusão, checklist v1.0 e kit de avaliação completo — **esta versão** |
+| **v1.0.0 (03/12)** | Entrega final | Avaliação analítica (portal em duas versões, 33 testes), resultados, conclusão, checklist v1.0 e kit de avaliação completo — **esta versão** |
 | Depois da disciplina | Auditoria | 5 serviços reais com 2 avaliadores; mapeamento do checklist para a ABNT NBR 17225 |
 | Depois da disciplina | Testes com pessoas | Piloto com colegas; estudo com 12 pessoas recrutadas por dificuldade, após o Comitê de Ética |
 | Depois da disciplina | Componentes | Biblioteca de componentes a partir dos 36 trechos de código |

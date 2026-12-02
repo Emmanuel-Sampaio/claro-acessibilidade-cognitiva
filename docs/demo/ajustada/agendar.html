@@ -3,65 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marcar consulta — Clínica Exemplo (versão ajustada pelo CLARO)</title>
+<title>Marcar consulta — Clínica Exemplo</title>
 <!--
   DEMONSTRAÇÃO DO PROJETO CLARO — serviço fictício.
   Mesma tarefa da versão original, refeita com os princípios e o checklist do CLARO.
 -->
-<style>
-  :root { --tinta: #1b2528; --suave: #4a5559; --fundo: #f6f8f7; --cartao: #ffffff; --borda: #c7d5d9;
-          --marca: #1d4b5a; --acento: #b4461a; --erro: #8a1c1c; --ok: #1e5e3a; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: Verdana, Arial, sans-serif; font-size: 1.125rem; line-height: 1.6;
-         color: var(--tinta); background: var(--fundo); }
-  .demo { background: var(--marca); color: #fff; padding: 8px 16px; font-size: 0.875rem; margin: 0; }
-  .demo a { color: #fff; }
-  header { background: var(--cartao); border-bottom: 1px solid var(--borda); padding: 12px 16px;
-           display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
-  header strong { font-size: 1.125rem; }
-  a { color: #1a5e8f; text-underline-offset: 0.18em; }
-  .ajuda { font-weight: bold; }
-  main { max-width: 40rem; margin: 24px auto; padding: 0 16px; }
-  .cartao { background: var(--cartao); border: 1px solid var(--borda); border-radius: 8px; padding: 24px; }
-  h1, h2 { line-height: 1.25; color: var(--marca); }
-  h1 { font-size: 1.75rem; margin-top: 0; }
-  h2 { font-size: 1.375rem; }
-  .etapas { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0 0 16px; flex-wrap: wrap; font-size: 0.875rem; }
-  .etapas li { padding: 4px 10px; border-radius: 999px; border: 1px solid var(--borda); color: var(--suave); }
-  .etapas li[aria-current="step"] { background: var(--marca); color: #fff; border-color: var(--marca); font-weight: bold; }
-  fieldset { border: 0; padding: 0; margin: 0; }
-  legend { font-weight: bold; font-size: 1.125rem; margin-bottom: 8px; padding: 0; }
-  .campo { margin-bottom: 20px; }
-  label { display: block; font-weight: bold; }
-  .dica { color: var(--suave); margin: 2px 0 6px; font-size: 1rem; }
-  input[type="text"], input[type="tel"], input[type="email"], input[type="date"] {
-    width: 100%; font: inherit; padding: 10px 12px; border: 2px solid #6b7a80; border-radius: 6px; background: #fff; }
-  .opcao { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--borda);
-           border-radius: 6px; margin-bottom: 8px; font-weight: normal; }
-  .opcao input { margin-top: 0.4em; width: 1.2rem; height: 1.2rem; }
-  .opcao small { display: block; color: var(--suave); font-size: 1rem; }
-  .erro { color: var(--erro); font-weight: bold; margin: 6px 0 0; border-left: 4px solid var(--erro); padding-left: 8px; }
-  .erro:empty { display: none; }
-  [aria-invalid="true"] { border-color: var(--erro) !important; border-width: 3px !important; }
-  .acoes { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-  button { font: inherit; font-weight: bold; padding: 10px 20px; border-radius: 6px; min-height: 44px; cursor: pointer; }
-  .principal { background: var(--marca); color: #fff; border: 2px solid var(--marca); }
-  .secundario { background: #fff; color: var(--marca); border: 2px solid var(--marca); }
-  .resumo dt { font-weight: bold; margin-top: 12px; }
-  .resumo dd { margin: 0; }
-  .total { font-size: 1.25rem; font-weight: bold; border-top: 1px solid var(--borda); padding-top: 12px; margin-top: 16px; }
-  .sucesso { border-left: 6px solid var(--ok); }
-  .status { min-height: 1.6em; }
-  :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
-</style>
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<p class="demo">Demonstração do projeto CLARO · serviço fictício · versão <b>ajustada</b> · <a href="original.html">ver versão original</a></p>
+<p class="demo">Demonstração do projeto CLARO · portal fictício · versão <b>ajustada</b> · <a href="../original/agendar.html">ver versão original</a> · <a href="../index.html">sobre a demonstração</a></p>
 <header>
-  <strong>Clínica Exemplo</strong>
-  <!-- Ajuda sempre no mesmo lugar, com canal por escrito (A4, 3.2.6) -->
-  <a class="ajuda" href="#ajuda">Ajuda: falar com uma pessoa por escrito</a>
+  <div class="topo">
+    <a class="marca" href="index.html">Clínica Exemplo</a>
+    <a class="ajuda" href="atendimento.html">Ajuda: falar com uma pessoa por escrito</a>
+  </div>
+  <nav aria-label="Menu principal">
+    <ul class="menu">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="agendar.html">Marcar consulta</a></li>
+      <li><a href="consultas.html">Minhas consultas</a></li>
+      <li><a href="exame.html">Resultados de exames</a></li>
+      <li><a href="pagamento.html">Pagamentos</a></li>
+      <li><a href="entrar.html">Entrar</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main>
@@ -168,17 +133,14 @@
       <p id="fim-texto"></p>
       <p>Número do pedido: <b id="protocolo">48213</b> <button type="button" class="secundario" id="copiar">Copiar número</button></p>
       <p>Você não precisa fazer mais nada. Chegue 15 minutos antes, com um documento com foto.</p>
+      <p><a href="consultas.html">Ver minhas consultas</a></p>
     </section>
 
     <p class="status" role="status" id="status"></p>
   </div>
-
-  <section id="ajuda" aria-labelledby="t-ajuda">
-    <h2 id="t-ajuda">Precisa de ajuda?</h2>
-    <p>Escreva para uma pessoa da equipe pelo formulário de contato. Respondemos em até 1 dia útil. Também atendemos por telefone: 0800 000 0000.</p>
-  </section>
 </main>
 
+<script src="comum.js"></script>
 <script>
   const $ = (s) => document.querySelector(s);
   const form = $('#form');

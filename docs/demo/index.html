@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração do CLARO — Clínica Exemplo</title>
+<link rel="stylesheet" href="ajustada/estilo.css">
+<style>
+  .lado { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 40em) { .lado { grid-template-columns: 1fr; } }
+  main { max-width: 56rem; }
+  table { margin-bottom: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="../resultados/">← Voltar para os resultados da avaliação</a></p>
+  <h1>Demonstração: o mesmo portal, duas versões</h1>
+  <p>A <b>Clínica Exemplo</b> é um serviço fictício, criado para a avaliação do projeto CLARO. O portal tem 7 páginas e 6 tarefas, cada uma pensada para exercitar um grupo de dificuldades.</p>
+  <div class="lado">
+    <section class="cartao" aria-labelledby="t-orig">
+      <h2 id="t-orig">Versão original</h2>
+      <p>Reúne, de propósito, barreiras comuns em serviços reais: carrossel e pop-up, CAPTCHA, código que expira em 60 segundos, sessão que apaga o formulário, laudo cheio de siglas, resultado indicado só por cor, parcelamento sem total, robô sem saída.</p>
+      <a class="botao secundario" href="original/index.html">Abrir a versão original</a>
+    </section>
+    <section class="cartao" aria-labelledby="t-ajus">
+      <h2 id="t-ajus">Versão ajustada pelo CLARO</h2>
+      <p>As mesmas tarefas, aplicando os 5 princípios e o checklist de 30 itens.</p>
+      <a class="botao principal" href="ajustada/index.html">Abrir a versão ajustada</a>
+    </section>
+  </div>
+  <h2>As tarefas e o que cada uma testa</h2>
+  <table>
+    <thead><tr><th scope="col">Tarefa</th><th scope="col">Página</th><th scope="col">Dificuldades mais exercitadas</th></tr></thead>
+    <tbody>
+      <tr><td>Achar o que fazer</td><td>Início</td><td>Atenção, percepção, fadiga cognitiva</td></tr>
+      <tr><td>Entrar com senha e código por SMS</td><td>Entrar</td><td>Memória, velocidade de processamento</td></tr>
+      <tr><td>Marcar uma consulta</td><td>Marcar consulta</td><td>Memória, planejamento, velocidade, fadiga</td></tr>
+      <tr><td>Cancelar uma consulta</td><td>Minhas consultas</td><td>Planejamento, comunicação social</td></tr>
+      <tr><td>Entender o resultado de um exame</td><td>Resultados de exames</td><td>Leitura e linguagem, números, percepção</td></tr>
+      <tr><td>Pagar, à vista ou parcelado</td><td>Pagamentos</td><td>Números e cálculo, atenção</td></tr>
+      <tr><td>Tirar uma dúvida</td><td>Atendimento</td><td>Comunicação social, leitura</td></tr>
+    </tbody>
+  </table>
+  <p class="dica">Para testar o login: qualquer CPF, qualquer senha e o código 482913. Na versão original, o CPF precisa ter pontos e traço e os caracteres da imagem são x7Kp2.</p>
+</main>
+</body>
+</html>

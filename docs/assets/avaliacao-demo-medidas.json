@@ -1,60 +1,229 @@
 {
   "original": {
-    "axe": [
-      {
-        "id": "color-contrast",
-        "impacto": "serious",
-        "ocorrencias": 2
-      }
-    ],
-    "campos_por_tela_max": 17,
-    "telas": 1,
-    "legibilidade": {
-      "indice": -16.7,
-      "palavras_por_frase": 47.0,
-      "palavras": 47,
-      "frases": 1
+    "geral": {
+      "axe_por_pagina": {
+        "index": [
+          {
+            "id": "color-contrast",
+            "ocorrencias": 2
+          }
+        ],
+        "entrar": [
+          {
+            "id": "color-contrast",
+            "ocorrencias": 1
+          }
+        ],
+        "agendar": [
+          {
+            "id": "color-contrast",
+            "ocorrencias": 2
+          }
+        ],
+        "consultas": [
+          {
+            "id": "color-contrast",
+            "ocorrencias": 2
+          }
+        ],
+        "exame": [
+          {
+            "id": "color-contrast",
+            "ocorrencias": 2
+          }
+        ],
+        "pagamento": [
+          {
+            "id": "color-contrast",
+            "ocorrencias": 4
+          }
+        ],
+        "atendimento": [
+          {
+            "id": "color-contrast",
+            "ocorrencias": 1
+          }
+        ]
+      },
+      "menus": [
+        "Início | Consultas | Exames | Financeiro | Atendimento | Login",
+        "Início | Consultas | Exames | Financeiro | Atendimento",
+        "Início | Consultas | Exames | Financeiro | Atendimento",
+        "Início | Consultas | Exames | Financeiro | Atendimento",
+        "Exames | Início | Financeiro | Consultas | Atendimento",
+        "Início | Consultas | Exames | Financeiro | Atendimento",
+        "Atendimento | Início | Exames | Consultas"
+      ],
+      "ordens_de_menu_diferentes": 4,
+      "violacoes_axe_total": 14,
+      "regras_axe": [
+        "color-contrast"
+      ],
+      "inicio_mudancas_sem_acao_7s": 3,
+      "inicio_popup_abriu_sozinho": true,
+      "inicio_links_so_com_icone": 7,
+      "inicio_animacao_continua": true
     },
-    "mudancas_sem_acao_7s": {
-      "texto": 9,
-      "visibilidade": 1
+    "entrar": {
+      "captcha_exigido": true,
+      "colar_senha_bloqueado": true,
+      "cpf_sem_pontos_aceito": false,
+      "mensagem_de_erro_login": "Falha na autenticação (cód. 401).",
+      "colar_codigo_bloqueado": true,
+      "codigo_mantido_apos_70s": false,
+      "entrou_depois_de_esperar_70s": false
     },
-    "popup_abriu_sozinho": true,
-    "campos_mantidos_apos_3min": 0,
-    "campos_mantidos_apos_recarregar": 0,
-    "cpf_sem_pontos_aceito": false,
-    "erro_mensagem_geral": "Erro 422: dados inválidos.",
-    "campos_invalidos": 16,
-    "campos_invalidos_com_texto_explicativo": 0,
-    "campos_preenchidos_na_tarefa": 16,
-    "concluiu": true,
-    "confirmacao_visivel_apos_4s": false,
-    "valor_a_pagar_informado": false
+    "agendar": {
+      "campos_por_tela_max": 17,
+      "legibilidade": {
+        "indice": -16.7,
+        "palavras_por_frase": 47.0
+      },
+      "campos_mantidos_apos_3min": 0,
+      "campos_mantidos_apos_recarregar": 0,
+      "campos_com_erro": 16,
+      "campos_com_erro_explicado": 0,
+      "mensagem_de_erro": "Erro 422: dados inválidos.",
+      "dados_pedidos": 16,
+      "concluiu": true,
+      "confirmacao_visivel_apos_4s": false,
+      "valor_em_reais": false
+    },
+    "consultas": {
+      "siglas_sem_explicacao": [
+        "AG",
+        "ALD",
+        "CARD",
+        "CLG",
+        "CTR",
+        "DERM",
+        "MSJ"
+      ],
+      "pede_confirmacao_antes": false,
+      "cancelou": true,
+      "aviso_visivel_apos_4s": false,
+      "pode_desfazer": false
+    },
+    "exame": {
+      "tem_resumo": false,
+      "legibilidade_primeiro_texto": {
+        "indice": -19.1,
+        "palavras_por_frase": 28.5
+      },
+      "situacao_em_texto": 0,
+      "linhas": 8,
+      "siglas_sem_explicacao": [
+        "CT",
+        "GJ",
+        "HDL",
+        "HbA1c",
+        "LDL",
+        "TG",
+        "TSH",
+        "VR"
+      ],
+      "diz_o_que_fazer": false,
+      "status_so_por_cor": true
+    },
+    "pagamento": {
+      "total_do_parcelado": false,
+      "diferenca_em_reais": false,
+      "prazo_com_dia_da_semana": false,
+      "mudancas_sem_acao_7s": 7,
+      "contagem_regressiva": true,
+      "boleto_visivel_apos_4s": false
+    },
+    "atendimento": {
+      "canal_escrito_com_pessoa": false,
+      "mensagens_ate_oferecer_pessoa": "nunca (5 tentativas)",
+      "emoji_nas_respostas": true
+    }
   },
   "ajustada": {
-    "axe": [],
-    "legibilidade": {
-      "indice": 84.1,
-      "palavras_por_frase": 4.6,
-      "palavras": 37,
-      "frases": 8
+    "geral": {
+      "axe_por_pagina": {
+        "index": [],
+        "entrar": [],
+        "agendar": [],
+        "consultas": [],
+        "exame": [],
+        "pagamento": [],
+        "atendimento": []
+      },
+      "menus": [
+        "Início | Marcar consulta | Minhas consultas | Resultados de exames | Pagamentos | Entrar",
+        "Início | Marcar consulta | Minhas consultas | Resultados de exames | Pagamentos | Entrar",
+        "Início | Marcar consulta | Minhas consultas | Resultados de exames | Pagamentos | Entrar",
+        "Início | Marcar consulta | Minhas consultas | Resultados de exames | Pagamentos | Entrar",
+        "Início | Marcar consulta | Minhas consultas | Resultados de exames | Pagamentos | Entrar",
+        "Início | Marcar consulta | Minhas consultas | Resultados de exames | Pagamentos | Entrar",
+        "Início | Marcar consulta | Minhas consultas | Resultados de exames | Pagamentos | Entrar"
+      ],
+      "ordens_de_menu_diferentes": 1,
+      "violacoes_axe_total": 0,
+      "regras_axe": [],
+      "inicio_mudancas_sem_acao_7s": 0,
+      "inicio_popup_abriu_sozinho": false,
+      "inicio_links_so_com_icone": 0,
+      "inicio_animacao_continua": false
     },
-    "mudancas_sem_acao_7s": {
-      "texto": 0,
-      "visibilidade": 0
+    "entrar": {
+      "captcha_exigido": false,
+      "colar_senha_bloqueado": false,
+      "cpf_sem_pontos_aceito": true,
+      "colar_codigo_bloqueado": false,
+      "codigo_mantido_apos_70s": true,
+      "entrou_depois_de_esperar_70s": true
     },
-    "erro_cpf_texto": "Atenção: o CPF tem 11 números. Você digitou 9.",
-    "erro_mantem_valor": true,
-    "exemplo_data": "sexta-feira, 4 de dezembro, às 08:00",
-    "total_informado": "Você vai pagar R$ 45,00 no dia da consulta.",
-    "campos_por_tela_max": 4,
-    "telas": 4,
-    "campos_preenchidos_na_tarefa": 7,
-    "concluiu": true,
-    "cpf_sem_pontos_aceito": true,
-    "confirmacao_visivel_apos_4s": true,
-    "campos_mantidos_apos_3min": 3,
-    "campos_mantidos_apos_recarregar": 3,
-    "popup_abriu_sozinho": false
+    "agendar": {
+      "legibilidade": {
+        "indice": 84.1,
+        "palavras_por_frase": 4.6
+      },
+      "campos_com_erro": 4,
+      "campos_com_erro_explicado": 4,
+      "mensagem_de_erro": "Atenção: o CPF tem 11 números. Você digitou 9.",
+      "valor_em_reais": true,
+      "campos_por_tela_max": 4,
+      "dados_pedidos": 7,
+      "concluiu": true,
+      "confirmacao_visivel_apos_4s": true,
+      "campos_mantidos_apos_3min": 3,
+      "campos_mantidos_apos_recarregar": 3
+    },
+    "consultas": {
+      "siglas_sem_explicacao": [],
+      "pede_confirmacao_antes": true,
+      "diz_consequencias": true,
+      "cancelou": true,
+      "aviso_visivel_apos_4s": true,
+      "pode_desfazer": true,
+      "desfazer_restaurou": true
+    },
+    "exame": {
+      "tem_resumo": true,
+      "legibilidade_primeiro_texto": {
+        "indice": 72.7,
+        "palavras_por_frase": 6.9
+      },
+      "situacao_em_texto": 8,
+      "linhas": 8,
+      "siglas_sem_explicacao": [],
+      "diz_o_que_fazer": true,
+      "status_so_por_cor": false
+    },
+    "pagamento": {
+      "total_do_parcelado": true,
+      "diferenca_em_reais": true,
+      "prazo_com_dia_da_semana": true,
+      "mudancas_sem_acao_7s": 0,
+      "contagem_regressiva": false,
+      "boleto_visivel_apos_4s": true
+    },
+    "atendimento": {
+      "canal_escrito_com_pessoa": true,
+      "mensagens_ate_oferecer_pessoa": 2,
+      "emoji_nas_respostas": false
+    }
   }
 }

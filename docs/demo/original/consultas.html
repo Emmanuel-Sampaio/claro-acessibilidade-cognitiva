@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minhas consultas</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="demo">Demonstração do projeto CLARO · portal fictício · versão <b>original</b> · <a href="../ajustada/consultas.html">ver versão ajustada</a> · <a href="../index.html">sobre a demonstração</a></p>
+<header>
+  <span>Clínica Exemplo · Portal do Beneficiário</span>
+  <nav><a href="index.html">Início</a><a href="agendar.html">Consultas</a><a href="exame.html">Exames</a><a href="pagamento.html">Financeiro</a><a href="atendimento.html">Atendimento</a></nav>
+</header>
+<main>
+  <h1>Agendamentos</h1>
+  <table>
+    <thead><tr><th>Data</th><th>Hora</th><th>Esp.</th><th>Unid.</th><th>Prof.</th><th>St.</th><th></th></tr></thead>
+    <tbody id="lista">
+      <tr data-id="1"><td>04/12</td><td>08:00</td><td>CLG</td><td>CTR</td><td>Dra. M. Lima</td><td>AG</td><td><button class="lixeira" title="Excluir">🗑</button></td></tr>
+      <tr data-id="2"><td>11/12</td><td>14:00</td><td>CARD</td><td>ALD</td><td>Dr. P. Rocha</td><td>AG</td><td><button class="lixeira" title="Excluir">🗑</button></td></tr>
+      <tr data-id="3"><td>18/12</td><td>09:30</td><td>DERM</td><td>MSJ</td><td>Dra. A. Costa</td><td>AG</td><td><button class="lixeira" title="Excluir">🗑</button></td></tr>
+    </tbody>
+  </table>
+  <p class="cinza">Cancelamentos com menos de 24h de antecedência estão sujeitos a cobrança conforme cláusula 14.3 do regulamento.</p>
+</main>
+<div class="toast" id="toast">Registro excluído.</div>
+<footer>Central de relacionamento: 0800 000 0000.</footer>
+<script>
+  // Excluir apaga na hora, sem revisão e sem desfazer; o aviso some em 2 s
+  document.querySelectorAll('.lixeira').forEach(b => b.addEventListener('click', () => {
+    b.closest('tr').remove();
+    const t = document.getElementById('toast'); t.style.display = 'block';
+    setTimeout(() => { t.style.display = 'none'; }, 2000);
+  }));
+</script>
+</body>
+</html>

@@ -5,12 +5,12 @@ description: Como avaliar o CLARO — a avaliação analítica feita na entrega 
 
 # Como sabemos que funciona
 
-Na entrega final (3 de dezembro de 2026), o CLARO foi avaliado de forma **analítica**: a mesma tarefa em duas versões, medida com o checklist, a rubrica e testes automatizados. Os resultados estão em [Resultados da avaliação](resultados.md).
+Na entrega final (3 de dezembro de 2026), o CLARO foi avaliado de forma **analítica**: um portal fictício de clínica, com 7 páginas e 6 tarefas, em duas versões, medido com 33 testes automatizados, o checklist e a rubrica. Os resultados estão em [Resultados da avaliação](resultados.md).
 
 A auditoria com dois avaliadores e os testes com pessoas, previstos no plano, não couberam no prazo — eles dependem de outras pessoas. Ficaram como [trabalho futuro](conclusao.md#trabalho-futuro), com o método e o [kit](#kit-de-avaliacao) prontos nesta página.
 
 <div class="claro-timeline">
-  <div><strong>Feito · 03/12</strong>Avaliação analítica: demonstração antes × depois</div>
+  <div><strong>Feito · 03/12</strong>Avaliação analítica: portal em duas versões, 33 testes</div>
   <div><strong>Próximo</strong>Auditoria de 5 serviços com 2 avaliadores</div>
   <div><strong>Depois</strong>Teste piloto com colegas</div>
   <div><strong>Depois</strong>Estudo com 12 pessoas, após o Comitê de Ética</div>
@@ -85,7 +85,8 @@ Tudo o que é preciso para repetir a avaliação ou fazer a auditoria e os teste
 |---|---|
 | [Planilha de auditoria (CSV)](assets/kit-avaliacao-claro.csv) | Nota de 0 a 4 por princípio, por serviço, com evidência |
 | [Pontuação da demonstração (CSV)](assets/avaliacao-demo-checklist.csv) | Exemplo preenchido: os 30 itens nas duas versões, com justificativa |
-| [Versão original](demo/original.html) e [versão ajustada](demo/ajustada.html) | Material para o teste com pessoas |
+| [Portal da Clínica Exemplo](demo/index.html): versão original e ajustada | Material para o teste com pessoas: 7 páginas e 6 tarefas |
+| Script `avaliacao/medir.py` (no repositório) | Os 33 testes automatizados da avaliação analítica |
 | Roteiro, triagem e termo | Abaixo |
 
 ??? note "Roteiro de auditoria (por serviço)"
@@ -116,9 +117,9 @@ Tudo o que é preciso para repetir a avaliação ou fazer a auditoria e os teste
     A primeira e a quarta perguntas vêm do conjunto curto do Grupo de Washington. As outras três foram criadas para os perfis do CLARO e ainda precisam ser validadas.
 
 ??? note "Termo de consentimento (modelo em linguagem simples)"
-    **Convite.** Você está convidado a testar duas versões de um site de agendamento. Queremos saber qual é mais fácil de usar.
+    **Convite.** Você está convidado a testar duas versões do site de uma clínica de mentira. Queremos saber qual é mais fácil de usar.
 
-    **O que você vai fazer.** Marcar uma consulta de mentira duas vezes, uma em cada versão. Leva cerca de 20 minutos.
+    **O que você vai fazer.** Algumas tarefas simples, como marcar uma consulta e ver um resultado de exame, em cada versão. Leva cerca de 30 minutos.
 
     **O que vamos anotar.** O tempo, se você precisou de ajuda e o que achou. Não vamos anotar seu nome.
 
