@@ -2,6 +2,23 @@
 
 Todas as mudanças relevantes do CLARO ficam registradas aqui. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.0] — 2026-12-03
+
+Entrega final da disciplina.
+
+### Adicionado
+
+- **Avaliação analítica**: a mesma tarefa (agendar consulta numa clínica fictícia) em duas versões — uma com barreiras comuns e outra ajustada pelo CLARO —, medidas com o checklist, a rubrica e um script com navegador automatizado. Resultado: 5 de 30 itens atendidos na versão original e 29 de 30 na ajustada; o axe-core só encontrou 1 problema na versão original.
+- Páginas **Resultados da avaliação** e **Conclusão**.
+- **Demonstração** navegável das duas versões e planilha com a pontuação item a item.
+- **Kit de avaliação completo**: roteiro de auditoria, roteiro do teste com pessoas, triagem por dificuldade e termo de consentimento em linguagem simples.
+
+### Alterado
+
+- A auditoria com dois avaliadores e o teste piloto dependiam de outras pessoas e não couberam no prazo: passam a ser trabalho futuro, com o método e o kit prontos.
+- Checklist e rubrica passam à versão 1.0, ainda sem validação com pessoas.
+- Roadmap mostra como o projeto terminou e o que vem depois.
+
 ## [0.3.1] — 2026-11-19
 
 ### Alterado
@@ -66,6 +83,7 @@ Primeira versão pública: a proposta do framework, publicada junto com o pitch 
 - Roadmap de 12 semanas e versões planejadas até a v1.0.0.
 - Pitch original em PDF.
 
+[1.0.0]: https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/releases/tag/v1.0.0
 [0.3.1]: https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/releases/tag/v0.3.1
 [0.3.0]: https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/releases/tag/v0.3.0
 [0.2.0]: https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/releases/tag/v0.2.0

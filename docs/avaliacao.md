@@ -1,20 +1,22 @@
 ---
 title: Avaliação
-description: Como sabemos que funciona — auditoria com dois avaliadores, teste piloto, iteração, rubrica de 0 a 4 e o estudo completo planejado.
+description: Como avaliar o CLARO — a avaliação analítica feita na entrega final, a rubrica de 0 a 4 e o kit para auditoria e testes com pessoas.
 ---
 
 # Como sabemos que funciona
 
-Três fases até a entrega final, em 3 de dezembro de 2026, e um estudo completo depois da disciplina.
+Na entrega final (3 de dezembro de 2026), o CLARO foi avaliado de forma **analítica**: a mesma tarefa em duas versões, medida com o checklist, a rubrica e testes automatizados. Os resultados estão em [Resultados da avaliação](resultados.md).
+
+A auditoria com dois avaliadores e os testes com pessoas, previstos no plano, não couberam no prazo — eles dependem de outras pessoas. Ficaram como [trabalho futuro](conclusao.md#trabalho-futuro), com o método e o [kit](#kit-de-avaliacao) prontos nesta página.
 
 <div class="claro-timeline">
-  <div><strong>01 · Auditoria</strong>5 serviços, 2 avaliadores · até 25/11</div>
-  <div><strong>02 · Teste piloto</strong>3 a 5 colegas, original × ajustada · até 01/12</div>
-  <div><strong>03 · Iteração</strong>O que falhou volta para o checklist · 02/12</div>
-  <div><strong>Guia v1.0</strong>Entrega final · 03/12</div>
+  <div><strong>Feito · 03/12</strong>Avaliação analítica: demonstração antes × depois</div>
+  <div><strong>Próximo</strong>Auditoria de 5 serviços com 2 avaliadores</div>
+  <div><strong>Depois</strong>Teste piloto com colegas</div>
+  <div><strong>Depois</strong>Estudo com 12 pessoas, após o Comitê de Ética</div>
 </div>
 
-## Fase 01 · Auditoria (até 25/11)
+## Auditoria de serviços (trabalho futuro)
 
 Auditoria CLARO em **5 serviços digitais brasileiros de alto uso**, feita por **dois avaliadores de forma independente**. Onde as notas divergirem em mais de 1 ponto, os dois revisam a evidência juntos e registram o motivo da divergência — isso também mostra quais itens do checklist estão ambíguos.
 
@@ -43,7 +45,7 @@ Cada serviço recebe uma **nota de 0 a 4 por princípio**, com evidência em pri
 
 **Kit de avaliação:** [baixe o modelo de planilha (CSV)](assets/kit-avaliacao-claro.csv). Abre no Excel, no Google Planilhas ou no LibreOffice.
 
-## Fase 02 · Teste piloto (até 01/12)
+## Teste piloto (trabalho futuro)
 
 **3 a 5 colegas voluntários** fazem a mesma tarefa na **versão original** de um dos serviços auditados e numa **versão ajustada** pelo CLARO (um protótipo em HTML), alternando a ordem entre as pessoas.
 
@@ -55,7 +57,7 @@ O piloto **não pretende provar a hipótese**: com poucas pessoas e sem seleçã
 
 As métricas são as mesmas do estudo completo (tabela abaixo).
 
-## Depois da disciplina: estudo completo
+## Estudo completo (trabalho futuro)
 
 **12 participantes** executam a mesma tarefa na **versão original** e na **versão ajustada** pelo CLARO, depois da aprovação do Comitê de Ética em Pesquisa.
 
@@ -75,9 +77,58 @@ A seleção é feita pela **dificuldade relatada**, não por diagnóstico, com p
 !!! warning "Ética em pesquisa"
     Pesquisa com pessoas exige Termo de Consentimento Livre e Esclarecido em linguagem simples e, quando aplicável, aprovação do Comitê de Ética em Pesquisa da instituição. Alternar a ordem das versões entre participantes ajuda a reduzir o efeito de aprendizado.
 
-## Fase 03 · Iteração e entrega final (02/12 e 03/12)
+## Kit de avaliação
 
-O que falhou na auditoria e no piloto volta para o checklist e para a rubrica. Depois disso, publicação da **versão 1.0** do guia, com licença aberta e exemplos de código, na entrega final de **3 de dezembro de 2026**.
+Tudo o que é preciso para repetir a avaliação ou fazer a auditoria e os testes.
+
+| Peça | Para que serve |
+|---|---|
+| [Planilha de auditoria (CSV)](assets/kit-avaliacao-claro.csv) | Nota de 0 a 4 por princípio, por serviço, com evidência |
+| [Pontuação da demonstração (CSV)](assets/avaliacao-demo-checklist.csv) | Exemplo preenchido: os 30 itens nas duas versões, com justificativa |
+| [Versão original](demo/original.html) e [versão ajustada](demo/ajustada.html) | Material para o teste com pessoas |
+| Roteiro, triagem e termo | Abaixo |
+
+??? note "Roteiro de auditoria (por serviço)"
+    1. Escolha uma tarefa real e de ponta a ponta (ex.: marcar uma consulta).
+    2. Faça a tarefa uma vez sem avaliar, para conhecer o caminho.
+    3. Faça de novo com o checklist aberto. Para cada item: atende, não atende ou não se aplica, com um print e uma frase de justificativa.
+    4. Rode os testes simples dos perfis: interrupção (sair 2 min e voltar), calma (deixar cada tela parada 2 min), tons de cinza, recarregar no meio.
+    5. Calcule a nota de cada princípio pela rubrica e aplique a regra do bloqueio.
+    6. Com dois avaliadores: compare as notas e discuta as que divergirem em mais de 1 ponto.
+
+??? note "Roteiro do teste com pessoas"
+    1. Leia o termo de consentimento em voz alta e tire as dúvidas.
+    2. Faça a triagem (abaixo), se for o estudo completo.
+    3. Peça a mesma tarefa nas duas versões, alternando qual vem primeiro.
+    4. Não ajude, a não ser que a pessoa peça. Anote: concluiu ou não, tempo, erros e pedidos de ajuda.
+    5. Depois de cada versão, aplique o NASA-TLX, lendo as perguntas em voz alta.
+    6. No fim, pergunte: "Qual das duas foi mais fácil? Por quê?"
+
+??? note "Triagem por dificuldade (modelo do Grupo de Washington)"
+    Para cada pergunta, a resposta é: **nenhuma dificuldade**, **alguma dificuldade**, **muita dificuldade** ou **não consegue de jeito nenhum**.
+
+    - Você tem dificuldade para lembrar ou se concentrar?
+    - Você tem dificuldade para ler um texto e entender o que ele diz?
+    - Você tem dificuldade para fazer contas ou entender valores e datas?
+    - Você tem dificuldade para se comunicar, por exemplo, para entender os outros ou ser entendido?
+    - Você se cansa mentalmente muito rápido ao fazer tarefas no celular ou no computador?
+
+    A primeira e a quarta perguntas vêm do conjunto curto do Grupo de Washington. As outras três foram criadas para os perfis do CLARO e ainda precisam ser validadas.
+
+??? note "Termo de consentimento (modelo em linguagem simples)"
+    **Convite.** Você está convidado a testar duas versões de um site de agendamento. Queremos saber qual é mais fácil de usar.
+
+    **O que você vai fazer.** Marcar uma consulta de mentira duas vezes, uma em cada versão. Leva cerca de 20 minutos.
+
+    **O que vamos anotar.** O tempo, se você precisou de ajuda e o que achou. Não vamos anotar seu nome.
+
+    **Você pode parar.** A qualquer momento, sem dar motivo e sem nenhum prejuízo.
+
+    **Riscos.** Você pode se cansar ou se irritar com a versão mais difícil. Se isso acontecer, podemos parar.
+
+    **Contato.** [nome e e-mail do pesquisador]
+
+    Eu entendi e aceito participar: ______________________ Data: ___/___/______
 
 ## Hipótese a testar
 

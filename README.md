@@ -24,7 +24,9 @@ Atenção · Memória · Leitura e linguagem · Números e cálculo · Planejame
 - `docs/perfis/` — perfis por dificuldade, com código
 - `docs/normas/` — WCAG 2.2, COGA e matriz normativa
 - `docs/literatura.md` — revisão de literatura com referências comentadas
-- `docs/checklist.md` — checklist de 30 itens com base de evidência (rascunho v0.3)
+- `docs/resultados.md` e `docs/conclusao.md` — avaliação analítica e conclusão do projeto
+- `docs/demo/` — demonstração antes × depois (versão original e ajustada)
+- `docs/checklist.md` — checklist de 30 itens com base de evidência (versão 1.0)
 - `docs/avaliacao.md` — método de avaliação e rubrica de 0 a 4
 - `docs/assets/` — pitch em PDF e modelo de planilha de avaliação
 - `mkdocs.yml` — configuração do site (MkDocs + Material)
@@ -46,7 +48,7 @@ Cada push na branch `main` publica o site no GitHub Pages pelo workflow `.github
 
 ## Status
 
-Versão **0.3.0** — revisão de literatura, nove perfis e checklist com base de evidência. Projeto iniciado com o pitch da disciplina *Tópicos em Acessibilidade Digital* (UFC, 2026.2). Veja o [CHANGELOG](CHANGELOG.md).
+Versão **1.0.0** — entrega final, com avaliação analítica e conclusão. Projeto iniciado com o pitch da disciplina *Tópicos em Acessibilidade Digital* (UFC, 2026.2). Veja o [CHANGELOG](CHANGELOG.md).
 
 ## Licença
 
