@@ -26,6 +26,8 @@ Atenção · Memória · Leitura e linguagem · Números e cálculo · Planejame
 - `docs/literatura.md` — revisão de literatura com referências comentadas
 - `docs/resultados.md` e `docs/conclusao.md` — avaliação analítica e conclusão do projeto
 - `docs/demo/` — demonstração antes × depois (versão original e ajustada)
+- `relatorios/` — relatórios de progresso da 2ª entrega e relatório final (LaTeX e PDF)
+- `avaliacao/medir.py` — script da avaliação analítica
 - `docs/checklist.md` — checklist de 30 itens com base de evidência (versão 1.0)
 - `docs/avaliacao.md` — método de avaliação e rubrica de 0 a 4
 - `docs/assets/` — pitch em PDF e modelo de planilha de avaliação
