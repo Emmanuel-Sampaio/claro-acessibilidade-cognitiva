@@ -93,7 +93,7 @@ Repositório & \href{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-co
 
 O CLARO é um guia em português que traduz a WCAG 2.2 e o W3C COGA em decisões de design, conteúdo e código para pessoas com dificuldades cognitivas e de aprendizagem. Ele organiza o público por \textbf{dificuldade}, e não por diagnóstico, em 9 perfis, e reúne 5 princípios, 36 trechos de código, uma revisão de literatura com 20 referências e um checklist de 30 itens com rubrica de 0 a 4.
 
-Na entrega final, o CLARO foi avaliado de forma \textbf{analítica}: a mesma tarefa — agendar uma consulta numa clínica fictícia — foi construída em duas versões e medida com o checklist, a rubrica e um script automatizado. A versão original atendeu \textbf{5 de 30} itens e a ajustada, \textbf{29 de 30}. O verificador automático de acessibilidade (axe-core) encontrou só \textbf{1 problema} na versão original, que tinha 25 itens não atendidos — evidência de que as barreiras cognitivas passam despercebidas pelas ferramentas. Como nenhuma pessoa usou as versões, o efeito real sobre o público ainda precisa ser testado.
+Na entrega final, o CLARO foi avaliado de forma \textbf{analítica}: o portal de uma clínica fictícia, com 7 páginas e 6 tarefas, foi construído em duas versões e medido com 33 testes automatizados, o checklist e a rubrica. A versão original atendeu \textbf{1 de 30} itens do checklist e a ajustada, \textbf{28 de 30}. O verificador automático de acessibilidade (axe-core) só encontrou problemas de \textbf{contraste} na versão original — evidência de que as barreiras cognitivas passam despercebidas pelas ferramentas. Como nenhuma pessoa usou o portal, o efeito real sobre o público ainda precisa ser testado.
 
 % ================= 1. INTRODUÇÃO =================
 \section{Introdução}
@@ -114,7 +114,7 @@ A tese do projeto é que \textbf{a lacuna não é de norma, é de tradução}. O
 v0.1.0 & 29/10/2026 & Pitch, site de documentação e os cinco princípios. \\
 v0.2.0 & 10/11/2026 & \textbf{1ª entrega.} Público por dificuldade; seis perfis com código; normas WCAG 2.2 e COGA; matriz normativa. \\
 v0.3.0 & 19/11/2026 & \textbf{2ª entrega.} Revisão de literatura; perfis de percepção, comunicação social e fadiga cognitiva; checklist com base de evidência. \\
-v1.0.0 & 03/12/2026 & \textbf{Entrega final.} Avaliação analítica, resultados, conclusão e kit de avaliação completo. \\
+v1.0.0 & 03/12/2026 & \textbf{Entrega final.} Avaliação analítica com portal em duas versões, resultados, conclusão e kit de avaliação completo. \\
 \bottomrule
 \end{tabularx}
 
@@ -130,7 +130,7 @@ Base normativa & 46 critérios da WCAG 2.2 ligados à cognição (16 A · 14 AA 
 Revisão de literatura & 20 referências comentadas, conferidas na fonte, e cinco achados que mudaram o framework. \\
 Checklist e rubrica & 30 itens, cada um ligado à norma e à evidência que o sustenta; nota de 0 a 4 por princípio, com regra do bloqueio. \\
 Kit de avaliação & Planilhas, roteiro de auditoria, roteiro do teste com pessoas, triagem por dificuldade e termo de consentimento em linguagem simples. \\
-Código & 36 trechos de HTML, CSS e JavaScript nos perfis e uma demonstração navegável antes × depois. \\
+Código & 36 trechos de HTML, CSS e JavaScript nos perfis e um portal de demonstração com 7 páginas em duas versões. \\
 \bottomrule
 \end{tabularx}
 
@@ -147,75 +147,154 @@ O plano previa auditar 5 serviços reais com dois avaliadores independentes e fa
 
 \subsection{Método}
 
+Foi construído o portal de uma clínica fictícia, a \textbf{Clínica Exemplo}, com \textbf{7 páginas e 6 tarefas}, em duas versões. A \emph{versão original} reúne, de propósito, barreiras comuns em serviços reais; a \emph{versão ajustada} faz as mesmas tarefas aplicando o CLARO.
+
+\begin{tabularx}{\linewidth}{@{}P{5.0cm}P{3.2cm}L@{}}
+\toprule
+\textbf{Tarefa} & \textbf{Página} & \textbf{Dificuldades mais exercitadas} \\
+\midrule
+Achar o que fazer & Início & Atenção, percepção, fadiga \\
+Entrar com senha e código por SMS & Entrar & Memória, velocidade \\
+Marcar uma consulta & Marcar consulta & Memória, planejamento, velocidade, fadiga \\
+Cancelar uma consulta & Minhas consultas & Planejamento, comunicação social \\
+Entender o resultado de um exame & Resultados de exames & Leitura, números, percepção \\
+Pagar, à vista ou parcelado & Pagamentos & Números, atenção \\
+Tirar uma dúvida & Atendimento & Comunicação social, leitura \\
+\bottomrule
+\end{tabularx}
+
+Três instrumentos foram usados:
 \begin{enumerate}
-  \item \textbf{Uma tarefa, duas versões.} Agendar uma consulta numa clínica fictícia. A \emph{versão original} reúne, de propósito, barreiras comuns em serviços reais: 17 campos numa tela, instruções só no \emph{placeholder}, sessão de 3 minutos que apaga o formulário, carrossel e pop-up automáticos, CAPTCHA, erro indicado só pela cor. A \emph{versão ajustada} faz a mesma tarefa aplicando o CLARO.
-  \item \textbf{Checklist e rubrica.} As duas versões foram pontuadas nos 30 itens, cada um com justificativa.
-  \item \textbf{Medidas automatizadas.} Um script com navegador automatizado (Playwright) fez a tarefa nas duas versões e mediu: violações do axe-core, campos por tela, mudanças na tela sem ação da pessoa, dados mantidos depois de 3 minutos parado e depois de recarregar, aceitação do CPF sem pontos, mensagens de erro e permanência da confirmação.
-  \item \textbf{Legibilidade.} Índice de Flesch adaptado ao português no texto de abertura de cada versão, com sílabas contadas de forma aproximada.
+  \item \textbf{33 testes automatizados.} Um script com navegador automatizado (Playwright) faz cada tarefa como uma pessoa faria e registra o que acontece — inclusive esperando 70 segundos ou 3 minutos, com o relógio do navegador controlado. Inclui o verificador de acessibilidade axe-core (WCAG 2.2 A/AA).
+  \item \textbf{Checklist de 30 itens e rubrica}, aplicados ao portal inteiro, com justificativa item a item.
+  \item \textbf{Cobertura por dificuldade}: para cada um dos 9 perfis, quantos dos seus itens prioritários foram atendidos.
 \end{enumerate}
 
-\subsection{Resultados}
+\subsection{Resultados dos testes automatizados}
 
-\begin{longtable}{@{}P{7.4cm}P{3.5cm}P{3.5cm}@{}}
+A versão original passou em \textbf{0 dos 33} testes; a ajustada, em \textbf{33 dos 33}.
+
+\small
+\begin{longtable}{@{}P{2.9cm}P{5.3cm}P{3.1cm}P{3.1cm}@{}}
 \toprule
-\textbf{Medida} & \textbf{Original} & \textbf{Ajustada} \\
+\textbf{Tarefa} & \textbf{Teste} & \textbf{Original} & \textbf{Ajustada} \\
 \midrule
 \endhead
-Violações do axe-core (WCAG 2.2 A/AA) & 1 regra (contraste) & 0 \\
-Campos na tela mais cheia & 17 & 4 \\
-Dados que a pessoa precisa informar & 16 & 7 \\
-Mudanças na tela em 7 s, sem ação da pessoa & 10 & 0 \\
-Campos mantidos depois de 3 min parado & 0 de 3 & 3 de 3 \\
-Campos mantidos depois de recarregar & 0 de 3 & 3 de 3 \\
-CPF sem pontos aceito & não & sim \\
-Campos com erro que têm texto dizendo como corrigir & 0 de 16 & todos \\
-Valor a pagar informado em reais & não & sim (R\$ 45,00) \\
-Confirmação visível 4 s depois & não & sim \\
-Legibilidade do texto de abertura (Flesch PT) & −16,7 & 84,1 \\
+\textbf{Geral} & Nenhuma violação do axe-core (7 páginas) & \textcolor{acento}{$\times$}\ 14 (só contraste) & \feito\ 0 \\
+ & Menu na mesma ordem em todas as páginas & \textcolor{acento}{$\times$}\ 4 ordens & \feito\ 1 ordem \\
+\midrule
+\textbf{Início} & Nada muda na tela em 7 s sem ação & \textcolor{acento}{$\times$}\ 3 mudanças & \feito\ 0 mudanças \\
+ & Nenhum pop-up abre sozinho & \textcolor{acento}{$\times$}\ abriu & \feito\ não abre \\
+ & Nenhum link só com ícone & \textcolor{acento}{$\times$}\ 7 links & \feito\ 0 links \\
+ & Nenhuma animação contínua & \textcolor{acento}{$\times$}\ há & \feito\ não há \\
+\midrule
+\textbf{Entrar} & Sem CAPTCHA & \textcolor{acento}{$\times$}\ exige & \feito\ não exige \\
+ & Colar na senha funciona & \textcolor{acento}{$\times$}\ bloqueado & \feito\ funciona \\
+ & CPF sem pontos aceito & \textcolor{acento}{$\times$}\ não & \feito\ sim \\
+ & Colar o código do SMS funciona & \textcolor{acento}{$\times$}\ bloqueado & \feito\ funciona \\
+ & Código continua no campo após 70 s & \textcolor{acento}{$\times$}\ apagado & \feito\ sim \\
+\midrule
+\textbf{Marcar consulta} & No máximo 8 campos por tela & \textcolor{acento}{$\times$}\ 17 campos & \feito\ 4 campos \\
+ & Dados mantidos após 3 min parado & \textcolor{acento}{$\times$}\ 0 de 3 & \feito\ 3 de 3 \\
+ & Dados mantidos após recarregar & \textcolor{acento}{$\times$}\ 0 de 3 & \feito\ 3 de 3 \\
+ & Todo campo com erro tem explicação & \textcolor{acento}{$\times$}\ 0 de 16 & \feito\ 4 de 4 \\
+ & Valor a pagar em reais & \textcolor{acento}{$\times$}\ não & \feito\ sim \\
+ & Confirmação visível após 4 s & \textcolor{acento}{$\times$}\ sumiu & \feito\ sim \\
+\midrule
+\textbf{Minhas consultas} & Pede confirmação antes de cancelar & \textcolor{acento}{$\times$}\ apaga na hora & \feito\ sim \\
+ & Cancelamento pode ser desfeito & \textcolor{acento}{$\times$}\ não & \feito\ sim \\
+ & Aviso visível após 4 s & \textcolor{acento}{$\times$}\ sumiu & \feito\ sim \\
+ & Nenhuma sigla sem explicação & \textcolor{acento}{$\times$}\ 7 siglas & \feito\ 0 siglas \\
+\midrule
+\textbf{Resultado de exame} & Tem resumo em linguagem simples & \textcolor{acento}{$\times$}\ não & \feito\ sim \\
+ & Situação em texto, não só em cor & \textcolor{acento}{$\times$}\ 0 de 8 & \feito\ 8 de 8 \\
+ & Nenhuma sigla sem explicação & \textcolor{acento}{$\times$}\ 8 siglas & \feito\ 0 siglas \\
+ & Diz o que fazer & \textcolor{acento}{$\times$}\ não & \feito\ sim \\
+\midrule
+\textbf{Pagamento} & Parcelado mostra o total & \textcolor{acento}{$\times$}\ não & \feito\ sim \\
+ & Mostra a diferença em reais & \textcolor{acento}{$\times$}\ não & \feito\ sim \\
+ & Prazo com dia da semana & \textcolor{acento}{$\times$}\ só 15/12 & \feito\ sim \\
+ & Sem contagem regressiva & \textcolor{acento}{$\times$}\ há & \feito\ não há \\
+ & Código do boleto visível após 4 s & \textcolor{acento}{$\times$}\ sumiu & \feito\ sim \\
+\midrule
+\textbf{Atendimento} & Canal por escrito com uma pessoa & \textcolor{acento}{$\times$}\ só telefone & \feito\ sim \\
+ & Robô passa para uma pessoa & \textcolor{acento}{$\times$}\ nunca, em 5 tentativas & \feito\ após 2 mensagens \\
+ & Respostas sem emoji no lugar de palavras & \textcolor{acento}{$\times$}\ com emoji & \feito\ sem emoji \\
 \bottomrule
 \end{longtable}
+\normalsize
+
+\textbf{Legibilidade} (Flesch adaptado ao português, aproximado): abertura do agendamento $-16{,}7$ na original e 84,1 na ajustada; primeiro texto do exame $-19{,}1$ e 72,7.
+
+\caixa{Como ler o placar de 33 a 0}{Os testes foram escritos pelo mesmo autor que construiu as duas versões, a partir do checklist. O placar mostra que a versão ajustada cumpre o que o CLARO pede, e não que ela funciona melhor para pessoas. O resultado mais independente é o do axe-core, uma ferramenta que o autor não controla: nas 7 páginas da original, ele só encontrou 14 problemas de contraste.}
+
+\subsection{Checklist e rubrica}
 
 \begin{tabularx}{\linewidth}{@{}LP{1.8cm}P{3.1cm}P{1.8cm}P{2.6cm}@{}}
 \toprule
 \textbf{Princípio} & \textbf{Original} & \textbf{Nota} & \textbf{Ajustada} & \textbf{Nota} \\
 \midrule
-C · Clareza & 1 de 6 & 1 · Grave & 5 de 6 & 3 · Bom \\
-L · Leveza & 1 de 6 & 1 · Grave & 6 de 6 & 4 · Exemplar \\
+C · Clareza & 0 de 6 & 0 · Bloqueante & 5 de 6 & 3 · Bom \\
+L · Leveza & 0 de 6 & 0 · Bloqueante & 6 de 6 & 4 · Exemplar \\
 A · Apoio à memória & 0 de 6 & 0 · Bloqueante & 6 de 6 & 4 · Exemplar \\
 R · Ritmo & 1 de 6 & 0 · Bloqueante$^{*}$ & 6 de 6 & 4 · Exemplar \\
-O · Orientação & 2 de 6 & 1 · Grave & 6 de 6 & 4 · Exemplar \\
+O · Orientação & 0 de 6 & 0 · Bloqueante & 5 de 6 & 3 · Bom \\
 \midrule
-\textbf{Total} & \textbf{5 de 30} & & \textbf{29 de 30} & \\
+\textbf{Total} & \textbf{1 de 30} & & \textbf{28 de 30} & \\
 \bottomrule
 \end{tabularx}
 
-{\small $^{*}$ Regra do bloqueio: a versão original apaga o formulário quando a sessão de 3 minutos acaba, sem aviso; quem precisa de mais tempo não consegue concluir.}
+{\small $^{*}$ Regra do bloqueio: o código do SMS é apagado após 60 s e o agendamento após 3 min; quem precisa de mais tempo não conclui. O único item atendido (R5) é um ``não se aplica'': não há áudio nem vídeo.}
 
-O único item que a versão ajustada não atende é o \textbf{C6}: o texto tem boa pontuação no índice de legibilidade, mas o checklist exige que o nível de leitura seja \emph{conferido com pessoas do público}, o que não foi feito.
+\subsection{Cobertura por dificuldade}
+
+\begin{tabularx}{\linewidth}{@{}LP{4.2cm}P{3.0cm}@{}}
+\toprule
+\textbf{Dificuldade} & \textbf{Itens prioritários: original} & \textbf{Ajustada} \\
+\midrule
+Atenção & 1 de 6 & 6 de 6 \\
+Memória & 0 de 6 & 6 de 6 \\
+Leitura e linguagem & 0 de 5 & 4 de 5 \\
+Números e cálculo & 0 de 4 & 4 de 4 \\
+Planejamento e organização & 0 de 6 & 5 de 6 \\
+Velocidade de processamento & 1 de 5 & 5 de 5 \\
+Percepção & 1 de 5 & 4 de 5 \\
+Comunicação social & 0 de 5 & 5 de 5 \\
+Fadiga cognitiva & 0 de 6 & 6 de 6 \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Falhas encontradas na versão ajustada}
+
+O checklist também apontou problemas na versão construída para atendê-lo — sinal de que ele funciona como instrumento:
+\begin{itemize}
+  \item \textbf{C6 — nível de leitura não conferido com o público.} Os textos têm frases curtas e boa pontuação no índice de Flesch, mas o item exige conferir a compreensão com pessoas.
+  \item \textbf{O1 — login sem indicação de etapa.} O login tem 2 passos (senha e código), mas não diz ``passo 1 de 2''.
+\end{itemize}
 
 \subsection{O que os resultados mostram}
 
 \begin{enumerate}
-  \item \textbf{As ferramentas automáticas não veem barreiras cognitivas.} Na versão original, o axe-core apontou 1 problema; o checklist do CLARO, 25.
-  \item \textbf{O checklist funciona como instrumento.} Os 30 itens puderam ser aplicados a uma tarefa concreta, com justificativas verificáveis, e a rubrica separou com clareza as duas versões.
-  \item \textbf{Mudanças simples resolvem barreiras graves.} Guardar o rascunho, tirar o limite de tempo, aceitar o CPF com ou sem pontos e mostrar o valor em reais não exigem tecnologia nova.
-  \item \textbf{Parte do checklist pode ser automatizada.} Perda de dados, mudanças sem ação, limites de tempo e permanência das mensagens foram medidos por script.
+  \item \textbf{As ferramentas automáticas não veem barreiras cognitivas.} CAPTCHA, código que expira, sessão que apaga o formulário, cancelamento sem volta, resultado de exame só por cor e robô sem saída passaram despercebidos pelo axe-core.
+  \item \textbf{O checklist separa um serviço com barreiras de um serviço ajustado} — e encontra falhas até no ajustado.
+  \item \textbf{Boa parte do checklist pode virar teste automatizado}, o que abre caminho para levar o CLARO à integração contínua.
+  \item \textbf{Mudanças simples resolvem barreiras graves}: guardar o rascunho, tirar limites de tempo, explicar siglas, mostrar o total em reais, pedir confirmação e oferecer uma pessoa por escrito.
 \end{enumerate}
 
 \subsection{Limitações}
 
 \begin{itemize}
-  \item \textbf{Um único avaliador}, que também construiu as duas versões. As medidas automatizadas reduzem esse viés, mas não o eliminam. A versão original foi montada para reunir barreiras comuns, e não copiada de um serviço real.
-  \item \textbf{Nenhuma pessoa usou as versões.} A avaliação mostra que a versão ajustada cumpre o checklist, não que ela reduz tempo, erros ou abandono.
-  \item \textbf{Uma tarefa só}, num serviço fictício.
-  \item \textbf{Legibilidade aproximada}: o índice serve para comparar as duas versões, não como valor absoluto. A revisão de literatura mostrou que ele, sozinho, não prevê compreensão.
+  \item \textbf{Um único avaliador}, que também construiu as duas versões e escreveu os testes. As medidas automatizadas tornam a avaliação repetível, mas não eliminam o viés.
+  \item \textbf{Nenhuma pessoa usou o portal.} A avaliação mostra que a versão ajustada cumpre o checklist, não que ela reduz tempo, erros ou abandono.
+  \item \textbf{Portal fictício}: a versão original foi montada para reunir barreiras comuns, e não copiada de um serviço real.
+  \item \textbf{Legibilidade aproximada}: o índice serve para comparar as versões, não como valor absoluto. A revisão de literatura mostrou que ele, sozinho, não prevê compreensão.
   \item \textbf{Revisão de literatura narrativa}, com pouca pesquisa brasileira disponível sobre o tema.
 \end{itemize}
 
 % ================= 4. CONCLUSÃO =================
 \section{Conclusão}
 
-O CLARO cumpriu seu objetivo principal: \textbf{traduzir a WCAG 2.2 e o W3C COGA num guia em português, organizado por dificuldade, que um time de produto consegue aplicar e verificar.} A tese do projeto foi sustentada pela avaliação: as barreiras cognitivas da versão original passaram quase todas despercebidas pelo verificador automático, mas foram identificadas, uma a uma, pelo checklist.
+O CLARO cumpriu seu objetivo principal: \textbf{traduzir a WCAG 2.2 e o W3C COGA num guia em português, organizado por dificuldade, que um time de produto consegue aplicar e verificar.} A tese do projeto foi sustentada pela avaliação: as barreiras cognitivas do portal original passaram despercebidas pelo verificador automático, que só viu problemas de contraste, mas foram identificadas, uma a uma, pelo checklist e pelos testes por tarefa. O checklist encontrou ainda 2 falhas na própria versão ajustada.
 
 A revisão de literatura mostrou que a evidência empírica sobre acessibilidade cognitiva na web ainda é pequena — só 5 dos 30 itens do checklist se apoiam em experimentos com pessoas — e que alguns consensos merecem cuidado: em textos de leitura fácil, as retomadas que obrigam a voltar no texto atrapalharam mais do que as frases longas. Ao mesmo tempo, a Lei nº 15.263/2025, de Linguagem Simples, já torna obrigatórias no setor público várias práticas do princípio Clareza.
 
@@ -228,7 +307,8 @@ O que o projeto ainda não mostrou é o efeito sobre pessoas reais. O CLARO entr
   \item \textbf{Auditoria de 5 serviços reais} (gov.br, matrícula escolar, agendamento de saúde, banco e e-commerce) com \textbf{dois avaliadores independentes}, medindo a concordância entre eles para encontrar itens ambíguos.
   \item \textbf{Teste com pessoas}: piloto com colegas e, após aprovação do Comitê de Ética, estudo com 12 participantes recrutados por dificuldade relatada, comparando as versões original e ajustada (conclusão, tempo, erros, pedidos de ajuda e NASA-TLX).
   \item \textbf{Validar o item C6 com o público}, conferindo a compreensão dos textos com pessoas.
-  \item \textbf{Automatizar o checklist} em testes de integração contínua, a partir do script desta avaliação.
+  \item \textbf{Automatizar o checklist} em testes de integração contínua, a partir dos 33 testes desta avaliação.
+  \item \textbf{Corrigir a falha O1} do portal ajustado (indicar o passo no login).
   \item \textbf{Biblioteca de componentes} a partir dos 36 trechos de código e mapeamento do checklist para a ABNT NBR 17225.
 \end{enumerate}
 
@@ -239,7 +319,7 @@ O que o projeto ainda não mostrou é o efeito sobre pessoas reais. O CLARO entr
 \toprule
 \textbf{Versão} & \textbf{Commit} & \textbf{Conteúdo} \\
 \midrule
-v1.0.0 & \href{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/commit/f25dd1b}{\texttt{f25dd1b}} & Avaliação analítica, resultados e conclusão \\
+v1.0.0 & \href{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/commit/467011d}{\texttt{467011d}} & Avaliação analítica com portal completo, resultados e conclusão \\
 v0.3.1 & \href{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/commit/bcc5855}{\texttt{bcc5855}} & Cronograma ajustado \\
 v0.3.0 & \href{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/commit/ddb4e1b}{\texttt{ddb4e1b}} & Revisão de literatura (2ª entrega) \\
 v0.2.0 & \href{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/commit/ff942bd}{\texttt{ff942bd}} & Perfis e normas (1ª entrega) \\
@@ -250,8 +330,7 @@ v0.1.0 & \href{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiv
 \begin{itemize}
   \item Resultados da avaliação: \url{https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/resultados/}
   \item Conclusão: \url{https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/conclusao/}
-  \item Demonstração — versão original: \url{https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/demo/original.html}
-  \item Demonstração — versão ajustada: \url{https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/demo/ajustada.html}
+  \item Demonstração (portal nas duas versões): \url{https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/demo/index.html}
   \item Script de medição: \texttt{avaliacao/medir.py} no repositório
 \end{itemize}
 
