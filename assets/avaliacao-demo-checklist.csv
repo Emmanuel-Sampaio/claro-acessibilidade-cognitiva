@@ -1,0 +1,31 @@
+﻿Item;Original atende (1/0);Justificativa original;Ajustada atende (1/0);Justificativa ajustada
+C1;0;Texto de abertura com uma frase de 47 palavras;1;"Frases com 4,6 palavras em média; seções com título"
+C2;1;Instruções e erros sem metáfora nem emoji (emoji só no banner);1;Mensagens literais
+C3;0;Termos sem explicação: eletivo, coparticipação, CNS, Erro 422;1;"Sem jargão; carteirinha em vez de CNS"
+C4;0;Botão principal diz só OK;1;Continuar, Confirmar consulta, Alterar nome
+C5;0;Instruções só no placeholder, que some ao digitar;1;Rótulo e dica visíveis em todos os campos
+C6;0;Texto justificado, 14 px, Flesch -16,7;0;Linhas curtas e Flesch 84,1, mas o nível de leitura não foi conferido com pessoas do público, como o item exige
+L1;1;Um único botão de ação;1;Uma ação principal por etapa
+L2;0;17 campos numa tela só;1;4 etapas, no máximo 4 campos por tela
+L3;0;Pede endereço completo, e-mail duas vezes e carteirinha;1;"7 dados; carteirinha pode ser mostrada no dia"
+L4;0;Carrossel troca a cada 3 s e pop-up abre sozinho em 5 s;1;Nenhuma mudança na tela sem ação da pessoa
+L5;0;Não diz o que é preciso nem quanto tempo leva;1;"Antes de começar: 4 minutos, o que ter em mãos; quanto falta em cada etapa"
+L6;0;Formulário é apagado quando a sessão acaba e depois da confirmação;1;Nada muda sem a pessoa pedir
+A1;0;Pede o e-mail duas vezes;1;Nenhum dado pedido duas vezes
+A2;0;CAPTCHA de conta e colar bloqueado na confirmação de e-mail;1;Sem CAPTCHA nem bloqueio de colar
+A3;0;Diz 30% sobre o valor de referência, sem o valor em reais;1;Você vai pagar R$ 45,00 no dia
+A4;0;Ajuda só por telefone, no rodapé;1;Ajuda por escrito no cabeçalho
+A5;0;Sem autocomplete;1;autocomplete em nome, nascimento e celular
+A6;0;0 de 3 campos mantidos ao recarregar;1;3 de 3 campos mantidos ao recarregar
+R1;0;"Sessão de 3 min sem ajuste; confirmação some em 3 s";1;"Sem limite de tempo; confirmação fica"
+R2;0;Sessão acaba sem aviso;1;Não se aplica: não há sessão com tempo
+R3;0;Carrossel sem pausa;1;Não se aplica: não há carrossel
+R4;0;0 de 3 campos mantidos após 3 min parado;1;3 de 3 campos mantidos após 3 min parado
+R5;1;Não se aplica: não há áudio nem vídeo;1;Não se aplica: não há áudio nem vídeo
+R6;0;Carrossel continua girando com reduzir movimento;1;"Respeita reduzir movimento; nada pisca"
+O1;1;Título Agendamento Eletivo diz onde a pessoa está;1;Título com a etapa: Seus dados (etapa 1 de 4)
+O2;0;Só Erro 422: dados inválidos, no topo;1;O CPF tem 11 números. Você digitou 9. Valor mantido no campo
+O3;0;Erro indicado só pela cor da borda;1;Texto Atenção, borda mais grossa e aviso ao leitor de tela
+O4;0;Envia sem revisão;1;Tela de revisão com botões Alterar
+O5;1;Não se aplica: página única;1;"Não se aplica: página única; botões com nomes consistentes"
+O6;0;Confirmação some em 3 s e a página volta ao início;1;Confirmação fica, com o próximo passo

@@ -1,0 +1,60 @@
+{
+  "original": {
+    "axe": [
+      {
+        "id": "color-contrast",
+        "impacto": "serious",
+        "ocorrencias": 2
+      }
+    ],
+    "campos_por_tela_max": 17,
+    "telas": 1,
+    "legibilidade": {
+      "indice": -16.7,
+      "palavras_por_frase": 47.0,
+      "palavras": 47,
+      "frases": 1
+    },
+    "mudancas_sem_acao_7s": {
+      "texto": 9,
+      "visibilidade": 1
+    },
+    "popup_abriu_sozinho": true,
+    "campos_mantidos_apos_3min": 0,
+    "campos_mantidos_apos_recarregar": 0,
+    "cpf_sem_pontos_aceito": false,
+    "erro_mensagem_geral": "Erro 422: dados inválidos.",
+    "campos_invalidos": 16,
+    "campos_invalidos_com_texto_explicativo": 0,
+    "campos_preenchidos_na_tarefa": 16,
+    "concluiu": true,
+    "confirmacao_visivel_apos_4s": false,
+    "valor_a_pagar_informado": false
+  },
+  "ajustada": {
+    "axe": [],
+    "legibilidade": {
+      "indice": 84.1,
+      "palavras_por_frase": 4.6,
+      "palavras": 37,
+      "frases": 8
+    },
+    "mudancas_sem_acao_7s": {
+      "texto": 0,
+      "visibilidade": 0
+    },
+    "erro_cpf_texto": "Atenção: o CPF tem 11 números. Você digitou 9.",
+    "erro_mantem_valor": true,
+    "exemplo_data": "sexta-feira, 4 de dezembro, às 08:00",
+    "total_informado": "Você vai pagar R$ 45,00 no dia da consulta.",
+    "campos_por_tela_max": 4,
+    "telas": 4,
+    "campos_preenchidos_na_tarefa": 7,
+    "concluiu": true,
+    "cpf_sem_pontos_aceito": true,
+    "confirmacao_visivel_apos_4s": true,
+    "campos_mantidos_apos_3min": 3,
+    "campos_mantidos_apos_recarregar": 3,
+    "popup_abriu_sozinho": false
+  }
+}
