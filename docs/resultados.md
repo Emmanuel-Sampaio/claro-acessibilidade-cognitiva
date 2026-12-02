@@ -1,6 +1,6 @@
 ---
 title: Resultados da avaliação
-description: Avaliação analítica do CLARO — um portal de clínica fictícia em duas versões, 7 páginas e 6 tarefas, medido com 33 testes automatizados, o checklist e a rubrica.
+description: Avaliação analítica do CLARO — um portal de clínica fictícia em duas versões, 7 páginas e 7 tarefas, medido com 33 testes automatizados, o checklist e a rubrica.
 ---
 
 # Resultados da avaliação
@@ -11,7 +11,7 @@ description: Avaliação analítica do CLARO — um portal de clínica fictícia
 
 O plano previa auditar 5 serviços reais com dois avaliadores e fazer um teste piloto com colegas. Sem tempo para envolver outras pessoas antes da entrega final, ele foi substituído por uma **avaliação analítica**, feita pelo autor, sobre um portal fictício construído para isso.
 
-**O portal da Clínica Exemplo** tem 7 páginas e 6 tarefas, cada uma pensada para exercitar um grupo de dificuldades ([ver a demonstração](demo/index.html)):
+**O portal da Clínica Exemplo** tem 7 páginas e 7 tarefas, cada uma pensada para exercitar um grupo de dificuldades ([ver a demonstração](demo/index.html)):
 
 | Tarefa | Página | Dificuldades mais exercitadas |
 |---|---|---|

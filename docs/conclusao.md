@@ -5,7 +5,7 @@ description: O que o projeto CLARO entregou, o que a avaliação mostrou, suas l
 
 # Conclusão
 
-**O CLARO cumpriu seu objetivo principal: traduzir a WCAG 2.2 e o W3C COGA num guia em português, organizado por dificuldade, que um time de produto consegue aplicar.** A avaliação analítica — um portal fictício de 7 páginas e 6 tarefas, em duas versões — mostrou que o checklist funciona como instrumento e que as barreiras cognitivas passam despercebidas pelas ferramentas automáticas. O efeito sobre pessoas reais ainda precisa ser testado.
+**O CLARO cumpriu seu objetivo principal: traduzir a WCAG 2.2 e o W3C COGA num guia em português, organizado por dificuldade, que um time de produto consegue aplicar.** A avaliação analítica — um portal fictício de 7 páginas e 7 tarefas, em duas versões — mostrou que o checklist funciona como instrumento e que as barreiras cognitivas passam despercebidas pelas ferramentas automáticas. O efeito sobre pessoas reais ainda precisa ser testado.
 
 ## O problema de partida
 
@@ -20,7 +20,7 @@ A norma já existia. A prática, não. A WCAG 2.2 deixa grande parte da orienta�
 | **Base normativa organizada**: 46 critérios da WCAG 2.2 ligados à cognição, os 58 padrões do COGA traduzidos e uma matriz que liga tudo | [Normas](normas/index.md) |
 | **Revisão de literatura** com 20 referências comentadas, conferidas na fonte | [Revisão de literatura](literatura.md) |
 | **Checklist de 30 itens**, cada um ligado à norma e à evidência que o sustenta, e **rubrica de 0 a 4** | [Checklist](checklist.md) · [Avaliação](avaliacao.md) |
-| **Avaliação analítica**: portal fictício de clínica com 7 páginas e 6 tarefas, em duas versões, medido com 33 testes automatizados, o checklist e a rubrica | [Resultados](resultados.md) · [Demonstração](demo/index.html) |
+| **Avaliação analítica**: portal fictício de clínica com 7 páginas e 7 tarefas, em duas versões, medido com 33 testes automatizados, o checklist e a rubrica | [Resultados](resultados.md) · [Demonstração](demo/index.html) |
 | **Site acessível**, sem violações no axe-core (WCAG 2.2 A/AA) nos temas claro e escuro | Este site |
 
 ## O que a avaliação mostrou

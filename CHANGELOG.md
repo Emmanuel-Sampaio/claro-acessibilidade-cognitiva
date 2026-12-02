@@ -8,7 +8,7 @@ Entrega final da disciplina.
 
 ### Adicionado
 
-- **Avaliação analítica**: portal fictício da Clínica Exemplo, com 7 páginas e 6 tarefas (entrar, marcar consulta, cancelar, ver exame, pagar e atendimento), em duas versões — uma com barreiras comuns e outra ajustada pelo CLARO. Medido com 33 testes automatizados (0 de 33 na original, 33 de 33 na ajustada), o checklist (1 de 30 contra 28 de 30) e cobertura por dificuldade. O axe-core só encontrou problemas de contraste na versão original.
+- **Avaliação analítica**: portal fictício da Clínica Exemplo, com 7 páginas e 7 tarefas (achar o que fazer, entrar, marcar consulta, cancelar, ver exame, pagar e atendimento), em duas versões — uma com barreiras comuns e outra ajustada pelo CLARO. Medido com 33 testes automatizados (0 de 33 na original, 33 de 33 na ajustada), o checklist (1 de 30 contra 28 de 30) e cobertura por dificuldade. O axe-core só encontrou problemas de contraste na versão original.
 - Páginas **Resultados da avaliação** e **Conclusão**.
 - **Demonstração** navegável das duas versões do portal, planilha com a pontuação item a item e script de medição.
 - **Kit de avaliação completo**: roteiro de auditoria, roteiro do teste com pessoas, triagem por dificuldade e termo de consentimento em linguagem simples.
