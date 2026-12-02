@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal do Beneficiário</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="demo">Demonstração do projeto CLARO · portal fictício · versão <b>original</b> · <a href="../ajustada/index.html">ver versão ajustada</a> · <a href="../index.html">sobre a demonstração</a></p>
+<header>
+  <span>Clínica Exemplo · Portal do Beneficiário</span>
+  <nav><a href="index.html">Início</a><a href="agendar.html">Consultas</a><a href="exame.html">Exames</a><a href="pagamento.html">Financeiro</a><a href="atendimento.html">Atendimento</a><a href="entrar.html">Login</a></nav>
+</header>
+<div class="banner" id="banner">Campanha de vacinação: garanta já a sua dose!</div>
+<main>
+  <h1>Bem-vindo(a)!</h1>
+  <p>Utilize os ícones abaixo para acessar as funcionalidades do portal. Para maiores informações acerca das coberturas contratuais, carências, coparticipações e demais condições, consulte o regulamento do plano disponível na área do beneficiário.</p>
+  <div class="icones">
+    <a href="agendar.html" title="Agendar">📅</a>
+    <a href="consultas.html" title="Minhas consultas">🗂️</a>
+    <a href="exame.html" title="Resultados">🧪</a>
+    <a href="pagamento.html" title="Financeiro">💲</a>
+    <a href="atendimento.html" title="Chat">💬</a>
+    <a href="entrar.html" title="Login">🔑</a>
+  </div>
+  <p class="cinza">Imagens meramente ilustrativas. Condições sujeitas a alteração sem aviso prévio.</p>
+</main>
+<a class="bolha" href="atendimento.html" title="Chat">💬</a>
+<div class="popup" id="popup"><div><p>Receba novidades e promoções exclusivas!</p><input placeholder="Seu e-mail"><button type="button" onclick="this.closest('.popup').style.display='none'">X</button></div></div>
+<footer>© Clínica Exemplo. Central de relacionamento: 0800 000 0000 (seg. a sex., 8h às 17h).</footer>
+<script>
+  const frases = ['Campanha de vacinação: garanta já a sua dose!', 'Novo app! Baixe agora 📱', 'Check-up completo com 20% OFF 🔥'];
+  let i = 0;
+  setInterval(() => { i = (i + 1) % frases.length; document.getElementById('banner').textContent = frases[i]; }, 3000);
+  setTimeout(() => { document.getElementById('popup').style.display = 'flex'; }, 5000);
+</script>
+</body>
+</html>

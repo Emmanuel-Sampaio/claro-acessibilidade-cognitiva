@@ -1541,7 +1541,7 @@
 
 
 <h1 id="conclusao">Conclusão<a class="headerlink" href="#conclusao" title="Link para esta seção">&para;</a></h1>
-<p><strong>O CLARO cumpriu seu objetivo principal: traduzir a WCAG 2.2 e o W3C COGA num guia em português, organizado por dificuldade, que um time de produto consegue aplicar.</strong> A avaliação analítica mostrou que o checklist funciona como instrumento e que as barreiras cognitivas passam despercebidas pelas ferramentas automáticas. O efeito sobre pessoas reais ainda precisa ser testado.</p>
+<p><strong>O CLARO cumpriu seu objetivo principal: traduzir a WCAG 2.2 e o W3C COGA num guia em português, organizado por dificuldade, que um time de produto consegue aplicar.</strong> A avaliação analítica — um portal fictício de 7 páginas e 6 tarefas, em duas versões — mostrou que o checklist funciona como instrumento e que as barreiras cognitivas passam despercebidas pelas ferramentas automáticas. O efeito sobre pessoas reais ainda precisa ser testado.</p>
 <h2 id="o-problema-de-partida">O problema de partida<a class="headerlink" href="#o-problema-de-partida" title="Link para esta seção">&para;</a></h2>
 <p>A norma já existia. A prática, não. A WCAG 2.2 deixa grande parte da orientação cognitiva no nível AAA, o COGA é extenso demais para a rotina de uma sprint, e as ferramentas automáticas não encontram texto confuso, fluxo longo, prazo curto ou erro incompreensível. A tese do projeto era que <strong>a lacuna não é de norma, é de tradução</strong>.</p>
 <h2 id="o-que-foi-entregue">O que foi entregue<a class="headerlink" href="#o-que-foi-entregue" title="Link para esta seção">&para;</a></h2>
@@ -1574,8 +1574,8 @@
 <td><a href="../checklist/">Checklist</a> · <a href="../avaliacao/">Avaliação</a></td>
 </tr>
 <tr>
-<td><strong>Avaliação analítica</strong>: a mesma tarefa em duas versões, medida com checklist, rubrica e testes automatizados</td>
-<td><a href="../resultados/">Resultados</a></td>
+<td><strong>Avaliação analítica</strong>: portal fictício de clínica com 7 páginas e 6 tarefas, em duas versões, medido com 33 testes automatizados, o checklist e a rubrica</td>
+<td><a href="../resultados/">Resultados</a> · <a href="../demo/">Demonstração</a></td>
 </tr>
 <tr>
 <td><strong>Site acessível</strong>, sem violações no axe-core (WCAG 2.2 A/AA) nos temas claro e escuro</td>
@@ -1585,10 +1585,10 @@
 </table>
 <h2 id="o-que-a-avaliacao-mostrou">O que a avaliação mostrou<a class="headerlink" href="#o-que-a-avaliacao-mostrou" title="Link para esta seção">&para;</a></h2>
 <ol>
-<li><strong>As ferramentas automáticas não bastam.</strong> Na versão original do agendamento, o axe-core apontou 1 problema. O checklist do CLARO apontou 25.</li>
-<li><strong>O checklist separa um serviço com barreiras de um serviço ajustado.</strong> 5 de 30 itens atendidos na versão original, 29 de 30 na ajustada.</li>
+<li><strong>As ferramentas automáticas não bastam.</strong> Nas 7 páginas do portal original, o axe-core só encontrou problemas de contraste. O checklist do CLARO encontrou 29 itens não atendidos, e os testes por tarefa mostraram perda de dados, códigos que expiram, cancelamento sem volta e resultado de exame indicado só por cor.</li>
+<li><strong>O checklist separa um serviço com barreiras de um serviço ajustado — e encontra falhas até no ajustado.</strong> 1 de 30 itens atendidos na versão original, 28 de 30 na ajustada. As 2 falhas da ajustada (nível de leitura não conferido com o público e login sem indicação de etapa) foram encontradas pelo próprio checklist.</li>
 <li><strong>Mudanças simples resolvem barreiras graves.</strong> Guardar o rascunho, tirar o limite de tempo, aceitar o CPF com ou sem pontos e mostrar o valor em reais não exigem tecnologia nova — exigem decisão.</li>
-<li><strong>Parte do checklist pode ser automatizada.</strong> Perda de dados, mudanças sem ação, limites de tempo e permanência das mensagens foram medidos por script.</li>
+<li><strong>Boa parte do checklist pode ser automatizada.</strong> 33 testes por script cobriram perda de dados, limites de tempo, mudanças sem ação, confirmação antes de ações destrutivas, siglas sem explicação e status só por cor.</li>
 </ol>
 <h2 id="o-que-a-revisao-de-literatura-mostrou">O que a revisão de literatura mostrou<a class="headerlink" href="#o-que-a-revisao-de-literatura-mostrou" title="Link para esta seção">&para;</a></h2>
 <ul>
@@ -1603,9 +1603,9 @@
 </ul>
 <h2 id="limitacoes">Limitações<a class="headerlink" href="#limitacoes" title="Link para esta seção">&para;</a></h2>
 <ul>
-<li>A avaliação foi feita por <strong>um único avaliador</strong>, que também construiu as duas versões da demonstração.</li>
+<li>A avaliação foi feita por <strong>um único avaliador</strong>, que também construiu as duas versões e escreveu os testes.</li>
 <li><strong>Nenhuma pessoa usou as versões</strong>: não há dados de tempo, erros, abandono ou carga cognitiva percebida.</li>
-<li>A demonstração cobre <strong>uma tarefa</strong>, num serviço fictício.</li>
+<li>A demonstração é um <strong>portal fictício</strong>: a versão original foi montada para reunir barreiras comuns, não copiada de um serviço real.</li>
 <li>A revisão de literatura é <strong>narrativa</strong>, e há pouca pesquisa brasileira sobre o tema.</li>
 </ul>
 <h2 id="trabalho-futuro">Trabalho futuro<a class="headerlink" href="#trabalho-futuro" title="Link para esta seção">&para;</a></h2>

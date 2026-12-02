@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atendimento — Clínica Exemplo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="demo">Demonstração do projeto CLARO · portal fictício · versão <b>ajustada</b> · <a href="../original/atendimento.html">ver versão original</a> · <a href="../index.html">sobre a demonstração</a></p>
+<header>
+  <div class="topo">
+    <a class="marca" href="index.html">Clínica Exemplo</a>
+    <a class="ajuda" href="atendimento.html">Ajuda: falar com uma pessoa por escrito</a>
+  </div>
+  <nav aria-label="Menu principal">
+    <ul class="menu">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="agendar.html">Marcar consulta</a></li>
+      <li><a href="consultas.html">Minhas consultas</a></li>
+      <li><a href="exame.html">Resultados de exames</a></li>
+      <li><a href="pagamento.html">Pagamentos</a></li>
+      <li><a href="entrar.html">Entrar</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h1>Atendimento</h1>
+  <p>Escolha um assunto ou escreva sua dúvida. Se o assistente não entender, uma pessoa da equipe responde por aqui, por escrito, em até 1 hora (de segunda a sexta, das 8h às 18h).</p>
+  <div class="cartao">
+    <!-- Assuntos em botões: menos digitação, menos ambiguidade (perfil Comunicação social) -->
+    <div role="group" aria-label="Assuntos mais comuns" class="acoes" style="margin-top:0">
+      <button type="button" class="secundario" data-assunto="remarcar">Remarcar consulta</button>
+      <button type="button" class="secundario" data-assunto="resultado">Entender um resultado</button>
+      <button type="button" class="secundario" data-assunto="boleto">Pagar ou pedir boleto</button>
+    </div>
+    <div id="conversa" role="log" aria-live="polite" aria-label="Conversa">
+      <p class="balao robo">Assistente: Olá. Sobre o que você quer falar?</p>
+    </div>
+    <form id="form" novalidate>
+      <label for="texto">Sua mensagem</label>
+      <input type="text" id="texto" name="texto" autocomplete="off">
+      <div class="acoes"><button type="submit" class="principal">Enviar mensagem</button>
+      <button type="button" class="secundario" id="pessoa">Falar com uma pessoa agora</button></div>
+    </form>
+  </div>
+  <p>Prefere telefone? 0800 000 0000, de segunda a sexta, das 8h às 18h.</p>
+</main>
+<script src="comum.js"></script>
+<script>
+  // Respostas literais: o que fazer e onde clicar, sem emoji no lugar de palavras
+  const RESPOSTAS = {
+    remarcar: 'Para remarcar, abra Minhas consultas, cancele a consulta atual e marque outra. Cancelar com 1 dia de antecedência não tem custo.',
+    resultado: 'Abra Resultados de exames. No topo há um resumo em linguagem simples. Se a dúvida continuar, posso chamar uma pessoa da equipe.',
+    boleto: 'Abra Pagamentos. Lá aparece quanto você deve, até quando, e o botão para gerar o boleto.',
+  };
+  const PALAVRAS = { remarcar: /remarc|mudar.*(dia|hor|data)|trocar.*(dia|hor|data)/i, resultado: /resultad|exame|laudo/i, boleto: /boleto|pagar|pagamento|parcel/i };
+  const conversa = document.getElementById('conversa');
+  let semEntender = 0, comPessoa = false;
+
+  function falar(quem, texto) {
+    const p = document.createElement('p');
+    p.className = 'balao ' + quem;
+    p.textContent = (quem === 'pessoa' ? 'Você: ' : quem === 'humano' ? 'Equipe: ' : 'Assistente: ') + texto;
+    conversa.append(p);
+  }
+  function chamarPessoa() {
+    if (comPessoa) return;
+    comPessoa = true;
+    falar('robo', 'Vou passar sua conversa para uma pessoa da equipe. Ela responde por aqui, por escrito, em até 1 hora. Você pode fechar a página: avisamos por SMS quando houver resposta.');
+  }
+  // Depois de 2 mensagens sem entender, a própria conversa passa para uma pessoa
+  function responder(texto) {
+    if (comPessoa) { falar('humano', 'Recebemos sua mensagem e respondemos em até 1 hora.'); return; }
+    const assunto = Object.keys(PALAVRAS).find((k) => PALAVRAS[k].test(texto));
+    if (assunto) { semEntender = 0; falar('robo', RESPOSTAS[assunto]); return; }
+    semEntender += 1;
+    if (semEntender >= 2) chamarPessoa();
+    else falar('robo', 'Não entendi. Escolha um dos assuntos acima ou escreva de outro jeito.');
+  }
+  document.querySelectorAll('[data-assunto]').forEach((b) => b.addEventListener('click', () => { falar('pessoa', b.textContent); falar('robo', RESPOSTAS[b.dataset.assunto]); }));
+  document.getElementById('pessoa').addEventListener('click', chamarPessoa);
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = texto.value.trim(); if (!t) return;
+    falar('pessoa', t); texto.value = ''; responder(t);
+  });
+</script>
+</body>
+</html>

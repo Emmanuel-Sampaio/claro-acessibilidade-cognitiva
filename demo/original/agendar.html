@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendamento</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="demo">Demonstração do projeto CLARO · portal fictício · versão <b>original</b> · <a href="../ajustada/agendar.html">ver versão ajustada</a> · <a href="../index.html">sobre a demonstração</a></p>
+<header>
+  <span>Clínica Exemplo · Portal do Beneficiário</span>
+  <nav><a href="index.html">Início</a><a href="agendar.html">Consultas</a><a href="exame.html">Exames</a><a href="pagamento.html">Financeiro</a><a href="atendimento.html">Atendimento</a></nav>
+</header>
+<main>
+  <span class="timer" id="timer">Sessão: 03:00</span>
+  <h1>Agendamento Eletivo</h1>
+  <p>Proceda ao preenchimento dos dados cadastrais do beneficiário titular ou dependente para efetivação do agendamento eletivo, observando-se que a não conformidade das informações prestadas com a base cadastral da operadora poderá ensejar o indeferimento da solicitação, sem prejuízo das demais cominações previstas no regulamento do plano.</p>
+  <p class="erro-geral" id="erro-geral"></p>
+  <form id="form" novalidate>
+    <div class="grade">
+      <input id="nome" placeholder="Nome completo do beneficiário">
+      <input id="cpf" placeholder="CPF (000.000.000-00)">
+      <input id="nasc" placeholder="Data de nascimento (DD/MM/AAAA)">
+      <input id="tel" placeholder="Telefone">
+      <input id="email" placeholder="E-mail">
+      <input id="email2" placeholder="Confirme o e-mail" onpaste="return false">
+      <select id="esp" aria-label="Especialidade"><option value="">Especialidade</option><option>Clínica geral</option><option>Cardiologia</option><option>Dermatologia</option></select>
+      <select id="unidade" aria-label="Unidade"><option value="">Unidade</option><option>Centro</option><option>Aldeota</option><option>Messejana</option></select>
+      <input id="data" placeholder="Data pretendida (DD/MM/AAAA)">
+      <select id="hora" aria-label="Horário"><option value="">Horário</option><option>08:00</option><option>09:30</option><option>14:00</option></select>
+      <select id="conv" aria-label="Plano"><option value="">Plano</option><option>Básico</option><option>Plus</option><option>Particular</option></select>
+      <input id="cart" placeholder="Nº da carteirinha (CNS/Carteira)">
+      <input id="cep" placeholder="CEP">
+      <input id="end" placeholder="Endereço">
+      <input id="cid" placeholder="Cidade">
+      <input id="captcha" placeholder="Quanto é 7 + 5?">
+    </div>
+    <p><textarea id="obs" placeholder="Observações"></textarea></p>
+    <p>Coparticipação de 30% sobre o valor de referência da consulta, conforme tabela vigente.</p>
+    <button type="submit">OK</button>
+  </form>
+  <p id="sucesso" style="color:#43a047"></p>
+</main>
+<footer>Dúvidas? Ligue 0800 000 0000 (seg. a sex., 8h às 17h). Atendimento somente por telefone.</footer>
+<script>
+  // Sessão de 3 minutos: quando acaba, apaga o formulário sem aviso
+  let resta = 180;
+  const timer = setInterval(() => {
+    resta--;
+    const m = String(Math.floor(resta / 60)).padStart(2, '0'), s = String(resta % 60).padStart(2, '0');
+    document.getElementById('timer').textContent = `Sessão: ${m}:${s}`;
+    if (resta <= 0) { clearInterval(timer); document.getElementById('form').reset(); resta = 180; }
+  }, 1000);
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    let ok = true;
+    document.querySelectorAll('#form input, #form select').forEach(c => c.classList.remove('invalido'));
+    ['nome','cpf','nasc','tel','email','email2','esp','unidade','data','hora','conv','cart','cep','end','cid','captcha'].forEach(id => {
+      const c = document.getElementById(id); if (!c.value.trim()) { c.classList.add('invalido'); ok = false; } });
+    if (!/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(cpf.value)) { cpf.classList.add('invalido'); ok = false; }
+    if (email.value !== email2.value) { email2.classList.add('invalido'); ok = false; }
+    if (captcha.value.trim() !== '12') { captcha.classList.add('invalido'); ok = false; }
+    if (!ok) { document.getElementById('erro-geral').textContent = 'Erro 422: dados inválidos.'; return; }
+    document.getElementById('erro-geral').textContent = '';
+    const msg = document.getElementById('sucesso');
+    msg.textContent = 'Solicitação registrada. Protocolo 48213-AG. Redirecionando...';
+    setTimeout(() => { msg.textContent = ''; document.getElementById('form').reset(); }, 3000);
+  });
+</script>
+</body>
+</html>

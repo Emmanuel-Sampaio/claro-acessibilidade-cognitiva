@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Avaliação analítica do CLARO — a mesma tarefa em duas versões, medida com o checklist, a rubrica e testes automatizados.">
+        <meta name="description" content="Avaliação analítica do CLARO — um portal de clínica fictícia em duas versões, 7 páginas e 6 tarefas, medido com 33 testes automatizados, o checklist e a rubrica.">
       
       
         <meta name="author" content="Emmanuel Sampaio">
@@ -1231,10 +1231,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#medidas" class="md-nav__link">
+  <a href="#testes-automatizados" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Medidas
+        Testes automatizados
       
     </span>
   </a>
@@ -1246,6 +1246,28 @@
     <span class="md-ellipsis">
       
         Checklist e rubrica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#por-dificuldade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por dificuldade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#falhas-encontradas-na-versao-ajustada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Falhas encontradas na versão ajustada
       
     </span>
   </a>
@@ -1428,10 +1450,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#medidas" class="md-nav__link">
+  <a href="#testes-automatizados" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Medidas
+        Testes automatizados
       
     </span>
   </a>
@@ -1443,6 +1465,28 @@
     <span class="md-ellipsis">
       
         Checklist e rubrica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#por-dificuldade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Por dificuldade
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#falhas-encontradas-na-versao-ajustada" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Falhas encontradas na versão ajustada
       
     </span>
   </a>
@@ -1497,87 +1541,283 @@
 
 
 <h1 id="resultados-da-avaliacao">Resultados da avaliação<a class="headerlink" href="#resultados-da-avaliacao" title="Link para esta seção">&para;</a></h1>
-<p><strong>Aplicar o CLARO a uma tarefa de agendamento levou o checklist de 5 para 29 itens atendidos e eliminou as perdas de dados medidas — e o verificador automático de acessibilidade só encontrou 1 problema na versão original, que tinha dezenas de barreiras cognitivas.</strong> Esse último resultado é a principal evidência a favor da tese do projeto: as barreiras cognitivas passam despercebidas pelas ferramentas.</p>
+<p><strong>No portal original, o verificador automático de acessibilidade só encontrou problemas de contraste — enquanto o checklist do CLARO encontrou 29 itens não atendidos e os testes por tarefa mostraram perda de dados, códigos que expiram, cancelamento sem volta e resultados de exame indicados só por cor.</strong> A versão ajustada atendeu 28 dos 30 itens; as 2 falhas que restaram foram encontradas pelo próprio checklist.</p>
 <h2 id="como-a-avaliacao-foi-feita">Como a avaliação foi feita<a class="headerlink" href="#como-a-avaliacao-foi-feita" title="Link para esta seção">&para;</a></h2>
-<p>O plano previa auditar 5 serviços reais com dois avaliadores e fazer um teste piloto com colegas. Sem tempo para envolver outras pessoas antes da entrega final, ele foi substituído por uma <strong>avaliação analítica</strong>, feita pelo autor:</p>
-<ol>
-<li><strong>Uma tarefa, duas versões.</strong> Um agendamento de consulta numa clínica fictícia:<ul>
-<li>a <a href="../demo/original.html">versão original</a> reúne, de propósito, barreiras comuns em serviços reais;</li>
-<li>a <a href="../demo/ajustada.html">versão ajustada</a> faz a mesma tarefa aplicando os princípios e o checklist do CLARO.</li>
-</ul>
-</li>
-<li><strong>Checklist e rubrica.</strong> As duas versões foram pontuadas item a item, com justificativa (<a href="../assets/avaliacao-demo-checklist.csv">planilha da pontuação</a>).</li>
-<li><strong>Medidas automatizadas.</strong> Um script com navegador automatizado (Playwright) fez a tarefa nas duas versões e mediu o que não depende de opinião: violações do axe-core (WCAG 2.2 A/AA), campos por tela, mudanças na tela sem ação da pessoa, dados mantidos depois de 3 minutos parado e depois de recarregar, aceitação do CPF sem pontos, mensagens de erro e permanência da confirmação. O script está no repositório (<code>avaliacao/medir.py</code>) e os números brutos em <a href="../assets/avaliacao-demo-medidas.json">avaliacao-demo-medidas.json</a>.</li>
-<li><strong>Legibilidade.</strong> Índice de Flesch adaptado ao português (<a href="../literatura/#leitura-e-linguagem">Martins et al., 1996</a>) no texto de abertura de cada versão, com sílabas contadas de forma aproximada.</li>
-</ol>
-<h2 id="medidas">Medidas<a class="headerlink" href="#medidas" title="Link para esta seção">&para;</a></h2>
+<p>O plano previa auditar 5 serviços reais com dois avaliadores e fazer um teste piloto com colegas. Sem tempo para envolver outras pessoas antes da entrega final, ele foi substituído por uma <strong>avaliação analítica</strong>, feita pelo autor, sobre um portal fictício construído para isso.</p>
+<p><strong>O portal da Clínica Exemplo</strong> tem 7 páginas e 6 tarefas, cada uma pensada para exercitar um grupo de dificuldades (<a href="../demo/">ver a demonstração</a>):</p>
 <table>
 <thead>
 <tr>
-<th>Medida</th>
+<th>Tarefa</th>
+<th>Página</th>
+<th>Dificuldades mais exercitadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Achar o que fazer</td>
+<td>Início</td>
+<td>Atenção, percepção, fadiga cognitiva</td>
+</tr>
+<tr>
+<td>Entrar com senha e código por SMS</td>
+<td>Entrar</td>
+<td>Memória, velocidade de processamento</td>
+</tr>
+<tr>
+<td>Marcar uma consulta</td>
+<td>Marcar consulta</td>
+<td>Memória, planejamento, velocidade, fadiga</td>
+</tr>
+<tr>
+<td>Cancelar uma consulta</td>
+<td>Minhas consultas</td>
+<td>Planejamento, comunicação social</td>
+</tr>
+<tr>
+<td>Entender o resultado de um exame</td>
+<td>Resultados de exames</td>
+<td>Leitura e linguagem, números, percepção</td>
+</tr>
+<tr>
+<td>Pagar, à vista ou parcelado</td>
+<td>Pagamentos</td>
+<td>Números e cálculo, atenção</td>
+</tr>
+<tr>
+<td>Tirar uma dúvida</td>
+<td>Atendimento</td>
+<td>Comunicação social, leitura</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A <a href="../demo/original/">versão original</a> reúne, de propósito, barreiras comuns em serviços reais.</li>
+<li>A <a href="../demo/ajustada/">versão ajustada</a> faz as mesmas tarefas aplicando os princípios e o checklist do CLARO.</li>
+</ul>
+<p><strong>Três instrumentos:</strong></p>
+<ol>
+<li><strong>33 testes automatizados.</strong> Um script com navegador automatizado (Playwright) faz cada tarefa como uma pessoa faria e registra o que acontece — inclusive esperando 70 segundos ou 3 minutos, com o relógio do navegador controlado. O script está no repositório (<code>avaliacao/medir.py</code>) e os números brutos em <a href="../assets/avaliacao-demo-medidas.json">avaliacao-demo-medidas.json</a>.</li>
+<li><strong>Checklist de 30 itens e rubrica</strong>, aplicados ao portal inteiro, com justificativa item a item (<a href="../assets/avaliacao-demo-checklist.csv">planilha da pontuação</a>).</li>
+<li><strong>Cobertura por dificuldade</strong>: para cada perfil, quantos dos seus itens prioritários do checklist foram atendidos.</li>
+</ol>
+<h2 id="testes-automatizados">Testes automatizados<a class="headerlink" href="#testes-automatizados" title="Link para esta seção">&para;</a></h2>
+<p>A versão original passou em <strong>0 dos 33</strong> testes; a ajustada, em <strong>33 dos 33</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Tarefa</th>
+<th>Teste</th>
 <th>Versão original</th>
 <th>Versão ajustada</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Violações do axe-core (WCAG 2.2 A/AA)</td>
-<td>1 regra (contraste)</td>
-<td>0</td>
+<td>Geral</td>
+<td>Nenhuma violação do axe-core (7 páginas)</td>
+<td>✗ 14 (só contraste)</td>
+<td>✓ 0</td>
 </tr>
 <tr>
-<td>Campos na tela mais cheia</td>
-<td>17</td>
-<td>4</td>
+<td></td>
+<td>Menu na mesma ordem em todas as páginas</td>
+<td>✗ 4 ordens</td>
+<td>✓ 1 ordem</td>
 </tr>
 <tr>
-<td>Dados que a pessoa precisa informar</td>
-<td>16</td>
-<td>7</td>
+<td>Início</td>
+<td>Nada muda na tela em 7 s sem ação</td>
+<td>✗ 3 mudanças</td>
+<td>✓ 0 mudanças</td>
 </tr>
 <tr>
-<td>Mudanças na tela em 7 s, sem ação da pessoa</td>
-<td>10 (carrossel e pop-up)</td>
-<td>0</td>
+<td></td>
+<td>Nenhum pop-up abre sozinho</td>
+<td>✗ abriu</td>
+<td>✓ não abre</td>
 </tr>
 <tr>
-<td>Campos mantidos depois de 3 min parado</td>
-<td>0 de 3</td>
-<td>3 de 3</td>
+<td></td>
+<td>Nenhum link só com ícone</td>
+<td>✗ 7 links</td>
+<td>✓ 0 links</td>
 </tr>
 <tr>
-<td>Campos mantidos depois de recarregar a página</td>
-<td>0 de 3</td>
-<td>3 de 3</td>
+<td></td>
+<td>Nenhuma animação contínua</td>
+<td>✗ há</td>
+<td>✓ não há</td>
 </tr>
 <tr>
-<td>CPF digitado sem pontos é aceito</td>
-<td>não</td>
-<td>sim</td>
+<td>Entrar</td>
+<td>Sem CAPTCHA</td>
+<td>✗ exige</td>
+<td>✓ não exige</td>
 </tr>
 <tr>
-<td>Campos com erro que têm texto dizendo como corrigir</td>
-<td>0 de 16</td>
-<td>todos</td>
+<td></td>
+<td>Colar na senha funciona</td>
+<td>✗ bloqueado</td>
+<td>✓ funciona</td>
 </tr>
 <tr>
-<td>Valor a pagar informado em reais</td>
-<td>não ("30% sobre o valor de referência")</td>
-<td>sim ("R$ 45,00 no dia")</td>
+<td></td>
+<td>CPF sem pontos aceito</td>
+<td>✗ não</td>
+<td>✓ sim</td>
 </tr>
 <tr>
-<td>Confirmação ainda visível 4 s depois</td>
-<td>não</td>
-<td>sim</td>
+<td></td>
+<td>Colar o código do SMS funciona</td>
+<td>✗ bloqueado</td>
+<td>✓ funciona</td>
 </tr>
 <tr>
-<td>Legibilidade do texto de abertura (Flesch PT)</td>
-<td>−16,7 (uma frase de 47 palavras)</td>
-<td>84,1 (4,6 palavras por frase)</td>
+<td></td>
+<td>Código continua no campo após 70 s</td>
+<td>✗ apagado</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td>Marcar consulta</td>
+<td>No máximo 8 campos por tela</td>
+<td>✗ 17 campos</td>
+<td>✓ 4 campos</td>
+</tr>
+<tr>
+<td></td>
+<td>Dados mantidos após 3 min parado</td>
+<td>✗ 0 de 3</td>
+<td>✓ 3 de 3</td>
+</tr>
+<tr>
+<td></td>
+<td>Dados mantidos após recarregar</td>
+<td>✗ 0 de 3</td>
+<td>✓ 3 de 3</td>
+</tr>
+<tr>
+<td></td>
+<td>Todo campo com erro tem explicação</td>
+<td>✗ 0 de 16</td>
+<td>✓ 4 de 4</td>
+</tr>
+<tr>
+<td></td>
+<td>Valor a pagar em reais</td>
+<td>✗ não</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td></td>
+<td>Confirmação visível após 4 s</td>
+<td>✗ sumiu</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td>Minhas consultas</td>
+<td>Pede confirmação antes de cancelar</td>
+<td>✗ apaga na hora</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td></td>
+<td>Cancelamento pode ser desfeito</td>
+<td>✗ não</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td></td>
+<td>Aviso visível após 4 s</td>
+<td>✗ sumiu</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td></td>
+<td>Nenhuma sigla sem explicação</td>
+<td>✗ 7 siglas</td>
+<td>✓ 0 siglas</td>
+</tr>
+<tr>
+<td>Resultado de exame</td>
+<td>Tem resumo em linguagem simples</td>
+<td>✗ não</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td></td>
+<td>Situação em texto, não só em cor</td>
+<td>✗ 0 de 8</td>
+<td>✓ 8 de 8</td>
+</tr>
+<tr>
+<td></td>
+<td>Nenhuma sigla sem explicação</td>
+<td>✗ 8 siglas</td>
+<td>✓ 0 siglas</td>
+</tr>
+<tr>
+<td></td>
+<td>Diz o que fazer</td>
+<td>✗ não</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td>Pagamento</td>
+<td>Parcelado mostra o total</td>
+<td>✗ não</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td></td>
+<td>Mostra a diferença em reais</td>
+<td>✗ não</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td></td>
+<td>Prazo com dia da semana</td>
+<td>✗ só 15/12</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td></td>
+<td>Sem contagem regressiva</td>
+<td>✗ há</td>
+<td>✓ não há</td>
+</tr>
+<tr>
+<td></td>
+<td>Código do boleto visível após 4 s</td>
+<td>✗ sumiu</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td>Atendimento</td>
+<td>Canal por escrito com uma pessoa</td>
+<td>✗ só telefone</td>
+<td>✓ sim</td>
+</tr>
+<tr>
+<td></td>
+<td>Robô passa para uma pessoa</td>
+<td>✗ nunca, em 5 tentativas</td>
+<td>✓ após 2 mensagens</td>
+</tr>
+<tr>
+<td></td>
+<td>Respostas sem emoji no lugar de palavras</td>
+<td>✗ com emoji</td>
+<td>✓ sem emoji</td>
 </tr>
 </tbody>
 </table>
-<p>Exemplo de mensagem de erro na versão ajustada: <em>"Atenção: o CPF tem 11 números. Você digitou 9."</em> — e o que foi digitado continua no campo.</p>
+<p><strong>Legibilidade (Flesch adaptado ao português, aproximado):</strong> texto de abertura do agendamento −16,7 na original e 84,1 na ajustada; primeiro texto do resultado de exame −19,1 na original e 72,7 na ajustada.</p>
+<div class="admonition warning">
+<p class="admonition-title">Como ler o placar de 33 a 0</p>
+<p>Os testes foram escritos pelo mesmo autor que construiu as duas versões, a partir do checklist. O placar mostra que a versão ajustada cumpre o que o CLARO pede — <strong>não</strong> prova que ela funciona melhor para pessoas. O resultado mais independente da tabela é o primeiro: uma ferramenta que o autor não controla (o axe-core) só viu problemas de contraste.</p>
+</div>
 <h2 id="checklist-e-rubrica">Checklist e rubrica<a class="headerlink" href="#checklist-e-rubrica" title="Link para esta seção">&para;</a></h2>
 <table>
 <thead>
@@ -1592,15 +1832,15 @@
 <tbody>
 <tr>
 <td><strong>C</strong> Clareza</td>
-<td>1 de 6</td>
-<td>1 · Grave</td>
+<td>0 de 6</td>
+<td>0 · Bloqueante</td>
 <td>5 de 6</td>
 <td>3 · Bom</td>
 </tr>
 <tr>
 <td><strong>L</strong> Leveza</td>
-<td>1 de 6</td>
-<td>1 · Grave</td>
+<td>0 de 6</td>
+<td>0 · Bloqueante</td>
 <td>6 de 6</td>
 <td>4 · Exemplar</td>
 </tr>
@@ -1620,43 +1860,104 @@
 </tr>
 <tr>
 <td><strong>O</strong> Orientação</td>
-<td>2 de 6</td>
-<td>1 · Grave</td>
-<td>6 de 6</td>
-<td>4 · Exemplar</td>
+<td>0 de 6</td>
+<td>0 · Bloqueante</td>
+<td>5 de 6</td>
+<td>3 · Bom</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>5 de 30</strong></td>
+<td><strong>1 de 30</strong></td>
 <td></td>
-<td><strong>29 de 30</strong></td>
+<td><strong>28 de 30</strong></td>
 <td></td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li><strong>Ritmo zerado pela regra do bloqueio:</strong> a versão original apaga o formulário quando a sessão de 3 minutos acaba, sem aviso. Quem precisa de mais tempo para preencher 16 dados não consegue concluir a tarefa.</li>
-<li><strong>O item que a versão ajustada não atende (C6):</strong> o texto tem linhas curtas e boa pontuação no índice de Flesch, mas o checklist exige que o nível de leitura seja <strong>conferido com pessoas do público</strong> — e isso não foi feito. A própria revisão de literatura mostra que o índice sozinho não prevê compreensão (<a href="../literatura/#leitura-e-linguagem">Fajardo et al., 2014</a>).</li>
-<li>Itens marcados como "não se aplica" (por exemplo, R5: não há áudio nem vídeo) contam como atendidos, como o checklist orienta.</li>
+<li><strong>Ritmo zerado pela regra do bloqueio na original:</strong> o código do SMS é apagado após 60 segundos e o agendamento é apagado após 3 minutos. Quem precisa de mais tempo não conclui as tarefas. O único item "atendido" (R5) é um "não se aplica": não há áudio nem vídeo.</li>
+</ul>
+<h2 id="por-dificuldade">Por dificuldade<a class="headerlink" href="#por-dificuldade" title="Link para esta seção">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Dificuldade</th>
+<th>Itens prioritários atendidos: original</th>
+<th>Ajustada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atenção</td>
+<td>1 de 6</td>
+<td>6 de 6</td>
+</tr>
+<tr>
+<td>Memória</td>
+<td>0 de 6</td>
+<td>6 de 6</td>
+</tr>
+<tr>
+<td>Leitura e linguagem</td>
+<td>0 de 5</td>
+<td>4 de 5</td>
+</tr>
+<tr>
+<td>Números e cálculo</td>
+<td>0 de 4</td>
+<td>4 de 4</td>
+</tr>
+<tr>
+<td>Planejamento e organização</td>
+<td>0 de 6</td>
+<td>5 de 6</td>
+</tr>
+<tr>
+<td>Velocidade de processamento</td>
+<td>1 de 5</td>
+<td>5 de 5</td>
+</tr>
+<tr>
+<td>Percepção</td>
+<td>1 de 5</td>
+<td>4 de 5</td>
+</tr>
+<tr>
+<td>Comunicação social</td>
+<td>0 de 5</td>
+<td>5 de 5</td>
+</tr>
+<tr>
+<td>Fadiga cognitiva</td>
+<td>0 de 6</td>
+<td>6 de 6</td>
+</tr>
+</tbody>
+</table>
+<h2 id="falhas-encontradas-na-versao-ajustada">Falhas encontradas na versão ajustada<a class="headerlink" href="#falhas-encontradas-na-versao-ajustada" title="Link para esta seção">&para;</a></h2>
+<p>O checklist também apontou problemas na versão que foi construída para atendê-lo — sinal de que ele funciona como instrumento, e não só como lista de boas intenções:</p>
+<ul>
+<li><strong>C6 — nível de leitura não conferido com o público.</strong> Os textos têm frases curtas e boa pontuação no índice de Flesch, mas o item exige conferir a compreensão com pessoas. A revisão de literatura mostra que o índice sozinho não prevê compreensão (<a href="../literatura/#leitura-e-linguagem">Fajardo et al., 2014</a>).</li>
+<li><strong>O1 — login sem indicação de etapa.</strong> O login tem 2 passos (senha e código do SMS), mas não diz "passo 1 de 2". Quem se perde no meio não sabe quanto falta.</li>
 </ul>
 <h2 id="o-que-os-resultados-mostram">O que os resultados mostram<a class="headerlink" href="#o-que-os-resultados-mostram" title="Link para esta seção">&para;</a></h2>
 <ol>
-<li><strong>As ferramentas automáticas não veem barreiras cognitivas.</strong> A versão original teve 1 violação no axe-core e 25 itens do checklist não atendidos. É a lacuna descrita em <a href="../problema/">O problema</a>, agora medida.</li>
-<li><strong>O checklist funciona como instrumento.</strong> Os 30 itens puderam ser aplicados a uma tarefa concreta, cada um com uma justificativa verificável, e a rubrica separou com clareza as duas versões.</li>
-<li><strong>Parte do checklist pode ser verificada por script.</strong> Perda de dados, mudanças sem ação, tempo, formatos aceitos e permanência das mensagens foram medidos de forma automática — um caminho para levar o CLARO a testes de integração contínua.</li>
-<li><strong>O que não dá para medir sem pessoas continua em aberto.</strong> Compreensão real, esforço percebido e tempo de conclusão só aparecem em testes com usuários.</li>
+<li><strong>As ferramentas automáticas não veem barreiras cognitivas.</strong> Nas 7 páginas da original, o axe-core encontrou 14 problemas — todos de contraste. CAPTCHA, código que expira, sessão que apaga o formulário, cancelamento sem volta, resultado de exame só por cor e robô sem saída passaram despercebidos.</li>
+<li><strong>O checklist separa um serviço com barreiras de um serviço ajustado</strong> — e também encontra falhas no serviço ajustado.</li>
+<li><strong>Boa parte do checklist pode virar teste automatizado.</strong> Perda de dados, limites de tempo, mudanças sem ação, confirmação antes de ações destrutivas, siglas sem explicação e status só por cor foram medidos por script — um caminho para levar o CLARO à integração contínua.</li>
+<li><strong>Mudanças simples resolvem barreiras graves.</strong> Nenhuma correção exigiu tecnologia nova: guardar o rascunho, tirar limites de tempo, explicar siglas, mostrar o total em reais, pedir confirmação e oferecer uma pessoa por escrito.</li>
 </ol>
 <h2 id="limitacoes">Limitações<a class="headerlink" href="#limitacoes" title="Link para esta seção">&para;</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Leia os resultados com estas ressalvas</p>
 <ul>
-<li><strong>Um único avaliador, que também construiu as duas versões.</strong> As medidas automatizadas reduzem esse viés, mas não o eliminam. A versão original foi montada para reunir barreiras comuns, não copiada de um serviço real.</li>
-<li><strong>Nenhuma pessoa usou as versões.</strong> A avaliação mostra que a versão ajustada cumpre o checklist, não que ela reduz tempo, erros ou abandono. A <a href="../avaliacao/#hipotese-a-testar">hipótese do projeto</a> continua por testar.</li>
-<li><strong>Uma tarefa só.</strong> Agendamento de consulta não representa todos os serviços.</li>
-<li><strong>Legibilidade aproximada.</strong> As sílabas foram contadas por grupos de vogais; o índice serve para comparar as duas versões, não como valor absoluto.</li>
+<li><strong>Um único avaliador, que também construiu as duas versões e escreveu os testes.</strong> As medidas automatizadas tornam a avaliação repetível, mas não eliminam o viés.</li>
+<li><strong>Nenhuma pessoa usou o portal.</strong> A avaliação mostra que a versão ajustada cumpre o checklist, não que ela reduz tempo, erros ou abandono. A <a href="../avaliacao/#hipotese-a-testar">hipótese do projeto</a> continua por testar.</li>
+<li><strong>Portal fictício.</strong> A versão original foi montada para reunir barreiras comuns, não copiada de um serviço real.</li>
+<li><strong>Legibilidade aproximada.</strong> As sílabas foram contadas por grupos de vogais; o índice serve para comparar as versões, não como valor absoluto.</li>
 </ul>
 </div>
-<p>Os próximos passos para superar essas limitações estão na <a href="../conclusao/#trabalho-futuro">conclusão</a>.</p>
+<p>Os próximos passos estão na <a href="../conclusao/#trabalho-futuro">conclusão</a>.</p>
 
 
 

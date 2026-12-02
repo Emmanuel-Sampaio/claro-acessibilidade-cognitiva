@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resultado do exame de sangue — Clínica Exemplo</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="demo">Demonstração do projeto CLARO · portal fictício · versão <b>ajustada</b> · <a href="../original/exame.html">ver versão original</a> · <a href="../index.html">sobre a demonstração</a></p>
+<header>
+  <div class="topo">
+    <a class="marca" href="index.html">Clínica Exemplo</a>
+    <a class="ajuda" href="atendimento.html">Ajuda: falar com uma pessoa por escrito</a>
+  </div>
+  <nav aria-label="Menu principal">
+    <ul class="menu">
+      <li><a href="index.html">Início</a></li>
+      <li><a href="agendar.html">Marcar consulta</a></li>
+      <li><a href="consultas.html">Minhas consultas</a></li>
+      <li><a href="exame.html">Resultados de exames</a></li>
+      <li><a href="pagamento.html">Pagamentos</a></li>
+      <li><a href="entrar.html">Entrar</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <h1>Resultado do exame de sangue</h1>
+  <p class="dica">Coletado em 20 de novembro de 2026.</p>
+
+  <!-- Resumo primeiro, em linguagem simples (C1, COGA 4.4.8; perfis Leitura e Fadiga) -->
+  <section class="cartao destaque" aria-labelledby="t-resumo" id="resumo">
+    <h2 id="t-resumo">Resumo</h2>
+    <p>6 dos 8 valores estão dentro do esperado.</p>
+    <p>2 estão acima do esperado: a glicose e a hemoglobina glicada. As duas medem o açúcar no sangue.</p>
+    <p><b>O que fazer:</b> mostre este resultado ao seu médico. Se ainda não tem consulta, <a href="agendar.html">marque uma</a>.</p>
+    <p class="dica">Este resumo ajuda a entender o laudo, mas não substitui a avaliação do seu médico.</p>
+  </section>
+
+  <!-- Situação em texto, não só em cor (O3, perfil Percepção); siglas explicadas (C3) -->
+  <h2>Todos os valores</h2>
+  <table>
+    <caption class="dica" style="text-align:left">Seu resultado comparado com o valor esperado para adultos.</caption>
+    <thead><tr><th scope="col">Exame</th><th scope="col">Seu resultado</th><th scope="col">Esperado</th><th scope="col">Situação</th></tr></thead>
+    <tbody>
+      <tr><td>Glicose em jejum</td><td>112 mg/dL</td><td>de 70 a 99</td><td class="situacao acima">▲ Acima do esperado</td></tr>
+      <tr><td>Hemoglobina glicada (<abbr title="hemoglobina glicada">HbA1c</abbr>)</td><td>6,1%</td><td>menos de 5,7%</td><td class="situacao acima">▲ Acima do esperado</td></tr>
+      <tr><td>Colesterol total</td><td>180 mg/dL</td><td>menos de 190</td><td class="situacao dentro">✓ Dentro do esperado</td></tr>
+      <tr><td>Colesterol “ruim” (<abbr title="lipoproteína de baixa densidade">LDL</abbr>)</td><td>98 mg/dL</td><td>menos de 130</td><td class="situacao dentro">✓ Dentro do esperado</td></tr>
+      <tr><td>Colesterol “bom” (<abbr title="lipoproteína de alta densidade">HDL</abbr>)</td><td>52 mg/dL</td><td>mais de 40</td><td class="situacao dentro">✓ Dentro do esperado</td></tr>
+      <tr><td>Triglicerídeos (gordura no sangue)</td><td>140 mg/dL</td><td>menos de 150</td><td class="situacao dentro">✓ Dentro do esperado</td></tr>
+      <tr><td>Tireoide (<abbr title="hormônio estimulante da tireoide">TSH</abbr>)</td><td>2,1 mUI/L</td><td>de 0,4 a 4,0</td><td class="situacao dentro">✓ Dentro do esperado</td></tr>
+      <tr><td>Creatinina (função dos rins)</td><td>0,9 mg/dL</td><td>de 0,6 a 1,1</td><td class="situacao dentro">✓ Dentro do esperado</td></tr>
+    </tbody>
+  </table>
+
+  <details>
+    <summary>O que significa “mg/dL”?</summary>
+    <p>É a unidade de medida: miligramas em cada decilitro de sangue. Você não precisa fazer nenhuma conta — compare o seu resultado com o valor esperado na mesma linha.</p>
+  </details>
+  <details>
+    <summary>Ver o laudo completo, com o texto técnico</summary>
+    <p>Valores de referência para a população adulta. Podem variar entre laboratórios conforme o método. A interpretação cabe ao médico que pediu o exame.</p>
+  </details>
+  <p>Ficou com dúvida? <a href="atendimento.html">Fale com uma pessoa da equipe por escrito</a>.</p>
+</main>
+<script src="comum.js"></script>
+</body>
+</html>

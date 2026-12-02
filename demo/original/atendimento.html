@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atendimento</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<p class="demo">Demonstração do projeto CLARO · portal fictício · versão <b>original</b> · <a href="../ajustada/atendimento.html">ver versão ajustada</a> · <a href="../index.html">sobre a demonstração</a></p>
+<header>
+  <span>Clínica Exemplo · Portal do Beneficiário</span>
+  <nav><a href="atendimento.html">Atendimento</a><a href="index.html">Início</a><a href="exame.html">Exames</a><a href="agendar.html">Consultas</a></nav>
+</header>
+<main>
+  <h1>Assistente virtual</h1>
+  <div class="chat" id="chat"><p>🤖 Olá! 😄 Como posso te ajudar hoje?</p></div>
+  <form id="form"><p><input id="texto" placeholder="Digite aqui..."></p><button type="submit">➤</button></form>
+</main>
+<footer>Atendimento humano somente por telefone: 0800 000 0000 (seg. a sex., 8h às 17h).</footer>
+<script>
+  // O robô só entende frases exatas e nunca passa para uma pessoa
+  const conhecidas = { 'segunda via': 'Acesse Financeiro > 2ª via 😉' };
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const t = texto.value.trim(); if (!t) return;
+    chat.insertAdjacentHTML('beforeend', `<p>👤 ${t.replace(/</g, '&lt;')}</p>`);
+    const r = conhecidas[t.toLowerCase()] || 'Hmm, não entendi 🤔 Pode reformular?';
+    chat.insertAdjacentHTML('beforeend', `<p>🤖 ${r}</p>`);
+    texto.value = ''; chat.scrollTop = chat.scrollHeight;
+  });
+</script>
+</body>
+</html>
