@@ -1800,7 +1800,7 @@
 
 
   
-    <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/edit/main/site/historico.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/edit/main/CLARO/historico.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -1814,21 +1814,21 @@
 <p>Reorganização do repositório. O site e os resultados não mudaram.</p>
 <h3 id="mudado">Mudado<a class="headerlink" href="#mudado" title="Link para esta seção">&para;</a></h3>
 <ul>
-<li>Pastas com nomes que dizem o que contêm: <code>site/</code> (texto do site), <code>portal-de-exemplo/</code> (código da clínica fictícia), <code>avaliacao/</code> (scripts e resultados) e <code>relatorios/</code> (uma pasta por entrega).</li>
-<li>As duas versões do portal passaram a se chamar <strong>versão com barreiras</strong> e <strong>versão com o CLARO</strong> (antes, "original" e "ajustada"), no código, no site, no relatório e nos slides. O endereço do portal passou a ser <code>/portal-de-exemplo/</code>.</li>
-<li>Portal de exemplo: a lógica de cada página saiu de dentro do HTML para um arquivo próprio em <code>logica/</code>; as partes repetidas (cabeçalho, rodapé, faixa, ilustração) foram para <code>portal-de-exemplo/partes-repetidas/</code>.</li>
-<li>As páginas montadas do portal não ficam mais no repositório: o GitHub Actions roda <code>portal-de-exemplo/montar_portal.py</code> antes de publicar.</li>
-<li><code>avaliacao/medir.py</code> roda com um comando só (sobe o próprio servidor e acha as ferramentas sozinho).</li>
-<li>CAPTCHA da versão com barreiras: o botão de recarregar gera outra imagem.</li>
+<li>Pastas com nomes de uma palavra: <code>CLARO/</code> (o texto do guia, que vira o site), <code>Prototipo/</code> (o site fictício da clínica), <code>Métricas/</code> (scripts e resultados da avaliação) e <code>Entregas/</code> (relatórios e slides).</li>
+<li>As duas versões do protótipo passaram a se chamar <strong>versão padrão</strong> (com barreiras) e <strong>versão adaptada</strong> (com o CLARO), no código, no site, no relatório e nos slides. Endereço do protótipo: <code>/Prototipo/</code>.</li>
+<li>Em cada versão, as páginas ficam em <code>Paginas/</code>, a lógica em <code>Scripts/</code> (um arquivo por página, com o mesmo nome) e o visual em <code>Estilos/</code>; cabeçalho, rodapé e ícones ficam em <code>Prototipo/Componentes/</code>.</li>
+<li>As páginas montadas do protótipo não ficam mais no repositório: o GitHub Actions roda <code>Prototipo/montar.py</code> antes de publicar.</li>
+<li><code>Métricas/medir.py</code> roda com um comando só.</li>
+<li>CAPTCHA da versão padrão: o botão de recarregar gera outra imagem.</li>
 <li>O histórico de versões virou esta página do site.</li>
 </ul>
 <h2 id="100-2026-12-03"><a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/releases/tag/v1.0.0">1.0.0</a> — 2026-12-03<a class="headerlink" href="#100-2026-12-03" title="Link para esta seção">&para;</a></h2>
 <p>Entrega final da disciplina.</p>
 <h3 id="adicionado">Adicionado<a class="headerlink" href="#adicionado" title="Link para esta seção">&para;</a></h3>
 <ul>
-<li><strong>Avaliação analítica</strong>: portal fictício da Clínica Exemplo, com 7 páginas e 7 tarefas (achar o que fazer, entrar, marcar consulta, cancelar, ver exame, pagar e atendimento), em duas versões — uma com barreiras comuns e outra com o CLARO. As duas versões têm a mesma marca e o mesmo visual, com fontes e ícones próprios. Medido com três ferramentas automáticas por página (axe-core, HTML_CodeSniffer e Lighthouse: nota média 94 na versão com barreiras e 100 na versão com o CLARO), 34 testes por tarefa (0 de 34 na versão com barreiras, 34 de 34 na versão com o CLARO), o checklist (1 de 30 contra 29 de 30) e cobertura por dificuldade. As ferramentas só encontraram problemas técnicos na versão com barreiras (contraste, nome acessível e alvo pequeno), nenhuma barreira cognitiva.</li>
+<li><strong>Avaliação analítica</strong>: portal fictício da Clínica Exemplo, com 7 páginas e 7 tarefas (achar o que fazer, entrar, marcar consulta, cancelar, ver exame, pagar e atendimento), em duas versões — uma padrão, com barreiras comuns, e outra adaptada com o CLARO. As duas versões têm a mesma marca e o mesmo visual, com fontes e ícones próprios. Medido com três ferramentas automáticas por página (axe-core, HTML_CodeSniffer e Lighthouse: nota média 94 na versão padrão e 100 na adaptada), 34 testes por tarefa (0 de 34 na versão padrão, 34 de 34 na adaptada), o checklist (1 de 30 contra 29 de 30) e cobertura por dificuldade. As ferramentas só encontraram problemas técnicos na versão padrão (contraste, nome acessível e alvo pequeno), nenhuma barreira cognitiva.</li>
 <li>Páginas <strong>Resultados da avaliação</strong> e <strong>Conclusão</strong>.</li>
-<li><strong>Demonstração</strong> navegável das duas versões do portal (código em <code>portal-de-exemplo/</code>), planilha com a pontuação item a item, dados de acessibilidade por página e scripts de medição.</li>
+<li><strong>Demonstração</strong> navegável das duas versões do portal (código em <code>Prototipo/</code>), planilha com a pontuação item a item, dados de acessibilidade por página e scripts de medição.</li>
 <li><strong>Kit de avaliação completo</strong>: roteiro de auditoria, roteiro do teste com pessoas, triagem por dificuldade e termo de consentimento em linguagem simples.</li>
 </ul>
 <h3 id="alterado">Alterado<a class="headerlink" href="#alterado" title="Link para esta seção">&para;</a></h3>

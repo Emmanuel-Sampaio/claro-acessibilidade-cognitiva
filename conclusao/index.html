@@ -1532,7 +1532,7 @@
 
 
   
-    <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/edit/main/site/conclusao.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/edit/main/CLARO/conclusao.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -1575,7 +1575,7 @@
 </tr>
 <tr>
 <td><strong>Avaliação analítica</strong>: portal fictício de clínica com 7 páginas e 7 tarefas, em duas versões com a mesma marca, medido com três ferramentas automáticas (axe-core, HTML_CodeSniffer e Lighthouse), 34 testes por tarefa, o checklist e a rubrica</td>
-<td><a href="../resultados/">Resultados</a> · <a href="../portal-de-exemplo/">Portal de exemplo</a></td>
+<td><a href="../resultados/">Resultados</a> · <a href="../Prototipo/">Protótipo</a></td>
 </tr>
 <tr>
 <td><strong>Site acessível</strong>, sem violações no axe-core (WCAG 2.2 A/AA) nos temas claro e escuro</td>
@@ -1585,8 +1585,8 @@
 </table>
 <h2 id="o-que-a-avaliacao-mostrou">O que a avaliação mostrou<a class="headerlink" href="#o-que-a-avaliacao-mostrou" title="Link para esta seção">&para;</a></h2>
 <ol>
-<li><strong>As ferramentas automáticas não bastam.</strong> Lighthouse, axe-core e HTML_CodeSniffer deram nota média 94 à versão com barreiras e só apontaram contraste, nome acessível e alvo pequeno. O checklist do CLARO encontrou 29 itens não atendidos, e os testes por tarefa mostraram perda de dados, códigos que expiram, cancelamento sem volta e resultado de exame indicado só por cor.</li>
-<li><strong>O checklist separa um serviço com barreiras de um serviço ajustado — e encontra falhas até no ajustado.</strong> 1 de 30 itens atendidos na versão com barreiras, 29 de 30 na versão com o CLARO. A falha que resta (nível de leitura não conferido com o público) foi encontrada pelo próprio checklist, assim como a do login sem indicação de etapa, corrigida nesta versão.</li>
+<li><strong>As ferramentas automáticas não bastam.</strong> Lighthouse, axe-core e HTML_CodeSniffer deram nota média 94 à versão padrão e só apontaram contraste, nome acessível e alvo pequeno. O checklist do CLARO encontrou 29 itens não atendidos, e os testes por tarefa mostraram perda de dados, códigos que expiram, cancelamento sem volta e resultado de exame indicado só por cor.</li>
+<li><strong>O checklist separa um serviço com barreiras de um serviço ajustado — e encontra falhas até no ajustado.</strong> 1 de 30 itens atendidos na versão padrão, 29 de 30 na versão adaptada. A falha que resta (nível de leitura não conferido com o público) foi encontrada pelo próprio checklist, assim como a do login sem indicação de etapa, corrigida nesta versão.</li>
 <li><strong>Mudanças simples resolvem barreiras graves.</strong> Guardar o rascunho, tirar o limite de tempo, aceitar o CPF com ou sem pontos e mostrar o valor em reais não exigem tecnologia nova nem mudança de visual — exigem decisão.</li>
 <li><strong>Boa parte do checklist pode ser automatizada.</strong> 34 testes por script cobriram perda de dados, limites de tempo, mudanças sem ação, confirmação antes de ações destrutivas, siglas sem explicação e status só por cor.</li>
 </ol>
@@ -1605,14 +1605,14 @@
 <ul>
 <li>A avaliação foi feita por <strong>um único avaliador</strong>, que também construiu as duas versões e escreveu os testes.</li>
 <li><strong>Nenhuma pessoa usou as versões</strong>: não há dados de tempo, erros, abandono ou carga cognitiva percebida.</li>
-<li>O portal de exemplo é <strong>fictício</strong>: a versão com barreiras foi montada para reunir barreiras comuns, não copiada de um serviço real.</li>
+<li>O protótipo é <strong>fictício</strong>: a versão padrão foi montada para reunir barreiras comuns, não copiada de um serviço real.</li>
 <li>A revisão de literatura é <strong>narrativa</strong>, e há pouca pesquisa brasileira sobre o tema.</li>
 </ul>
 <h2 id="trabalho-futuro">Trabalho futuro<a class="headerlink" href="#trabalho-futuro" title="Link para esta seção">&para;</a></h2>
 <p>O plano original de avaliação continua válido e fica pronto para ser executado com o <a href="../avaliacao/#kit-de-avaliacao">kit de avaliação</a>:</p>
 <ol>
 <li><strong>Auditoria de 5 serviços reais</strong> (gov.br, matrícula escolar, agendamento de saúde, banco e e-commerce), com <strong>dois avaliadores independentes</strong>, para medir a concordância entre eles e achar itens ambíguos.</li>
-<li><strong>Teste com pessoas</strong>: piloto com colegas e, depois da aprovação do Comitê de Ética, o estudo com 12 participantes recrutados por dificuldade relatada, comparando a versão com barreiras e a versão com o CLARO.</li>
+<li><strong>Teste com pessoas</strong>: piloto com colegas e, depois da aprovação do Comitê de Ética, o estudo com 12 participantes recrutados por dificuldade relatada, comparando a versão padrão e a versão adaptada.</li>
 <li><strong>Validar o item C6 com o público</strong>: conferir a compreensão dos textos com pessoas, como pede a Lei de Linguagem Simples.</li>
 <li><strong>Automatizar o que for possível</strong> do checklist em testes de integração contínua.</li>
 <li><strong>Biblioteca de componentes</strong> a partir dos 36 trechos de código, e mapeamento do checklist para a ABNT NBR 17225.</li>
