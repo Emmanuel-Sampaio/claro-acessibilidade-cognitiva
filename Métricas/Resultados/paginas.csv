@@ -1,0 +1,15 @@
+﻿Página;Versão;Lighthouse (0-100);axe-core: ocorrências;axe-core: regras;HTML_CodeSniffer: erros;HTML_CodeSniffer: avisos;Testes do CLARO reprovados;Testes do CLARO na página;Palavras;Menor fonte (px);Controles só com ícone;Mudanças sem ação em 7 s
+Início;padrão;91;13;color-contrast label-content-name-mismatch target-size;9;10;4;4;140;10.5;15;7
+Início;adaptada;100;0;;0;5;0;4;104;16;0;0
+Entrar;padrão;94;5;color-contrast label-content-name-mismatch;3;10;6;6;48;10.5;11;0
+Entrar;adaptada;100;0;;0;9;0;6;73;16;0;0
+Marcar consulta;padrão;96;12;color-contrast label-content-name-mismatch;11;12;6;6;109;10.5;11;7
+Marcar consulta;adaptada;100;0;;0;2;0;6;41;16;0;0
+Minhas consultas;padrão;94;12;color-contrast label-content-name-mismatch;11;7;4;4;78;10.5;14;0
+Minhas consultas;adaptada;100;0;;0;1;0;4;101;15;0;0
+Resultado de exame;padrão;94;14;color-contrast label-content-name-mismatch;13;6;4;4;168;10.5;14;0
+Resultado de exame;adaptada;100;0;;0;1;0;4;233;16;0;0
+Pagamento;padrão;96;8;color-contrast label-content-name-mismatch;7;8;5;5;54;10.5;11;7
+Pagamento;adaptada;100;0;;0;2;0;5;78;16;0;0
+Atendimento;padrão;94;7;color-contrast label-content-name-mismatch;6;4;3;3;41;10.5;10;0
+Atendimento;adaptada;100;0;;0;1;0;3;75;16;0;0

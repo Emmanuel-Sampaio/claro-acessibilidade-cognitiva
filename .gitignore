@@ -3,12 +3,12 @@ __pycache__/
 .cache/
 .DS_Store
 
-# Portal de exemplo montado por portal-de-exemplo/montar_portal.py (não editar à mão)
-site/portal-de-exemplo/
+# Protótipo montado por Prototipo/montar.py (não editar à mão)
+CLARO/Prototipo/
 node_modules/
 
 # LaTeX
 *.aux
 *.log
 *.out
-.site-pronto/
+.site/
