@@ -1,0 +1,119 @@
+<!-- titulo: Marcar consulta · Clínica Exemplo -->
+<!--@cabecalho-->
+<main id="conteudo" class="pagina">
+<div class="container estreito">
+<ol class="trilha"><li><a href="index.html">Início</a> ›</li><li>Marcar consulta</li></ol>
+<div class="cartao bloco">
+<!-- Antes de começar (L5, COGA 4.6.4) -->
+<section id="inicio" aria-labelledby="t-inicio">
+<h1 id="t-inicio" tabindex="-1" style="font-size:40px">Marcar consulta</h1>
+<div style="display:grid;gap:10px;margin-top:14px">
+<p>Leva cerca de <b>4 minutos</b>. Não há limite de tempo.</p>
+<p>Você pode parar e continuar depois: o que você preencher fica guardado neste aparelho.</p>
+<p>Tenha em mãos:</p>
+<ul style="margin:0">
+<li>seu CPF;</li>
+<li>a carteirinha do plano, se tiver.</li>
+</ul>
+<p id="retomar" hidden><b>Você já começou.</b> Vamos continuar de onde parou.</p>
+</div>
+<div class="acoes"><button type="button" class="btn btn-primario" id="comecar">Começar {{i:arrow-right}}</button></div>
+</section>
+
+<form id="form" novalidate hidden>
+<nav aria-label="Etapas">
+<ol class="etapas">
+<li data-etapa="1">1. Seus dados</li>
+<li data-etapa="2">2. Consulta</li>
+<li data-etapa="3">3. Pagamento</li>
+<li data-etapa="4">4. Revisão</li>
+</ol>
+</nav>
+<h1 id="t-etapa" tabindex="-1" style="font-size:34px">Seus dados (etapa 1 de 4)</h1>
+<p class="dica" id="falta" style="margin:6px 0 22px"></p>
+
+<!-- Etapa 1: 4 campos, todos com rótulo e dica visíveis -->
+<fieldset data-etapa="1">
+<legend>Quem vai à consulta?</legend>
+<div class="campo">
+<label for="nome">Nome completo</label>
+<input type="text" id="nome" name="nome" autocomplete="name" aria-describedby="nome-erro">
+<p class="erro" id="nome-erro"></p>
+</div>
+<div class="campo">
+<label for="cpf">CPF</label>
+<p class="dica" id="cpf-dica">Os 11 números. Pode digitar com ou sem pontos.</p>
+<input type="text" id="cpf" name="cpf" inputmode="numeric" autocomplete="off" aria-describedby="cpf-dica cpf-erro">
+<p class="erro" id="cpf-erro"></p>
+</div>
+<div class="campo">
+<label for="nasc">Data de nascimento</label>
+<input type="date" id="nasc" name="nasc" autocomplete="bday" aria-describedby="nasc-erro">
+<p class="erro" id="nasc-erro"></p>
+</div>
+<div class="campo">
+<label for="cel">Celular com DDD</label>
+<p class="dica" id="cel-dica">Enviamos a confirmação por SMS. Exemplo: 85 91234-5678.</p>
+<input type="tel" id="cel" name="cel" autocomplete="tel" aria-describedby="cel-dica cel-erro">
+<p class="erro" id="cel-erro"></p>
+</div>
+</fieldset>
+
+<!-- Etapa 2: escolhas em lista, datas com dia da semana -->
+<fieldset data-etapa="2" hidden>
+<legend>Escolha a consulta</legend>
+<div class="campo" role="radiogroup" aria-labelledby="esp-t" aria-describedby="esp-erro">
+<p id="esp-t" class="rotulo">Especialidade</p>
+<label class="opcao"><input type="radio" name="esp" value="Clínica geral"> <span>Clínica geral<small>Recomendada se você não sabe qual escolher.</small></span></label>
+<label class="opcao"><input type="radio" name="esp" value="Cardiologia"> <span>Cardiologia<small>Coração e pressão.</small></span></label>
+<label class="opcao"><input type="radio" name="esp" value="Dermatologia"> <span>Dermatologia<small>Pele, cabelo e unhas.</small></span></label>
+<p class="erro" id="esp-erro"></p>
+</div>
+<div class="campo" role="radiogroup" aria-labelledby="dia-t" aria-describedby="dia-erro">
+<p id="dia-t" class="rotulo">Dia e horário <span style="font-weight:400">— unidade Centro, Rua A, 100</span></p>
+<div id="dias"></div>
+<p class="erro" id="dia-erro"></p>
+</div>
+</fieldset>
+
+<!-- Etapa 3: o sistema faz a conta (A3) -->
+<fieldset data-etapa="3" hidden>
+<legend>Como você vai pagar?</legend>
+<div class="campo" role="radiogroup" aria-labelledby="pag-t" aria-describedby="pag-erro">
+<p id="pag-t" class="dica" style="margin-bottom:12px">A consulta custa R$ 150,00. Veja quanto você paga em cada caso:</p>
+<label class="opcao"><input type="radio" name="pag" value="basico"> <span>Plano Básico<small>Você paga R$ 45,00 no dia.</small></span></label>
+<label class="opcao"><input type="radio" name="pag" value="plus"> <span>Plano Plus<small>Você não paga nada.</small></span></label>
+<label class="opcao"><input type="radio" name="pag" value="particular"> <span>Sem plano<small>Você paga R$ 150,00 no dia.</small></span></label>
+<p class="erro" id="pag-erro"></p>
+</div>
+<p class="dica">O número da carteirinha pode ser mostrado no dia, na recepção.</p>
+</fieldset>
+
+<!-- Etapa 4: revisão antes de confirmar (O4, 3.3.4) -->
+<fieldset data-etapa="4" hidden>
+<legend>Confira antes de confirmar</legend>
+<dl class="resumo" id="resumo"></dl>
+<p class="total" id="total"></p>
+</fieldset>
+
+<div class="acoes">
+<button type="button" class="btn btn-contorno" id="voltar">{{i:chevron-left}} Voltar</button>
+<button type="submit" class="btn btn-primario" id="avancar">Continuar</button>
+</div>
+</form>
+
+<!-- Confirmação que não some (R1) -->
+<section id="fim" class="sucesso" hidden aria-labelledby="t-fim" style="padding-left:22px">
+<p class="passo" style="color:var(--ok)">{{i:circle-check}} Pronto</p>
+<h1 id="t-fim" tabindex="-1" style="font-size:38px;margin:6px 0 12px">Consulta marcada</h1>
+<p id="fim-texto"></p>
+<p style="margin-top:12px">Número do pedido: <b id="protocolo">48213</b> <button type="button" class="btn btn-contorno" id="copiar" style="margin-left:8px">{{i:copy}} Copiar número</button></p>
+<p style="margin-top:12px">Você não precisa fazer mais nada. Chegue 15 minutos antes, com um documento com foto.</p>
+<p style="margin-top:12px"><a href="consultas.html">Ver minhas consultas</a></p>
+</section>
+
+<p class="status" role="status" id="status"></p>
+</div>
+</div>
+</main>
+<!--@rodape-->

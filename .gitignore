@@ -3,3 +3,12 @@ site/
 __pycache__/
 .cache/
 .DS_Store
+
+# Demonstração gerada por demonstracao/gerar.py (não editar à mão)
+documentacao/demo/
+node_modules/
+
+# LaTeX
+*.aux
+*.log
+*.out

@@ -1,0 +1,316 @@
+% Relatório de progresso — CLARO, 2ª entrega parcial (v0.3.0)
+% Compilar nesta pasta com: xelatex relatorio-2a-entrega.tex (duas vezes)
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+% Sem padrões de hifenização do português nesta instalação:
+% texto alinhado à esquerda e sem hifenização.
+\usepackage[none]{hyphenat}
+\setmainfont{Inter}[Scale=0.95]
+\setmonofont{DejaVu Sans Mono}[Scale=0.85]
+
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.5cm,right=2.5cm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{microtype}
+\usepackage{ragged2e}
+\usepackage{amssymb}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Cores do projeto ----------
+\definecolor{claro}{HTML}{1D4B5A}
+\definecolor{clarolight}{HTML}{E9F0F1}
+\definecolor{acento}{HTML}{B4461A}
+\definecolor{cinza}{HTML}{4A5559}
+\hypersetup{colorlinks=true,linkcolor=claro,urlcolor=claro,citecolor=claro,
+  pdftitle={Relatório de progresso — CLARO, 2ª entrega parcial},
+  pdfauthor={Emmanuel Sampaio},pdflang={pt-BR}}
+
+% ---------- Texto alinhado à esquerda (mais legível) ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.18}
+\AtBeginDocument{\raggedright}
+\setlength{\emergencystretch}{2em}
+
+
+% ---------- Títulos ----------
+\titleformat{\section}{\Large\bfseries\color{claro}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{claro}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.5em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.3em}
+
+% ---------- Cabeçalho e rodapé ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{cinza}CLARO · Relatório de progresso · 2ª entrega parcial}
+\fancyhead[R]{\small\color{cinza}v0.3.0}
+\fancyfoot[C]{\small\color{cinza}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Listas e tabelas ----------
+\setlist{itemsep=0.25em,topsep=0.3em,leftmargin=1.4em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.3}
+\newcommand{\feito}{\textcolor{claro}{\checkmark}}
+\newcommand{\afazer}{$\square$}
+
+\newcommand{\caixa}[2]{%
+  \par\smallskip\noindent\colorbox{clarolight}{\parbox{\dimexpr\linewidth-2\fboxsep}{%
+  \vspace{0.35em}\textbf{\color{claro}#1}\par\smallskip #2\vspace{0.35em}}}\par\smallskip}
+
+\begin{document}
+
+% ================= CABEÇALHO =================
+{\color{acento}\small\bfseries TÓPICOS EM ACESSIBILIDADE DIGITAL · UFC}\par
+\vspace{0.2em}
+{\fontsize{24}{28}\selectfont\bfseries\color{claro} Relatório de progresso}\par
+\vspace{0.1em}
+{\large CLARO — 2ª entrega parcial (versão v0.3.0)}\par
+\vspace{0.8em}
+
+\begin{tabularx}{\linewidth}{@{}P{3.2cm}L@{}}
+\toprule
+Projeto & CLARO — framework de boas práticas para acessibilidade cognitiva e de aprendizagem \\
+Aluno & Emmanuel Sampaio \\
+Professor & Marques \\
+Data & 19 de novembro de 2026 \\
+Entrega final & \textbf{3 de dezembro de 2026} \\
+Site & \url{https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/} \\
+Repositório & \url{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva} \\
+\bottomrule
+\end{tabularx}
+
+% ================= RESUMO =================
+\section*{Resumo}
+
+A 2ª entrega foi concluída conforme o planejado. A versão v0.3.0 do CLARO fecha a fase de revisão de literatura e está publicada no site e no GitHub. Ela traz \textbf{20 referências comentadas}, todas conferidas na fonte, \textbf{três perfis novos} com código (o framework passa de 6 para 9 perfis) e o \textbf{checklist de 30 itens revisado} com base na evidência.
+
+A principal conclusão da revisão é que a evidência empírica sobre acessibilidade cognitiva na web ainda é pequena: só 5 dos 30 itens do checklist se apoiam em experimentos com pessoas. Isso reforça a importância das fases que faltam antes do guia final (v1.0.0).
+
+A \textbf{entrega final é em 3 de dezembro de 2026}, duas semanas depois desta. Por isso o plano foi ajustado: a auditoria de 5 serviços ganha um \textbf{segundo avaliador}, os testes com 12 pessoas dão lugar a um \textbf{teste piloto com 3 a 5 colegas}, e o estudo completo, que depende do Comitê de Ética, passa a ser trabalho futuro. O novo cronograma já está publicado no site (versão v0.3.1).
+
+% ================= 1. O QUE FOI FEITO =================
+\section{O que foi feito}
+
+\subsection{Linha do tempo do projeto}
+
+\begin{tabularx}{\linewidth}{@{}P{1.6cm}P{2.1cm}L@{}}
+\toprule
+\textbf{Versão} & \textbf{Data} & \textbf{Conteúdo} \\
+\midrule
+v0.1.0 & 29/10/2026 & Pitch, site de documentação e os cinco princípios: Clareza, Leveza, Apoio à memória, Ritmo e Orientação. \\
+v0.2.0 & 10/11/2026 & \textbf{1ª entrega.} Público descrito por dificuldade, e não por diagnóstico; seis perfis com código; seção de normas (WCAG 2.2 e COGA) e matriz normativa. \\
+v0.3.0 & 19/11/2026 & \textbf{2ª entrega (esta).} Revisão de literatura, três perfis novos, checklist com base de evidência. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Esta entrega: planejado × entregue}
+
+No roadmap apresentado na 1ª entrega, a v0.3.0 fecha a revisão de literatura (semanas 1 a 3 do cronograma de 12 semanas). Os três entregáveis previstos foram concluídos.
+
+\begin{tabularx}{\linewidth}{@{}P{4.2cm}LP{1.3cm}@{}}
+\toprule
+\textbf{Planejado} & \textbf{Entregue} & \textbf{Status} \\
+\midrule
+Referências comentadas & Página \emph{Revisão de literatura}: método, 20 referências comentadas, cinco achados e o que cada um mudou no framework, limitações. & \feito\ Feito \\
+Perfis de percepção, comunicação social e fadiga cognitiva & Três páginas no mesmo formato dos outros seis perfis, cada uma com cena de exemplo, barreiras, base normativa, teste e 4 trechos de código. & \feito\ Feito \\
+Checklist revisado à luz da literatura & 10 dos 30 itens revisados, com o motivo de cada mudança, e uma tabela que liga cada item à norma, ao padrão do COGA e ao estudo que o sustenta. & \feito\ Feito \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Revisão de literatura}
+
+Foi feita uma \textbf{revisão narrativa} (não sistemática), com o objetivo de dar base a cada perfil e a cada item do checklist. As fontes foram documentos do W3C, legislação e normas brasileiras, e artigos revisados por pares. Cada referência foi conferida na fonte (autor, ano, veículo e achado principal) antes de ser incluída. Os cinco achados abaixo mudaram o framework.
+
+\begin{longtable}{@{}P{5.6cm}P{3.4cm}P{5.4cm}@{}}
+\toprule
+\textbf{Achado} & \textbf{Fonte} & \textbf{O que muda no CLARO} \\
+\midrule
+\endhead
+A evidência empírica é pequena e às vezes contraditória; seguir diretrizes nem sempre remove a barreira (29 estudos, amostras pequenas). & Borg, Lantz e Gulliksen (2015) & Testar com pessoas é obrigatório; personalização ganha peso. \\
+Referências que obrigam a voltar no texto e o número de frases atrapalharam mais a compreensão do que o tamanho da frase ou o índice de Flesch. & Fajardo et al. (2014) & Item C1 revisado: repetir o nome em vez de usar pronomes que apontam para longe. \\
+A memória de curto prazo guarda cerca de 4 blocos, não 7. & Cowan (2001) & Item L2 revisado: campos agrupados em blocos pequenos, com título. \\
+Linhas longas são lidas um pouco mais rápido, mas leitores preferem e compreendem melhor linhas médias (cerca de 55 caracteres). & Dyson (2004) & Recomendação de até \textasciitilde70 caracteres mantida, justificada por conforto e compreensão. \\
+Interrupções fazem trabalhar mais rápido, mas com mais estresse, frustração e esforço. & Mark, Gudith e Klocke (2008) & Reforça adiar notificações e sustenta o perfil de fadiga cognitiva. \\
+\bottomrule
+\end{longtable}
+
+A revisão também incorporou a \textbf{Lei nº 15.263/2025} (Política Nacional de Linguagem Simples), cujas técnicas coincidem com o princípio Clareza e que exige testar a compreensão com o público, e as perguntas do \textbf{Grupo de Washington} sobre dificuldade funcional, que passam a orientar a triagem dos participantes dos testes.
+
+\subsection{Três perfis novos}
+
+\begin{tabularx}{\linewidth}{@{}P{3.4cm}L@{}}
+\toprule
+\textbf{Perfil} & \textbf{Foco e exemplos de código} \\
+\midrule
+Percepção & Separar o que importa do fundo, não depender só de cor, espaçamento ajustável, nada piscando. Código: status com ícone e texto, grupos visuais, espaçamento que cresce, vídeo sem som de fundo. \\
+Comunicação social & Entender tom, intenção e regras implícitas; conseguir falar com o serviço. Código: mensagens de status literais, chat com saída para uma pessoa, aviso antes de mudar a interface, emoji com texto. \\
+Fadiga cognitiva & Energia mental que acaba antes da tarefa; ela amplifica as outras dificuldades. Código: salvar e continuar depois, quanto falta em etapas e minutos, menos decisões, resumo primeiro. \\
+\bottomrule
+\end{tabularx}
+
+\subsection{Checklist revisado}
+
+Dez itens mudaram: C1, C2, C6, L2, L5, A4, A6, R6, O3 e O5. Quatro mudanças vieram diretamente da literatura (C1, C6, L2 e a justificativa de linha curta); as demais incorporam os perfis novos.
+
+\caixa{O que a base de evidência mostra}{Todos os 30 itens têm base em pelo menos uma norma ou padrão do COGA, e 15 citam a literatura. Mas só \textbf{5} (C1, C2, C6, L4 e A3) se apoiam em experimentos com pessoas usando texto ou interface. Os outros citam teoria, revisões, documentos técnicos ou consenso de diretrizes. Os testes com usuários existem para medir o efeito dos itens, e não só supor.}
+
+\subsection{O projeto em números}
+
+\begin{tabularx}{\linewidth}{@{}P{6.5cm}L@{}}
+\toprule
+Páginas no site & 29 \\
+Perfis por dificuldade & 9 \\
+Princípios & 5 (C · L · A · R · O) \\
+Trechos de código (HTML, CSS, JavaScript) & 36 \\
+Critérios da WCAG 2.2 ligados à cognição & 46 (16 A · 14 AA · 16 AAA) \\
+Padrões do W3C COGA traduzidos & 58, em 8 objetivos \\
+Itens do checklist & 30 \\
+Referências comentadas & 20 \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Verificação de qualidade.} O site foi testado com axe-core (WCAG 2.2 A/AA) em todas as páginas, nos temas claro e escuro, sem violações, e conferido em largura de computador e de celular, sem rolagem lateral.
+
+% ================= 2. MUDANÇAS =================
+\section{Mudanças em relação ao plano}
+
+O escopo desta entrega foi cumprido. Seis decisões alteraram o plano original — três delas por causa da data da entrega final.
+
+\begin{tabularx}{\linewidth}{@{}P{3.1cm}P{3.0cm}P{3.6cm}L@{}}
+\toprule
+\textbf{Mudança} & \textbf{Antes} & \textbf{Agora} & \textbf{Motivo} \\
+\midrule
+Prazo & 12 semanas & Entrega final em 03/12/2026 & Data definida pela disciplina: restam 2 semanas. \\
+Testes com pessoas & 12 participantes recrutados por dificuldade & Teste piloto com 3 a 5 colegas; estudo completo depois da disciplina & O Comitê de Ética não cabe em 2 semanas. \\
+Auditoria & 1 avaliador & 2 avaliadores independentes & Dá mais confiança às notas e mostra itens ambíguos. \\
+Critérios WCAG & 38 & 46 & Perfis novos trouxeram cor, contraste, flashes e texto alternativo. \\
+Checklist & Sem referências & 10 itens revisados, todos com base de evidência & Achados da revisão e perfis novos. \\
+Mapeamento ABNT NBR 17225 & Sem data & Movido para a v0.4.0 & Depende da auditoria, que usa o checklist. \\
+\bottomrule
+\end{tabularx}
+
+% ================= 3. O QUE FALTA =================
+\section{O que falta para a entrega final (3 de dezembro)}
+
+Faltam duas versões intermediárias e a versão final, em duas semanas. A ordem de prioridade, se faltar tempo, é: auditoria, depois guia v1.0, depois teste piloto.
+
+\begin{tabularx}{\linewidth}{@{}P{3.0cm}L@{}}
+\toprule
+\textbf{Data} & \textbf{O que acontece} \\
+\midrule
+19/11 (qui) & 2ª entrega parcial: v0.3.0 publicada \feito \\
+20 a 22/11 & Auditoria de gov.br, matrícula escolar e agendamento de saúde \\
+23 a 25/11 & Auditoria de banco e e-commerce; segundo avaliador; barreiras por perfil; mapa para a ABNT NBR 17225 — \textbf{v0.4.0 em 25/11} \\
+26 a 28/11 & Versão ajustada (protótipo em HTML) de uma tarefa auditada; roteiro e termo do piloto \\
+29/11 a 01/12 & Teste piloto com 3 a 5 colegas e análise — \textbf{v0.5.0 em 01/12} \\
+02/12 (qua) & Checklist e rubrica v1.0, guia em PDF, relatório final e apresentação \\
+\textbf{03/12 (qui)} & \textbf{Entrega final: v1.0.0} \\
+\bottomrule
+\end{tabularx}
+
+\subsection{v0.4.0 — Auditoria (até 25/11)}
+\begin{itemize}[label=\afazer]
+  \item Auditar 5 serviços digitais de alto uso, com uma tarefa cada: gov.br (emitir documento), matrícula escolar, agendamento de saúde, banco (Pix para contato novo) e e-commerce (compra como visitante).
+  \item Dar nota de 0 a 4 por princípio, com print como evidência, usando a planilha do kit de avaliação.
+  \item Repetir a auditoria com um segundo avaliador, de forma independente, e discutir as notas que divergirem em mais de 1 ponto.
+  \item Mapear as barreiras encontradas por perfil de dificuldade.
+  \item Mapear cada item do checklist para a ABNT NBR 17225:2025.
+\end{itemize}
+
+\subsection{v0.5.0 — Teste piloto (até 01/12)}
+\begin{itemize}[label=\afazer]
+  \item Confirmar com o professor, até 26/11, se o piloto precisa passar pelo Comitê de Ética.
+  \item Construir a versão ajustada pelo CLARO (protótipo em HTML) de uma das tarefas auditadas.
+  \item Escrever o roteiro e um termo de consentimento curto, em linguagem simples.
+  \item Aplicar as duas versões (original e ajustada) com 3 a 5 colegas voluntários, alternando a ordem, sem coletar nome nem dados de saúde.
+  \item Medir conclusão, tempo, erros, pedidos de ajuda e carga cognitiva (NASA-TLX); revisar o roteiro com o que aprender.
+\end{itemize}
+O piloto não pretende provar a hipótese: ele testa o procedimento, para que o estudo completo comece sem surpresas.
+
+\subsection{v1.0.0 — Entrega final (02 e 03/12)}
+\begin{itemize}[label=\afazer]
+  \item Levar o que falhou na auditoria e no piloto de volta ao checklist e à rubrica (versão 1.0).
+  \item Completar o kit de avaliação: planilha, roteiro do piloto e termo de consentimento.
+  \item Publicar o guia em site e PDF, com licença aberta.
+  \item Escrever o relatório final, com os resultados da auditoria e do piloto, e preparar a apresentação.
+\end{itemize}
+
+\subsection{Depois da disciplina (trabalho futuro)}
+\begin{itemize}
+  \item Estudo completo com 12 participantes recrutados por dificuldade relatada, triagem pelo modelo do Grupo de Washington, após aprovação do Comitê de Ética.
+  \item Biblioteca de componentes reutilizáveis a partir dos 36 trechos de código.
+  \item Revisão sistemática da literatura.
+\end{itemize}
+
+\subsection{Pendências administrativas}
+\begin{itemize}[label=\afazer]
+  \item Criar as releases v0.2.0 e v0.3.0 na página de Releases do GitHub (o código e o site já estão publicados).
+  \item Enviar este relatório na atividade do SIGAA.
+\end{itemize}
+
+% ================= 4. RISCOS =================
+\section{Riscos}
+
+\begin{tabularx}{\linewidth}{@{}P{4.4cm}P{3.6cm}L@{}}
+\toprule
+\textbf{Risco} & \textbf{Impacto} & \textbf{Como estamos tratando} \\
+\midrule
+Só 2 semanas até a entrega final & Auditoria ou piloto incompletos & Prioridade: auditoria, guia v1.0, piloto. Se faltar tempo, piloto com 3 pessoas. \\
+Piloto precisar do Comitê de Ética & Piloto não acontece & Confirmar com o professor até 26/11; se precisar, manter só a avaliação com 2 avaliadores. \\
+Pouca evidência empírica & Itens podem não ter o efeito esperado & Piloto prepara o estudo completo; limitação declarada no guia. \\
+Conseguir colegas para o piloto & Piloto com poucas pessoas & Convidar até 26/11; sessões curtas, de até 20 minutos. \\
+Pouca pesquisa brasileira & Referências majoritariamente estrangeiras & Lei 15.263/2025 e ABNT NBR 17225 como âncoras nacionais. \\
+Perfis novos com base mais normativa & Percepção e Comunicação social menos sustentados & Limitação declarada no site; prioridade na auditoria. \\
+\bottomrule
+\end{tabularx}
+
+% ================= 5. EVIDÊNCIAS =================
+\section{Evidências}
+
+\begin{tabularx}{\linewidth}{@{}P{1.6cm}P{2.6cm}L@{}}
+\toprule
+\textbf{Versão} & \textbf{Commit} & \textbf{Link} \\
+\midrule
+v0.3.1 & \texttt{bcc5855} & \href{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/commit/bcc5855}{github.com/…/commit/bcc5855} \\
+v0.3.0 & \texttt{ddb4e1b} & \href{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/commit/ddb4e1b}{github.com/…/commit/ddb4e1b} \\
+v0.2.0 & \texttt{ff942bd} & \href{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/commit/ff942bd}{github.com/…/commit/ff942bd} \\
+v0.1.0 & \texttt{fd1d228} & \href{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/commit/fd1d228}{github.com/…/commit/fd1d228} \\
+\bottomrule
+\end{tabularx}
+
+Páginas desta entrega:
+\begin{itemize}
+  \item Revisão de literatura: \url{https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/literatura/}
+  \item Perfis: \url{https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/perfis/}
+  \item Checklist com base de evidência: \url{https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/checklist/}
+  \item Cronograma até a entrega final: \url{https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/roadmap/}
+  \item Histórico de versões: \url{https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/blob/main/CHANGELOG.md}
+\end{itemize}
+
+% ================= REFERÊNCIAS =================
+\section*{Referências citadas neste relatório}
+\small
+\begin{enumerate}[label={[\arabic*]},leftmargin=2.2em,itemsep=0.35em]
+  \item BORG, J.; LANTZ, A.; GULLIKSEN, J. Accessibility to electronic communication for people with cognitive disabilities: a systematic search and review of empirical evidence. \emph{Universal Access in the Information Society}, v.~14, n.~4, p.~547–562, 2015.
+  \item BRASIL. Lei nº 15.263, de 14 de novembro de 2025. Institui a Política Nacional de Linguagem Simples. \emph{Diário Oficial da União}, 17 nov. 2025.
+  \item COWAN, N. The magical number 4 in short-term memory: a reconsideration of mental storage capacity. \emph{Behavioral and Brain Sciences}, v.~24, n.~1, p.~87–114, 2001.
+  \item DYSON, M. C. How physical text layout affects reading from screen. \emph{Behaviour \& Information Technology}, v.~23, n.~6, p.~377–393, 2004.
+  \item FAJARDO, I. et al. Easy-to-read texts for students with intellectual disability: linguistic factors affecting comprehension. \emph{Journal of Applied Research in Intellectual Disabilities}, v.~27, n.~3, p.~212–225, 2014.
+  \item MARK, G.; GUDITH, D.; KLOCKE, U. The cost of interrupted work: more speed and stress. In: \emph{CHI 2008}. ACM, 2008. p.~107–110.
+  \item W3C. \emph{Making Content Usable for People with Cognitive and Learning Disabilities}. Working Group Note, 2021.
+  \item W3C. \emph{Web Content Accessibility Guidelines (WCAG) 2.2}. Recommendation, 2023.
+  \item WASHINGTON GROUP ON DISABILITY STATISTICS. \emph{Short Set on Functioning}.
+\end{enumerate}
+A lista completa, com as 20 referências comentadas, está na página \emph{Revisão de literatura} do site.
+
+\end{document}

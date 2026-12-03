@@ -1,0 +1,32 @@
+<!-- titulo: Atendimento · Clínica Exemplo -->
+<!--@cabecalho-->
+<main id="conteudo" class="pagina">
+<div class="container estreito">
+<ol class="trilha"><li><a href="index.html">Início</a> ›</li><li>Atendimento</li></ol>
+<div class="cab-pagina">
+<h1>Atendimento</h1>
+<p>Escolha um assunto ou escreva sua dúvida. Se o assistente não entender, uma pessoa da equipe responde por aqui, por escrito, em até 1 hora (de segunda a sexta, das 8h às 18h).</p>
+</div>
+<div class="cartao bloco atend">
+<!-- Assuntos em botões: menos digitação, menos ambiguidade (perfil Comunicação social) -->
+<div role="group" aria-label="Assuntos mais comuns" class="assuntos">
+<button type="button" class="btn btn-contorno" data-assunto="remarcar">{{i:calendar-clock}} Remarcar consulta</button>
+<button type="button" class="btn btn-contorno" data-assunto="resultado">{{i:file-text}} Entender um resultado</button>
+<button type="button" class="btn btn-contorno" data-assunto="boleto">{{i:receipt}} Pagar ou pedir boleto</button>
+</div>
+<div id="conversa" role="log" aria-live="polite" aria-label="Conversa">
+<p class="balao robo">Assistente: Olá. Sobre o que você quer falar?</p>
+</div>
+<form id="form" novalidate>
+<div class="campo" style="margin-bottom:0">
+<label for="texto">Sua mensagem</label>
+<input type="text" id="texto" name="texto" autocomplete="off">
+</div>
+<div class="acoes" style="margin-top:16px"><button type="submit" class="btn btn-primario">{{i:send}} Enviar mensagem</button>
+<button type="button" class="btn btn-contorno" id="pessoa">{{i:user-round}} Falar com uma pessoa agora</button></div>
+</form>
+</div>
+<p style="margin-top:18px">Prefere telefone? 0800 000 0000, de segunda a sexta, das 8h às 18h.</p>
+</div>
+</main>
+<!--@rodape-->

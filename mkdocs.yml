@@ -4,7 +4,8 @@ site_author: Emmanuel Sampaio
 site_url: https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/
 repo_url: https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva
 repo_name: claro-acessibilidade-cognitiva
-edit_uri: edit/main/docs/
+docs_dir: documentacao
+edit_uri: edit/main/documentacao/
 copyright: CLARO · conteúdo sob licença CC BY 4.0 · exemplos de código sob MIT
 
 theme:
@@ -16,7 +17,7 @@ theme:
   icon:
     logo: material/text-box-check-outline
     repo: fontawesome/brands/github
-  favicon: assets/favicon.svg
+  favicon: arquivos/favicon.svg
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -47,13 +48,13 @@ theme:
     - toc.follow
 
 hooks:
-  - hooks/a11y.py
+  - ferramentas/mkdocs_acessibilidade.py
 
 extra_css:
-  - stylesheets/claro.css
+  - tema/claro.css
 
 extra_javascript:
-  - javascripts/tabelas.js
+  - tema/tabelas.js
 
 plugins:
   - search:

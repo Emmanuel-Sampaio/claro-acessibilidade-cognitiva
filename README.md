@@ -2,9 +2,11 @@
 
 **Framework de boas práticas para acessibilidade cognitiva e de aprendizagem.**
 
-Um guia operacional em português para times de produto traduzirem o W3C COGA e a WCAG 2.2 em decisões concretas de design, conteúdo e código.
+Um guia em português para times de produto traduzirem o W3C COGA e a WCAG 2.2 em decisões concretas de design, conteúdo e código, organizado por **dificuldade** (atenção, memória, leitura…), e não por diagnóstico.
 
-📖 **Documentação:** <https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/>
+- 📖 **Site:** <https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/>
+- 🧪 **Demonstração (o mesmo portal em duas versões):** <https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/demo/>
+- 📊 **Resultados da avaliação:** <https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/resultados/>
 
 | | Princípio | Em uma frase |
 |---|---|---|
@@ -14,48 +16,83 @@ Um guia operacional em português para times de produto traduzirem o W3C COGA e 
 | **R** | Ritmo | A pessoa controla o tempo. |
 | **O** | Orientação | Onde estou, o que fazer, como desfazer. |
 
-## Nove perfis por dificuldade
+## Onde fica cada coisa
 
-Atenção · Memória · Leitura e linguagem · Números e cálculo · Planejamento e organização · Velocidade de processamento · Percepção · Comunicação social · Fadiga cognitiva — cada um com barreiras, base normativa (WCAG 2.2 + COGA), literatura, teste e código.
+```text
+claro-acessibilidade-cognitiva/
+│
+├── documentacao/          O SITE: todo o texto do CLARO, em Markdown
+│   ├── index.md             página inicial
+│   ├── principios/          os 5 princípios
+│   ├── perfis/              os 9 perfis por dificuldade, com código de exemplo
+│   ├── normas/              WCAG 2.2, COGA e a matriz que liga tudo
+│   ├── checklist.md         checklist de 30 itens
+│   ├── avaliacao.md         método, rubrica e kit de avaliação
+│   ├── resultados.md        resultados da avaliação
+│   ├── conclusao.md         conclusão do projeto
+│   ├── arquivos/            arquivos para baixar (pitch em PDF, planilha do kit)
+│   └── tema/                ajustes de visual e acessibilidade do site (CSS e JS)
+│
+├── demonstracao/          O PORTAL DE DEMONSTRAÇÃO (Clínica Exemplo, fictícia)
+│   ├── original/            versão COM barreiras: páginas, estilo e lógica (js/)
+│   ├── ajustada/            versão ajustada pelo CLARO: páginas, estilo e lógica (js/)
+│   ├── compartilhado/       o que as duas versões usam: estilo base, fontes, marca
+│   ├── modelos/             pedaços repetidos (cabeçalho, rodapé, ícones)
+│   ├── apresentacao/        a página que apresenta as duas versões
+│   └── gerar.py             monta tudo em documentacao/demo/
+│
+├── avaliacao/             A AVALIAÇÃO: scripts que medem as duas versões
+│   ├── medir.py             34 testes por tarefa + axe-core, HTML_CodeSniffer e Lighthouse
+│   ├── resumir.py           transforma as medidas em tabelas
+│   └── resultados/          medidas, dados por página e pontuação do checklist
+│
+├── relatorios/            ENTREGAS DA DISCIPLINA
+│   ├── 2a-entrega/          relatório de progresso (LaTeX e PDF)
+│   ├── entrega-final/       relatório final (LaTeX, PDF e figuras)
+│   └── apresentacao-final/  slides da entrega final (PDF e fonte em HTML)
+│
+├── ferramentas/           ajuste de acessibilidade aplicado ao site na construção
+├── mkdocs.yml             configuração do site
+├── requirements.txt       dependências do site
+└── .github/workflows/     publicação automática no GitHub Pages
+```
 
-## O que tem aqui
+Cada pasta principal tem um `README.md` explicando o que tem dentro e como usar.
 
-- `docs/` — conteúdo do site em Markdown
-- `docs/perfis/` — perfis por dificuldade, com código
-- `docs/normas/` — WCAG 2.2, COGA e matriz normativa
-- `docs/literatura.md` — revisão de literatura com referências comentadas
-- `docs/resultados.md` e `docs/conclusao.md` — avaliação analítica e conclusão do projeto
-- `docs/demo/` — portal fictício da Clínica Exemplo em duas versões (original e ajustada), 7 páginas cada, com a mesma marca
-- `demo-fonte/` — fonte das páginas da demonstração; `python3 demo-fonte/gerar.py` gera `docs/demo/`
-- `relatorios/` — relatórios de progresso da 2ª entrega e relatório final (LaTeX e PDF)
-- `avaliacao/medir.py` e `avaliacao/resumir.py` — scripts da avaliação analítica (34 testes por tarefa e dados de acessibilidade por página)
-- `docs/checklist.md` — checklist de 30 itens com base de evidência (versão 1.0)
-- `docs/avaliacao.md` — método de avaliação e rubrica de 0 a 4
-- `docs/assets/` — pitch em PDF e modelo de planilha de avaliação
-- `mkdocs.yml` — configuração do site (MkDocs + Material)
+## Como as peças se ligam
+
+```text
+demonstracao/  ──gerar.py──▶  documentacao/demo/  ──mkdocs──▶  site no GitHub Pages
+                                     │
+                                     └──avaliacao/medir.py──▶  avaliacao/resultados/  ──▶  documentacao/resultados.md
+```
+
+- O texto do site é escrito em `documentacao/`.
+- O portal de demonstração é escrito em `demonstracao/` e montado por `gerar.py`. A pasta `documentacao/demo/` é gerada e **não fica no repositório**.
+- A avaliação mede o portal montado e grava os números em `avaliacao/resultados/`. Os números de `documentacao/resultados.md` e dos relatórios vêm de lá.
 
 ## Rodar localmente
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-mkdocs serve
+python demonstracao/gerar.py       # monta o portal de demonstração
+mkdocs serve                       # abre o site em http://127.0.0.1:8000
 ```
 
-Abra <http://127.0.0.1:8000>. O site recarrega ao salvar qualquer arquivo em `docs/`.
+Para refazer a avaliação, veja [`avaliacao/README.md`](avaliacao/README.md).
 
 ## Publicação
 
-Cada push na branch `main` publica o site no GitHub Pages pelo workflow `.github/workflows/deploy.yml`.
+Cada push na branch `main` monta a demonstração e publica o site no GitHub Pages ([`.github/workflows/publicar-site.yml`](.github/workflows/publicar-site.yml)).
 
 ## Status
 
-Versão **1.0.0** — entrega final, com avaliação analítica e conclusão. Projeto iniciado com o pitch da disciplina *Tópicos em Acessibilidade Digital* (UFC, 2026.2). Veja o [CHANGELOG](CHANGELOG.md).
+Versão **1.0.0**, entrega final da disciplina *Tópicos em Acessibilidade Digital* (UFC, 2026.2). Veja o [CHANGELOG](CHANGELOG.md).
 
 ## Licença
 
 - Conteúdo: [CC BY 4.0](LICENSE)
-- Exemplos de código: MIT
-
-Autoria: Emmanuel Sampaio · Universidade Federal do Ceará
+- Código: MIT
+- Fontes da demonstração: Fraunces, Figtree e Atkinson Hyperlegible (SIL Open Font License); ícones: Lucide (ISC)

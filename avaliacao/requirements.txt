@@ -1,0 +1,2 @@
+# Dependências Python da avaliação (o site usa o requirements.txt da raiz)
+playwright>=1.45

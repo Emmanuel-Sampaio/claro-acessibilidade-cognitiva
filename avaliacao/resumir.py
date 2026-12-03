@@ -1,14 +1,16 @@
 """Resume as medidas da avaliação em tabelas: os 34 testes por tarefa e os dados de acessibilidade por página.
 
-Uso:
-    python3 avaliacao/resumir.py docs/assets/avaliacao-demo-medidas.json
+Uso (da raiz do repositório, depois de avaliacao/medir.py):
+    python3 avaliacao/resumir.py
 
-Gera docs/assets/avaliacao-demo-resumo.json e docs/assets/avaliacao-demo-paginas.csv
-e imprime as tabelas em Markdown.
+Lê avaliacao/resultados/medidas.json, grava avaliacao/resultados/resumo.json e
+avaliacao/resultados/dados-por-pagina.csv e imprime as tabelas em Markdown
+(as mesmas que estão em documentacao/resultados.md).
 """
 import csv, json, pathlib, sys
 
-ENTRADA = pathlib.Path(sys.argv[1])
+PASTA = pathlib.Path(__file__).resolve().parent / 'resultados'
+ENTRADA = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else PASTA / 'medidas.json'
 d = json.load(open(ENTRADA))
 o, a = d['original'], d['ajustada']
 NOMES = {'index': 'Início', 'entrar': 'Entrar', 'agendar': 'Marcar consulta', 'consultas': 'Minhas consultas',
@@ -102,9 +104,8 @@ for vn, v in (('original', o), ('ajustada', a)):
 totais['flesch'] = {'agendar': [o['agendar']['legibilidade']['indice'], a['agendar']['legibilidade']['indice']],
                     'exame': [o['exame']['legibilidade_primeiro_texto']['indice'], a['exame']['legibilidade_primeiro_texto']['indice']]}
 
-pasta = ENTRADA.parent
-json.dump({'testes': testes, 'paginas': paginas, 'totais': totais}, open(pasta / 'avaliacao-demo-resumo.json', 'w'), ensure_ascii=False, indent=1)
-with open(pasta / 'avaliacao-demo-paginas.csv', 'w', newline='', encoding='utf-8-sig') as f:
+json.dump({'testes': testes, 'paginas': paginas, 'totais': totais}, open(PASTA / 'resumo.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+with open(PASTA / 'dados-por-pagina.csv', 'w', newline='', encoding='utf-8-sig') as f:
     w = csv.writer(f, delimiter=';')
     w.writerow(['Página', 'Versão', 'Lighthouse (0-100)', 'axe-core: ocorrências', 'axe-core: regras', 'HTML_CodeSniffer: erros', 'HTML_CodeSniffer: avisos',
                 'Testes do CLARO reprovados', 'Testes do CLARO na página', 'Palavras', 'Menor fonte (px)', 'Controles só com ícone', 'Mudanças sem ação em 7 s'])

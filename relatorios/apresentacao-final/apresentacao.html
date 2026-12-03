@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>CLARO — Entrega final</title>
+<style>
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('fontes/atkinson-400.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Atkinson Hyperlegible'; src: url('fontes/atkinson-700.woff2') format('woff2'); font-weight: 700; }
+@page { size: 1920px 1080px; margin: 0; }
+:root { --escuro: #14313b; --tinta: #1b2528; --claro: #f6f8f7; --papel: #fdfefd; --borda: #d5e1e5; --suave: #4a5559;
+        --laranja: #b4461a; --laranja-claro: #ffb38a; --azul: #2f6b7d; --verde: #1e5e3a;
+        --c: #7cc0ec; --l: #8fd8a8; --a: #d3a8f2; --r: #ffb38a; --o: #f2c27a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #888; }
+body { font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: var(--tinta); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+section { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--claro); padding: 112px 128px 160px;
+          display: flex; flex-direction: column; gap: 44px; page-break-after: always; break-after: page; }
+section.escuro { background: var(--escuro); color: var(--claro); padding: 128px; }
+.olho { font-size: 28px; font-weight: 700; color: var(--laranja); text-transform: uppercase; letter-spacing: 3px; }
+.escuro .olho { color: var(--laranja-claro); }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.08; color: var(--escuro); }
+.cab { display: flex; flex-direction: column; gap: 16px; }
+.sub { font-size: 32px; line-height: 1.4; color: var(--tinta); max-width: 1500px; }
+.rodape { position: absolute; left: 128px; right: 128px; bottom: 60px; font-size: 24px; color: var(--suave); display: flex; justify-content: space-between; }
+.cartao { background: var(--papel); border: 1px solid var(--borda); border-top: 10px solid var(--escuro); border-radius: 14px; padding: 32px; }
+.cartao h3 { font-size: 36px; line-height: 1.2; color: var(--escuro); margin-bottom: 12px; }
+.cartao p { font-size: 28px; line-height: 1.4; }
+.linha { display: flex; gap: 24px; }
+.linha > * { flex: 1; }
+.letras { display: flex; gap: 16px; }
+.letra { width: 96px; height: 96px; border-radius: 14px; display: grid; place-items: center; font-size: 52px; font-weight: 700; color: var(--escuro); }
+
+/* Capa */
+.capa { justify-content: space-between; }
+.capa h1 { font-size: 220px; line-height: 1; letter-spacing: -4px; color: var(--claro); }
+.capa .titulo { display: flex; flex-direction: column; gap: 32px; }
+.capa .titulo p { font-size: 48px; line-height: 1.3; color: #d5e3e6; max-width: 1300px; }
+.capa .autor { font-size: 30px; color: #a9c0c5; line-height: 1.5; }
+.capa .letras { position: absolute; right: 128px; top: 128px; }
+
+/* Framework */
+.principios { display: flex; flex-direction: column; gap: 18px; }
+.principio { display: grid; grid-template-columns: 84px 1fr; gap: 24px; align-items: center; }
+.principio .letra { width: 84px; height: 84px; font-size: 44px; }
+.principio b { font-size: 34px; color: var(--escuro); display: block; line-height: 1.2; }
+.principio span { font-size: 26px; color: var(--suave); line-height: 1.3; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips span { font-size: 25px; background: #e9f0f1; color: var(--escuro); border-radius: 999px; padding: 8px 18px; font-weight: 700; }
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.numeros div { background: var(--papel); border: 1px solid var(--borda); border-radius: 12px; padding: 16px 18px; }
+.numeros b { display: block; font-size: 44px; color: var(--escuro); line-height: 1.05; }
+.numeros span { font-size: 24px; color: var(--suave); line-height: 1.25; }
+
+/* Portal */
+.telas { display: flex; gap: 40px; }
+.tela { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.moldura { background: #dfe7ea; border-radius: 16px; padding: 14px 14px 0; box-shadow: 0 18px 40px rgba(20,49,59,.18); }
+.moldura .pontos { display: flex; gap: 8px; margin-bottom: 10px; }
+.moldura .pontos i { width: 13px; height: 13px; border-radius: 50%; background: #b9c5ca; display: block; }
+.moldura img { display: block; width: 100%; height: 400px; object-fit: cover; object-position: top; border-radius: 8px 8px 0 0; }
+.selo { align-self: flex-start; font-size: 26px; font-weight: 700; border-radius: 999px; padding: 6px 20px; }
+.selo.ruim { background: #fde3d8; color: #7a2c17; }
+.selo.bom { background: #d8efe2; color: #14432b; }
+.tela p { font-size: 26px; line-height: 1.35; }
+
+/* Tabela */
+table { border-collapse: collapse; width: 100%; font-size: 28px; }
+th { text-align: left; font-size: 24px; color: var(--escuro); background: #e9f0f1; padding: 14px 18px; }
+td { padding: 12px 18px; border-bottom: 1px solid var(--borda); }
+td.num { font-variant-numeric: tabular-nums; }
+td .de { color: var(--laranja); font-weight: 700; }
+td .para { color: var(--verde); font-weight: 700; }
+tr.total td { font-weight: 700; border-top: 2px solid var(--escuro); border-bottom: 0; }
+.nota { font-size: 28px; line-height: 1.4; }
+
+/* Resultados */
+.grandes { display: flex; gap: 24px; }
+.grande { flex: 1; background: var(--papel); border: 1px solid var(--borda); border-radius: 14px; padding: 28px 32px; border-top: 10px solid var(--laranja); }
+.grande .rot { font-size: 26px; color: var(--suave); font-weight: 700; }
+.grande .val { font-size: 64px; font-weight: 700; color: var(--escuro); line-height: 1.1; margin-top: 8px; }
+.grande .val small { font-size: 30px; color: var(--suave); font-weight: 700; }
+.barreiras { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
+.barreiras p { font-size: 28px; line-height: 1.35; display: flex; gap: 14px; }
+.barreiras p::before { content: '✕'; color: var(--laranja); font-weight: 700; }
+
+/* Conclusão */
+.colunas { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; }
+.lista { display: flex; flex-direction: column; gap: 16px; }
+.lista p { font-size: 28px; line-height: 1.35; display: flex; gap: 14px; }
+.lista.ok p::before { content: '✓'; color: var(--verde); font-weight: 700; }
+.lista.falta p::before { content: '○'; color: var(--laranja); font-weight: 700; }
+.tempo { display: flex; gap: 12px; }
+.tempo div { flex: 1; border-top: 8px solid var(--escuro); padding-top: 10px; }
+.tempo b { font-size: 28px; color: var(--escuro); display: block; }
+.tempo span { font-size: 24px; color: var(--suave); }
+
+/* Fluxo (slide 2) */
+.fluxo { display: flex; align-items: stretch; gap: 0; }
+.fluxo div { flex: 1; background: var(--papel); border: 2px solid var(--escuro); border-radius: 14px; padding: 18px 20px; font-size: 27px; line-height: 1.25; font-weight: 700; color: var(--escuro); display: flex; align-items: center; }
+.fluxo div.ini { background: #e9f0f1; border-style: dashed; }
+.fluxo div.fim { background: var(--escuro); color: #fff; }
+.fluxo i { width: 56px; display: grid; place-items: center; font-style: normal; font-size: 36px; color: var(--laranja); font-weight: 700; flex: none; }
+/* Erros (slide 6) */
+.comparar { display: grid; grid-template-columns: .82fr 1.18fr; gap: 48px; align-items: start; }
+.comparar .barreiras { grid-template-columns: 1fr; gap: 14px; }
+.recortes { display: flex; flex-direction: column; gap: 14px; }
+.recortes .rot { font-size: 24px; font-weight: 700; }
+.recortes img { display: block; border-radius: 10px; border: 1px solid var(--borda); box-shadow: 0 8px 24px rgba(20,49,59,.12); background: #fff; }
+.mensagens { display: flex; flex-direction: column; gap: 20px; }
+.msg { border-radius: 14px; padding: 20px 26px; border: 1px solid var(--borda); background: var(--papel); }
+.msg .rot { font-size: 24px; font-weight: 700; }
+.msg .texto { font-size: 34px; font-weight: 700; margin: 8px 0; padding: 10px 16px; border-radius: 10px; }
+.msg .obs { font-size: 24px; color: var(--suave); line-height: 1.35; }
+.msg.ruim .rot { color: var(--laranja); }
+.msg.ruim .texto { color: #b3261e; background: #fbe9e7; }
+.msg.bom .rot { color: var(--verde); }
+.msg.bom .texto { color: #b3261e; background: #fbe9e7; border-left: 6px solid #b3261e; }
+/* Fim */
+.fim { justify-content: space-between; }
+.passos { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 48px; }
+.passos p { font-size: 32px; line-height: 1.35; color: #e3eef0; display: flex; gap: 18px; }
+.passos p b { color: var(--laranja-claro); min-width: 40px; }
+.frase { font-size: 64px; font-weight: 700; line-height: 1.15; color: var(--claro); max-width: 1500px; }
+.links { font-size: 28px; line-height: 1.6; color: #d5e3e6; }
+.links b { color: #fff; }
+</style>
+</head>
+<body>
+
+<!-- 1. Capa -->
+<section class="escuro capa">
+<p class="olho">Entrega final · versão 1.0.0 · 3 de dezembro de 2026</p>
+<div class="letras" aria-hidden="true"><div class="letra" style="background:var(--c)">C</div><div class="letra" style="background:var(--l)">L</div><div class="letra" style="background:var(--a)">A</div><div class="letra" style="background:var(--r)">R</div><div class="letra" style="background:var(--o)">O</div></div>
+<div class="titulo">
+<h1>CLARO</h1>
+<p>Acessibilidade cognitiva na prática: um guia em português, organizado por dificuldade, que um time de produto consegue aplicar</p>
+</div>
+<p class="autor">Emmanuel Sampaio · Tópicos em Acessibilidade Digital · UFC · Prof. Marques</p>
+</section>
+
+<!-- 2. Problema -->
+<section>
+<div class="cab">
+<p class="olho">O problema</p>
+<h2>A norma existe. A prática, não.</h2>
+</div>
+<div class="linha">
+<div class="cartao"><h3>WCAG 2.2</h3><p>Boa parte da orientação para cognição está no nível AAA, que quase nenhum projeto exige.</p></div>
+<div class="cartao" style="border-top-color:var(--azul)"><h3>W3C COGA</h3><p>8 objetivos e 58 padrões: completo, mas extenso demais para a rotina de uma sprint.</p></div>
+<div class="cartao" style="border-top-color:var(--laranja)"><h3>Ferramentas automáticas</h3><p>Acham contraste e rótulo. Não acham texto confuso, prazo curto ou erro que ninguém entende.</p></div>
+</div>
+<p class="sub" style="font-size:40px">Tese do projeto: a lacuna não é de norma, é de <b>tradução</b>.</p>
+<div class="fluxo">
+<div class="ini">WCAG 2.2 e W3C COGA</div><i>→</i><div>5 princípios</div><i>→</i><div>9 perfis por dificuldade</div><i>→</i><div>Checklist de 30 itens</div><i>→</i><div class="fim">Código e testes</div>
+</div>
+<div class="rodape"><span>CLARO · Entrega final</span><span>2</span></div>
+</section>
+
+<!-- 3. Framework -->
+<section>
+<div class="cab">
+<p class="olho">O que foi construído</p>
+<h2>5 princípios para 9 dificuldades</h2>
+</div>
+<div class="colunas" style="grid-template-columns: .95fr 1.05fr; gap: 56px;">
+<div class="principios">
+<div class="principio"><div class="letra" style="background:var(--c)">C</div><div><b>Clareza</b><span>Linguagem simples e direta.</span></div></div>
+<div class="principio"><div class="letra" style="background:var(--l)">L</div><div><b>Leveza</b><span>Uma tarefa por tela.</span></div></div>
+<div class="principio"><div class="letra" style="background:var(--a)">A</div><div><b>Apoio à memória</b><span>Nada de decorar.</span></div></div>
+<div class="principio"><div class="letra" style="background:var(--r)">R</div><div><b>Ritmo</b><span>A pessoa controla o tempo.</span></div></div>
+<div class="principio"><div class="letra" style="background:var(--o)">O</div><div><b>Orientação</b><span>Onde estou, o que deu errado, como desfazer.</span></div></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:26px">
+<div>
+<p style="font-size:30px;font-weight:700;color:var(--escuro);margin-bottom:14px">Perfis por dificuldade, não por diagnóstico</p>
+<div class="chips"><span>Atenção</span><span>Memória</span><span>Leitura e linguagem</span><span>Números e cálculo</span><span>Planejamento e organização</span><span>Velocidade de processamento</span><span>Percepção</span><span>Comunicação social</span><span>Fadiga cognitiva</span></div>
+</div>
+<div class="numeros">
+<div><b>46</b><span>critérios da WCAG 2.2 ligados à cognição</span></div>
+<div><b>58</b><span>padrões do COGA traduzidos</span></div>
+<div><b>30</b><span>itens no checklist, com rubrica de 0 a 4</span></div>
+<div><b>36</b><span>trechos de código nos perfis</span></div>
+<div><b>20</b><span>referências comentadas</span></div>
+<div><b>34</b><span>testes por tarefa na avaliação</span></div>
+</div>
+</div>
+</div>
+<div class="rodape"><span>CLARO · Entrega final · emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva</span><span>3</span></div>
+</section>
+
+<!-- 4. Portal -->
+<section style="gap:36px">
+<div class="cab">
+<p class="olho">Como avaliamos</p>
+<h2>O mesmo portal, duas versões</h2>
+</div>
+<div class="telas">
+<div class="tela">
+<span class="selo ruim">Original: com barreiras, de propósito</span>
+<div class="moldura"><div class="pontos"><i></i><i></i><i></i></div><img src="imagens/original-index.png" alt="Página inicial da versão original"></div>
+<p>Carrossel, pop-up, menu só com ícones, CAPTCHA, código que vence em 60 s, formulário que se apaga, laudo cheio de siglas.</p>
+</div>
+<div class="tela">
+<span class="selo bom">Ajustada pelo CLARO</span>
+<div class="moldura"><div class="pontos"><i></i><i></i><i></i></div><img src="imagens/ajustada-index.png" alt="Página inicial da versão ajustada"></div>
+<p>Nomes visíveis, uma ação principal, nada que se mexa sozinho, prazos que não apagam nada, ajuda com uma pessoa.</p>
+</div>
+</div>
+<p class="nota"><b>Clínica Exemplo</b> (fictícia): 7 páginas, 7 tarefas. Mesma marca e mesmo visual; só mudam as decisões que afetam a cognição.</p>
+<div class="rodape"><span>CLARO · Entrega final · Demonstração: /demo/index.html</span><span>4</span></div>
+</section>
+
+<!-- 5. Dados de acessibilidade -->
+<section style="gap:32px">
+<div class="cab">
+<p class="olho">Dados de acessibilidade por página</p>
+<h2>As ferramentas deram nota 94 à versão original</h2>
+</div>
+<table>
+<thead><tr><th>Página</th><th>Lighthouse (0–100)</th><th>axe-core: problemas</th><th>HTML_CodeSniffer: erros</th><th>Testes do CLARO reprovados</th></tr></thead>
+<tbody>
+<tr><td>Início</td><td class="num"><span class="de">91</span> → <span class="para">100</span></td><td class="num"><span class="de">13</span> → <span class="para">0</span></td><td class="num"><span class="de">9</span> → <span class="para">0</span></td><td class="num"><span class="de">4 de 4</span> → <span class="para">0</span></td></tr>
+<tr><td>Entrar</td><td class="num"><span class="de">94</span> → <span class="para">100</span></td><td class="num"><span class="de">5</span> → <span class="para">0</span></td><td class="num"><span class="de">3</span> → <span class="para">0</span></td><td class="num"><span class="de">6 de 6</span> → <span class="para">0</span></td></tr>
+<tr><td>Marcar consulta</td><td class="num"><span class="de">96</span> → <span class="para">100</span></td><td class="num"><span class="de">12</span> → <span class="para">0</span></td><td class="num"><span class="de">11</span> → <span class="para">0</span></td><td class="num"><span class="de">6 de 6</span> → <span class="para">0</span></td></tr>
+<tr><td>Minhas consultas</td><td class="num"><span class="de">94</span> → <span class="para">100</span></td><td class="num"><span class="de">12</span> → <span class="para">0</span></td><td class="num"><span class="de">11</span> → <span class="para">0</span></td><td class="num"><span class="de">4 de 4</span> → <span class="para">0</span></td></tr>
+<tr><td>Resultado de exame</td><td class="num"><span class="de">94</span> → <span class="para">100</span></td><td class="num"><span class="de">14</span> → <span class="para">0</span></td><td class="num"><span class="de">13</span> → <span class="para">0</span></td><td class="num"><span class="de">4 de 4</span> → <span class="para">0</span></td></tr>
+<tr><td>Pagamento</td><td class="num"><span class="de">96</span> → <span class="para">100</span></td><td class="num"><span class="de">8</span> → <span class="para">0</span></td><td class="num"><span class="de">7</span> → <span class="para">0</span></td><td class="num"><span class="de">5 de 5</span> → <span class="para">0</span></td></tr>
+<tr><td>Atendimento</td><td class="num"><span class="de">94</span> → <span class="para">100</span></td><td class="num"><span class="de">7</span> → <span class="para">0</span></td><td class="num"><span class="de">6</span> → <span class="para">0</span></td><td class="num"><span class="de">3 de 3</span> → <span class="para">0</span></td></tr>
+<tr class="total"><td>Portal</td><td class="num">média <span class="de">94</span> → <span class="para">100</span></td><td class="num"><span class="de">71</span> → <span class="para">0</span></td><td class="num"><span class="de">60</span> → <span class="para">0</span></td><td class="num"><span class="de">34 de 34</span> → <span class="para">0</span></td></tr>
+</tbody>
+</table>
+<p class="nota">Os 71 problemas técnicos são reais: <b>55 de contraste</b>, <b>14 de nome acessível</b> diferente do texto visível e <b>2 alvos pequenos</b>. Mas nenhum deles é uma barreira cognitiva. <span style="color:var(--suave)">Original → ajustada.</span></p>
+<div class="rodape"><span>CLARO · Entrega final · axe-core 4, HTML_CodeSniffer 2.5 (WCAG2AA), Lighthouse 12</span><span>5</span></div>
+</section>
+
+<!-- 6. O que o CLARO encontrou -->
+<section style="gap:34px">
+<div class="cab">
+<p class="olho">O que o CLARO encontrou</p>
+<h2>O checklist separou as duas versões</h2>
+</div>
+<div class="grandes">
+<div class="grande"><p class="rot">Testes por tarefa</p><p class="val">0 → 34 <small>de 34</small></p></div>
+<div class="grande"><p class="rot">Checklist de 30 itens</p><p class="val">1 → 29 <small>de 30</small></p></div>
+<div class="grande"><p class="rot">Legibilidade (Flesch, agendamento)</p><p class="val">−17 → 87</p></div>
+</div>
+<div class="comparar">
+<div>
+<p style="font-size:30px;font-weight:700;color:var(--escuro);margin-bottom:16px">Barreiras que nenhuma das três ferramentas apontou</p>
+<div class="barreiras">
+<p>Código do SMS apagado depois de 60 segundos</p>
+<p>Formulário apagado depois de 3 minutos parado</p>
+<p>Lixeira que cancela sem confirmar nem desfazer</p>
+<p>Resultado do exame indicado só pela cor</p>
+<p>Parcelado sem o total (R$ 178,80)</p>
+<p>Robô que nunca chama uma pessoa</p>
+</div>
+</div>
+<div class="mensagens">
+<div class="msg ruim"><p class="rot">Original: a mensagem de erro</p><p class="texto">Erro 422: dados inválidos.</p><p class="obs">16 campos ficam vermelhos, sem dizer qual é o problema nem como corrigir.</p></div>
+<div class="msg bom"><p class="rot">Ajustada: a mensagem de erro</p><p class="texto">Atenção: o CPF tem 11 números. Você digitou 9.</p><p class="obs">4 de 4 campos com erro dizem o que aconteceu e como corrigir; nada do que foi digitado se perde.</p></div>
+</div>
+</div>
+<div class="rodape"><span>CLARO · Entrega final · Na ajustada falta só o item C6: conferir a leitura com pessoas do público</span><span>6</span></div>
+</section>
+
+<!-- 7. Conclusão -->
+<section style="gap:40px">
+<div class="cab">
+<p class="olho">Conclusão</p>
+<h2>O que a avaliação mostrou, e o que ainda não</h2>
+</div>
+<div class="colunas">
+<div class="lista ok">
+<p><span><b>Ferramentas automáticas não bastam:</b> nota 94 no Lighthouse convivendo com 29 itens do checklist não atendidos.</span></p>
+<p><span><b>O checklist funciona como instrumento:</b> separa as versões e achou falhas até na ajustada (a O1, corrigida nesta versão, e a C6).</span></p>
+<p><span><b>Boa parte do CLARO vira teste automatizado:</b> 34 testes por tarefa, prontos para integração contínua.</span></p>
+<p><span><b>Mudanças simples resolvem barreiras graves:</b> guardar rascunho, tirar prazos, mostrar o total, pedir confirmação.</span></p>
+</div>
+<div class="lista falta">
+<p><span><b>Um único avaliador,</b> que também construiu as duas versões e escreveu os testes.</span></p>
+<p><span><b>Nenhuma pessoa usou o portal:</b> faltam tempo, erros, abandono e esforço percebido.</span></p>
+<p><span><b>Portal fictício,</b> montado para reunir barreiras comuns.</span></p>
+</div>
+</div>
+<div class="tempo">
+<div><b>v0.1.0 · 29/10</b><span>Site e proposta</span></div>
+<div><b>v0.2.0 · 10/11</b><span>Perfis por dificuldade</span></div>
+<div><b>v0.3.0 · 19/11</b><span>Revisão de literatura</span></div>
+<div><b>v1.0.0 · 03/12</b><span>Avaliação e conclusão</span></div>
+</div>
+<div class="rodape"><span>CLARO · Entrega final</span><span>7</span></div>
+</section>
+
+<!-- 8. Próximos passos -->
+<section class="escuro fim">
+<p class="olho">Próximos passos</p>
+<div class="passos">
+<p><b>1</b><span>Auditar 5 serviços reais com 2 avaliadores independentes</span></p>
+<p><b>2</b><span>Testar com 12 pessoas, recrutadas pela dificuldade relatada</span></p>
+<p><b>3</b><span>Conferir a compreensão dos textos com o público (item C6)</span></p>
+<p><b>4</b><span>Levar os 34 testes para a integração contínua</span></p>
+</div>
+<p class="frase">Acessibilidade cognitiva não é fazer menos. É tirar o que estava no caminho.</p>
+<div class="links">
+<p><b>Site:</b> emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva</p>
+<p><b>Demonstração:</b> …/claro-acessibilidade-cognitiva/demo/</p>
+<p><b>Código:</b> github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva</p>
+</div>
+</section>
+
+</body>
+</html>

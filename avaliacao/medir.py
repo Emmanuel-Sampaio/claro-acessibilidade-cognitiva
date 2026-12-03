@@ -1,25 +1,40 @@
 """Avaliação analítica do CLARO: mede as duas versões do portal fictício da Clínica Exemplo.
 
-Uso:
-    python3 -m http.server 8766 -d docs          # em outro terminal
-    python3 avaliacao/medir.py http://localhost:8766 saida.json axe.min.js HTMLCS.js [lighthouse]
+Uso (da raiz do repositório):
+    pip install -r avaliacao/requirements.txt && python3 -m playwright install chromium
+    npm install --prefix avaliacao            # axe-core, HTML_CodeSniffer e Lighthouse
+    python3 demonstracao/gerar.py             # monta as páginas em documentacao/demo/
+    python3 avaliacao/medir.py                # mede e grava avaliacao/resultados/medidas.json
+    python3 avaliacao/resumir.py              # gera as tabelas a partir das medidas
 
-Requer: pip install playwright (com o Chromium instalado), npm i axe-core@4 html_codesniffer@2
-e, opcionalmente, npm i lighthouse@12 (passe o caminho do executável como 5º argumento;
-o Chrome usado é o da variável CHROME_PATH).
+O script sobe sozinho um servidor local para as páginas. Sem o Lighthouse instalado,
+as notas dele ficam de fora e o resto da medição continua.
 
 Duas partes:
 1. Dados de acessibilidade por página: axe-core, HTML_CodeSniffer e Lighthouse (WCAG A/AA),
    mais medidas simples (palavras, menor fonte, controles só com ícone, mudanças sem ação).
-2. Os 33 testes por tarefa: cada um faz a tarefa como uma pessoa faria e registra o que aconteceu.
+2. Os 34 testes por tarefa: cada um faz a tarefa como uma pessoa faria e registra o que aconteceu.
    O relógio do navegador é controlado (page.clock) para simular esperas de minutos.
 """
-import asyncio, json, os, re, subprocess, sys, tempfile
+import argparse, asyncio, functools, http.server, json, os, pathlib, re, shutil, subprocess, tempfile, threading
 from playwright.async_api import async_playwright
 
-BASE, SAIDA = sys.argv[1], sys.argv[2]
-AXE_JS, HTMLCS_JS = open(sys.argv[3]).read(), open(sys.argv[4]).read()
-LIGHTHOUSE = sys.argv[5] if len(sys.argv) > 5 else None
+AQUI = pathlib.Path(__file__).resolve().parent
+RAIZ = AQUI.parent
+MODULOS = AQUI / 'node_modules'
+
+parametros = argparse.ArgumentParser(description='Mede as duas versões do portal de demonstração.')
+parametros.add_argument('--paginas', default=RAIZ / 'documentacao', type=pathlib.Path,
+                        help='pasta servida (deve conter demo/); padrão: documentacao/')
+parametros.add_argument('--saida', default=AQUI / 'resultados' / 'medidas.json', type=pathlib.Path)
+parametros.add_argument('--porta', default=8799, type=int)
+ARGS = parametros.parse_args()
+
+BASE = f'http://localhost:{ARGS.porta}'
+SAIDA = ARGS.saida
+AXE_JS = (MODULOS / 'axe-core' / 'axe.min.js').read_text()
+HTMLCS_JS = (MODULOS / 'html_codesniffer' / 'build' / 'HTMLCS.js').read_text()
+LIGHTHOUSE = shutil.which('lighthouse', path=str(MODULOS / '.bin'))
 PAGINAS = ['index', 'entrar', 'agendar', 'consultas', 'exame', 'pagamento', 'atendimento']
 VOGAIS = re.compile(r'[aeiouáéíóúâêôãõàüy]+', re.I)
 SIGLAS = ['GJ', 'HbA1c', 'CT', 'LDL', 'HDL', 'TG', 'TSH', 'VR', 'CLG', 'CTR', 'CARD', 'ALD', 'DERM', 'MSJ', 'AG', 'CNS', 'CET']
@@ -319,7 +334,22 @@ async def atendimento(b, v):
     return r
 
 
+def servir(pasta, porta):
+    """Servidor local só para a medição, em segundo plano."""
+    class Silencioso(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+    servidor = http.server.ThreadingHTTPServer(('localhost', porta), functools.partial(Silencioso, directory=str(pasta)))
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    return servidor
+
+
 async def main():
+    if not (ARGS.paginas / 'demo').exists():
+        raise SystemExit('Páginas não encontradas. Rode antes: python3 demonstracao/gerar.py')
+    if not LIGHTHOUSE:
+        print('Aviso: Lighthouse não encontrado em avaliacao/node_modules; as notas dele ficam de fora.')
+    servidor = servir(ARGS.paginas, ARGS.porta)
     out = {}
     async with async_playwright() as p:
         b = await p.chromium.launch()
@@ -329,7 +359,11 @@ async def main():
                       'agendar': await agendar(b, v), 'consultas': await consultas(b, v), 'exame': await exame(b, v),
                       'pagamento': await pagamento(b, v), 'atendimento': await atendimento(b, v)}
         await b.close()
-    json.dump(out, open(SAIDA, 'w'), ensure_ascii=False, indent=2)
+    servidor.shutdown()
+    SAIDA.parent.mkdir(parents=True, exist_ok=True)
+    SAIDA.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps({v: {k: x for k, x in d.items() if k != 'paginas'} for v, d in out.items()}, ensure_ascii=False, indent=1))
 
-asyncio.run(main())
+
+if __name__ == '__main__':
+    asyncio.run(main())

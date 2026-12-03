@@ -2,6 +2,19 @@
 
 Todas as mudanças relevantes do CLARO ficam registradas aqui. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.1] — 2026-12-03
+
+Reorganização do repositório. O site e os resultados não mudaram.
+
+### Mudado
+
+- Pastas com nomes que dizem o que contêm: `documentacao/` (texto do site), `demonstracao/` (código do portal), `avaliacao/` (scripts e resultados), `relatorios/` (entregas, uma pasta por entrega) e `ferramentas/`.
+- Portal de demonstração: a lógica de cada página saiu de dentro do HTML para um arquivo próprio em `js/`; os pedaços repetidos (cabeçalho, rodapé, faixa, ilustração) foram para `demonstracao/modelos/`.
+- As páginas montadas da demonstração não ficam mais no repositório: o GitHub Actions roda `demonstracao/gerar.py` antes de publicar.
+- `avaliacao/medir.py` roda com um comando só (sobe o próprio servidor e acha as ferramentas sozinho); dependências em `avaliacao/requirements.txt` e `avaliacao/package.json`.
+- CAPTCHA da versão original: o botão de recarregar gera outra imagem.
+- `README.md` em cada pasta principal.
+
 ## [1.0.0] — 2026-12-03
 
 Entrega final da disciplina.
@@ -10,7 +23,7 @@ Entrega final da disciplina.
 
 - **Avaliação analítica**: portal fictício da Clínica Exemplo, com 7 páginas e 7 tarefas (achar o que fazer, entrar, marcar consulta, cancelar, ver exame, pagar e atendimento), em duas versões — uma com barreiras comuns e outra ajustada pelo CLARO. As duas versões têm a mesma marca e o mesmo visual, com fontes e ícones próprios. Medido com três ferramentas automáticas por página (axe-core, HTML_CodeSniffer e Lighthouse: nota média 94 na original e 100 na ajustada), 34 testes por tarefa (0 de 34 na original, 34 de 34 na ajustada), o checklist (1 de 30 contra 29 de 30) e cobertura por dificuldade. As ferramentas só encontraram problemas técnicos na versão original (contraste, nome acessível e alvo pequeno), nenhuma barreira cognitiva.
 - Páginas **Resultados da avaliação** e **Conclusão**.
-- **Demonstração** navegável das duas versões do portal (gerada por `demo-fonte/gerar.py`), planilha com a pontuação item a item, dados de acessibilidade por página e scripts de medição.
+- **Demonstração** navegável das duas versões do portal (código em `demonstracao/`), planilha com a pontuação item a item, dados de acessibilidade por página e scripts de medição.
 - **Kit de avaliação completo**: roteiro de auditoria, roteiro do teste com pessoas, triagem por dificuldade e termo de consentimento em linguagem simples.
 
 ### Alterado
