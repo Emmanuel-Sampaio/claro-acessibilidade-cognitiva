@@ -1,0 +1,716 @@
+{
+ "testes": [
+  {
+   "pagina": "geral",
+   "tarefa": "Geral",
+   "teste": "Nenhuma violação do axe-core (7 páginas)",
+   "original": {
+    "passou": false,
+    "texto": "71 (contraste, nome acessível diferente do texto, alvo pequeno)"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "0"
+   }
+  },
+  {
+   "pagina": "geral",
+   "tarefa": "Geral",
+   "teste": "Menu na mesma ordem em todas as páginas",
+   "original": {
+    "passou": false,
+    "texto": "4 ordens"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "1 ordem"
+   }
+  },
+  {
+   "pagina": "index",
+   "tarefa": "Início",
+   "teste": "Nada muda na tela em 7 s sem ação",
+   "original": {
+    "passou": false,
+    "texto": "7 mudanças"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "0 mudanças"
+   }
+  },
+  {
+   "pagina": "index",
+   "tarefa": "Início",
+   "teste": "Nenhum pop-up abre sozinho",
+   "original": {
+    "passou": false,
+    "texto": "abriu"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "não abre"
+   }
+  },
+  {
+   "pagina": "index",
+   "tarefa": "Início",
+   "teste": "Nenhum link só com ícone",
+   "original": {
+    "passou": false,
+    "texto": "10 links"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "0 links"
+   }
+  },
+  {
+   "pagina": "index",
+   "tarefa": "Início",
+   "teste": "Nenhuma animação contínua",
+   "original": {
+    "passou": false,
+    "texto": "há"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "não há"
+   }
+  },
+  {
+   "pagina": "entrar",
+   "tarefa": "Entrar",
+   "teste": "Sem CAPTCHA",
+   "original": {
+    "passou": false,
+    "texto": "exige"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "não exige"
+   }
+  },
+  {
+   "pagina": "entrar",
+   "tarefa": "Entrar",
+   "teste": "Colar na senha funciona",
+   "original": {
+    "passou": false,
+    "texto": "bloqueado"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "funciona"
+   }
+  },
+  {
+   "pagina": "entrar",
+   "tarefa": "Entrar",
+   "teste": "CPF sem pontos aceito",
+   "original": {
+    "passou": false,
+    "texto": "não"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "entrar",
+   "tarefa": "Entrar",
+   "teste": "Diz em que passo a pessoa está",
+   "original": {
+    "passou": false,
+    "texto": "não"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "passo 1 de 2"
+   }
+  },
+  {
+   "pagina": "entrar",
+   "tarefa": "Entrar",
+   "teste": "Colar o código do SMS funciona",
+   "original": {
+    "passou": false,
+    "texto": "bloqueado"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "funciona"
+   }
+  },
+  {
+   "pagina": "entrar",
+   "tarefa": "Entrar",
+   "teste": "Código continua no campo após 70 s",
+   "original": {
+    "passou": false,
+    "texto": "apagado"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "agendar",
+   "tarefa": "Marcar consulta",
+   "teste": "No máximo 8 campos por tela",
+   "original": {
+    "passou": false,
+    "texto": "17 campos"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "4 campos"
+   }
+  },
+  {
+   "pagina": "agendar",
+   "tarefa": "Marcar consulta",
+   "teste": "Dados mantidos após 3 min parado",
+   "original": {
+    "passou": false,
+    "texto": "0 de 3"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "3 de 3"
+   }
+  },
+  {
+   "pagina": "agendar",
+   "tarefa": "Marcar consulta",
+   "teste": "Dados mantidos após recarregar",
+   "original": {
+    "passou": false,
+    "texto": "0 de 3"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "3 de 3"
+   }
+  },
+  {
+   "pagina": "agendar",
+   "tarefa": "Marcar consulta",
+   "teste": "Todo campo com erro tem explicação",
+   "original": {
+    "passou": false,
+    "texto": "0 de 16"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "4 de 4"
+   }
+  },
+  {
+   "pagina": "agendar",
+   "tarefa": "Marcar consulta",
+   "teste": "Valor a pagar em reais",
+   "original": {
+    "passou": false,
+    "texto": "não"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "agendar",
+   "tarefa": "Marcar consulta",
+   "teste": "Confirmação visível após 4 s",
+   "original": {
+    "passou": false,
+    "texto": "sumiu"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "consultas",
+   "tarefa": "Minhas consultas",
+   "teste": "Pede confirmação antes de cancelar",
+   "original": {
+    "passou": false,
+    "texto": "apaga na hora"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "consultas",
+   "tarefa": "Minhas consultas",
+   "teste": "Cancelamento pode ser desfeito",
+   "original": {
+    "passou": false,
+    "texto": "não"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "consultas",
+   "tarefa": "Minhas consultas",
+   "teste": "Aviso visível após 4 s",
+   "original": {
+    "passou": false,
+    "texto": "sumiu"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "consultas",
+   "tarefa": "Minhas consultas",
+   "teste": "Nenhuma sigla sem explicação",
+   "original": {
+    "passou": false,
+    "texto": "7 siglas"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "0 siglas"
+   }
+  },
+  {
+   "pagina": "exame",
+   "tarefa": "Resultado de exame",
+   "teste": "Tem resumo em linguagem simples",
+   "original": {
+    "passou": false,
+    "texto": "não"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "exame",
+   "tarefa": "Resultado de exame",
+   "teste": "Situação em texto, não só em cor",
+   "original": {
+    "passou": false,
+    "texto": "0 de 8"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "8 de 8"
+   }
+  },
+  {
+   "pagina": "exame",
+   "tarefa": "Resultado de exame",
+   "teste": "Nenhuma sigla sem explicação",
+   "original": {
+    "passou": false,
+    "texto": "8 siglas"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "0 siglas"
+   }
+  },
+  {
+   "pagina": "exame",
+   "tarefa": "Resultado de exame",
+   "teste": "Diz o que fazer",
+   "original": {
+    "passou": false,
+    "texto": "não"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "pagamento",
+   "tarefa": "Pagamento",
+   "teste": "Parcelado mostra o total",
+   "original": {
+    "passou": false,
+    "texto": "não"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "pagamento",
+   "tarefa": "Pagamento",
+   "teste": "Mostra a diferença em reais",
+   "original": {
+    "passou": false,
+    "texto": "não"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "pagamento",
+   "tarefa": "Pagamento",
+   "teste": "Prazo com dia da semana",
+   "original": {
+    "passou": false,
+    "texto": "só 15/12"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "pagamento",
+   "tarefa": "Pagamento",
+   "teste": "Sem contagem regressiva",
+   "original": {
+    "passou": false,
+    "texto": "há"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "não há"
+   }
+  },
+  {
+   "pagina": "pagamento",
+   "tarefa": "Pagamento",
+   "teste": "Código do boleto visível após 4 s",
+   "original": {
+    "passou": false,
+    "texto": "sumiu"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "atendimento",
+   "tarefa": "Atendimento",
+   "teste": "Canal por escrito com uma pessoa",
+   "original": {
+    "passou": false,
+    "texto": "só telefone"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sim"
+   }
+  },
+  {
+   "pagina": "atendimento",
+   "tarefa": "Atendimento",
+   "teste": "Robô passa para uma pessoa",
+   "original": {
+    "passou": false,
+    "texto": "nunca, em 5 tentativas"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "após 2 mensagens"
+   }
+  },
+  {
+   "pagina": "atendimento",
+   "tarefa": "Atendimento",
+   "teste": "Respostas sem emoji no lugar de palavras",
+   "original": {
+    "passou": false,
+    "texto": "com emoji"
+   },
+   "ajustada": {
+    "passou": true,
+    "texto": "sem emoji"
+   }
+  }
+ ],
+ "paginas": [
+  {
+   "pagina": "index",
+   "nome": "Início",
+   "original": {
+    "lighthouse": 91,
+    "axe": 13,
+    "axe_regras": [
+     "color-contrast",
+     "label-content-name-mismatch",
+     "target-size"
+    ],
+    "htmlcs_erros": 9,
+    "htmlcs_avisos": 10,
+    "palavras": 140,
+    "menor_fonte_px": 10.5,
+    "controles_so_com_icone": 15,
+    "mudancas_sem_acao_7s": 7,
+    "testes": 4,
+    "testes_reprovados": 4
+   },
+   "ajustada": {
+    "lighthouse": 100,
+    "axe": 0,
+    "axe_regras": [],
+    "htmlcs_erros": 0,
+    "htmlcs_avisos": 5,
+    "palavras": 104,
+    "menor_fonte_px": 16,
+    "controles_so_com_icone": 0,
+    "mudancas_sem_acao_7s": 0,
+    "testes": 4,
+    "testes_reprovados": 0
+   }
+  },
+  {
+   "pagina": "entrar",
+   "nome": "Entrar",
+   "original": {
+    "lighthouse": 94,
+    "axe": 5,
+    "axe_regras": [
+     "color-contrast",
+     "label-content-name-mismatch"
+    ],
+    "htmlcs_erros": 3,
+    "htmlcs_avisos": 10,
+    "palavras": 48,
+    "menor_fonte_px": 10.5,
+    "controles_so_com_icone": 11,
+    "mudancas_sem_acao_7s": 0,
+    "testes": 6,
+    "testes_reprovados": 6
+   },
+   "ajustada": {
+    "lighthouse": 100,
+    "axe": 0,
+    "axe_regras": [],
+    "htmlcs_erros": 0,
+    "htmlcs_avisos": 9,
+    "palavras": 73,
+    "menor_fonte_px": 16,
+    "controles_so_com_icone": 0,
+    "mudancas_sem_acao_7s": 0,
+    "testes": 6,
+    "testes_reprovados": 0
+   }
+  },
+  {
+   "pagina": "agendar",
+   "nome": "Marcar consulta",
+   "original": {
+    "lighthouse": 96,
+    "axe": 12,
+    "axe_regras": [
+     "color-contrast",
+     "label-content-name-mismatch"
+    ],
+    "htmlcs_erros": 11,
+    "htmlcs_avisos": 12,
+    "palavras": 109,
+    "menor_fonte_px": 10.5,
+    "controles_so_com_icone": 11,
+    "mudancas_sem_acao_7s": 7,
+    "testes": 6,
+    "testes_reprovados": 6
+   },
+   "ajustada": {
+    "lighthouse": 100,
+    "axe": 0,
+    "axe_regras": [],
+    "htmlcs_erros": 0,
+    "htmlcs_avisos": 2,
+    "palavras": 41,
+    "menor_fonte_px": 16,
+    "controles_so_com_icone": 0,
+    "mudancas_sem_acao_7s": 0,
+    "testes": 6,
+    "testes_reprovados": 0
+   }
+  },
+  {
+   "pagina": "consultas",
+   "nome": "Minhas consultas",
+   "original": {
+    "lighthouse": 94,
+    "axe": 12,
+    "axe_regras": [
+     "color-contrast",
+     "label-content-name-mismatch"
+    ],
+    "htmlcs_erros": 11,
+    "htmlcs_avisos": 7,
+    "palavras": 78,
+    "menor_fonte_px": 10.5,
+    "controles_so_com_icone": 14,
+    "mudancas_sem_acao_7s": 0,
+    "testes": 4,
+    "testes_reprovados": 4
+   },
+   "ajustada": {
+    "lighthouse": 100,
+    "axe": 0,
+    "axe_regras": [],
+    "htmlcs_erros": 0,
+    "htmlcs_avisos": 1,
+    "palavras": 101,
+    "menor_fonte_px": 15,
+    "controles_so_com_icone": 0,
+    "mudancas_sem_acao_7s": 0,
+    "testes": 4,
+    "testes_reprovados": 0
+   }
+  },
+  {
+   "pagina": "exame",
+   "nome": "Resultado de exame",
+   "original": {
+    "lighthouse": 94,
+    "axe": 14,
+    "axe_regras": [
+     "color-contrast",
+     "label-content-name-mismatch"
+    ],
+    "htmlcs_erros": 13,
+    "htmlcs_avisos": 6,
+    "palavras": 168,
+    "menor_fonte_px": 10.5,
+    "controles_so_com_icone": 14,
+    "mudancas_sem_acao_7s": 0,
+    "testes": 4,
+    "testes_reprovados": 4
+   },
+   "ajustada": {
+    "lighthouse": 100,
+    "axe": 0,
+    "axe_regras": [],
+    "htmlcs_erros": 0,
+    "htmlcs_avisos": 1,
+    "palavras": 233,
+    "menor_fonte_px": 16,
+    "controles_so_com_icone": 0,
+    "mudancas_sem_acao_7s": 0,
+    "testes": 4,
+    "testes_reprovados": 0
+   }
+  },
+  {
+   "pagina": "pagamento",
+   "nome": "Pagamento",
+   "original": {
+    "lighthouse": 96,
+    "axe": 8,
+    "axe_regras": [
+     "color-contrast",
+     "label-content-name-mismatch"
+    ],
+    "htmlcs_erros": 7,
+    "htmlcs_avisos": 8,
+    "palavras": 54,
+    "menor_fonte_px": 10.5,
+    "controles_so_com_icone": 11,
+    "mudancas_sem_acao_7s": 7,
+    "testes": 5,
+    "testes_reprovados": 5
+   },
+   "ajustada": {
+    "lighthouse": 100,
+    "axe": 0,
+    "axe_regras": [],
+    "htmlcs_erros": 0,
+    "htmlcs_avisos": 2,
+    "palavras": 78,
+    "menor_fonte_px": 16,
+    "controles_so_com_icone": 0,
+    "mudancas_sem_acao_7s": 0,
+    "testes": 5,
+    "testes_reprovados": 0
+   }
+  },
+  {
+   "pagina": "atendimento",
+   "nome": "Atendimento",
+   "original": {
+    "lighthouse": 94,
+    "axe": 7,
+    "axe_regras": [
+     "color-contrast",
+     "label-content-name-mismatch"
+    ],
+    "htmlcs_erros": 6,
+    "htmlcs_avisos": 4,
+    "palavras": 41,
+    "menor_fonte_px": 10.5,
+    "controles_so_com_icone": 10,
+    "mudancas_sem_acao_7s": 0,
+    "testes": 3,
+    "testes_reprovados": 3
+   },
+   "ajustada": {
+    "lighthouse": 100,
+    "axe": 0,
+    "axe_regras": [],
+    "htmlcs_erros": 0,
+    "htmlcs_avisos": 1,
+    "palavras": 75,
+    "menor_fonte_px": 16,
+    "controles_so_com_icone": 0,
+    "mudancas_sem_acao_7s": 0,
+    "testes": 3,
+    "testes_reprovados": 0
+   }
+  }
+ ],
+ "totais": {
+  "original": {
+   "testes_aprovados": 0,
+   "testes": 34,
+   "lighthouse_media": 94.1,
+   "lighthouse_min": 91,
+   "lighthouse_max": 96,
+   "axe": 71,
+   "htmlcs_erros": 60,
+   "axe_por_regra": {
+    "color-contrast": 55,
+    "label-content-name-mismatch": 14,
+    "target-size": 2
+   }
+  },
+  "ajustada": {
+   "testes_aprovados": 34,
+   "testes": 34,
+   "lighthouse_media": 100.0,
+   "lighthouse_min": 100,
+   "lighthouse_max": 100,
+   "axe": 0,
+   "htmlcs_erros": 0,
+   "axe_por_regra": {}
+  },
+  "flesch": {
+   "agendar": [
+    -16.7,
+    87.0
+   ],
+   "exame": [
+    -19.1,
+    74.4
+   ]
+  }
+ }
+}

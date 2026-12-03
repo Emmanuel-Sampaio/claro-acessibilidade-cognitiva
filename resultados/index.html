@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="Avaliação analítica do CLARO — um portal de clínica fictícia em duas versões, 7 páginas e 7 tarefas, medido com 33 testes automatizados, o checklist e a rubrica.">
+        <meta name="description" content="Avaliação analítica do CLARO — o portal de uma clínica fictícia em duas versões, 7 páginas e 7 tarefas, medido com três ferramentas automáticas, 34 testes por tarefa, o checklist e a rubrica.">
       
       
         <meta name="author" content="Emmanuel Sampaio">
@@ -1231,10 +1231,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#testes-automatizados" class="md-nav__link">
+  <a href="#dados-de-acessibilidade-por-pagina" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Testes automatizados
+        Dados de acessibilidade por página
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testes-por-tarefa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testes por tarefa
       
     </span>
   </a>
@@ -1450,10 +1461,21 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#testes-automatizados" class="md-nav__link">
+  <a href="#dados-de-acessibilidade-por-pagina" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Testes automatizados
+        Dados de acessibilidade por página
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testes-por-tarefa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testes por tarefa
       
     </span>
   </a>
@@ -1541,7 +1563,7 @@
 
 
 <h1 id="resultados-da-avaliacao">Resultados da avaliação<a class="headerlink" href="#resultados-da-avaliacao" title="Link para esta seção">&para;</a></h1>
-<p><strong>No portal original, o verificador automático de acessibilidade só encontrou problemas de contraste — enquanto o checklist do CLARO encontrou 29 itens não atendidos e os testes por tarefa mostraram perda de dados, códigos que expiram, cancelamento sem volta e resultados de exame indicados só por cor.</strong> A versão ajustada atendeu 28 dos 30 itens; as 2 falhas que restaram foram encontradas pelo próprio checklist.</p>
+<p><strong>As ferramentas automáticas deram nota média 94 (de 100) à versão original do portal e só encontraram problemas técnicos: contraste, nome acessível e alvo pequeno. Nenhuma viu as barreiras cognitivas.</strong> Os 34 testes por tarefa do CLARO falharam todos na versão original, e o checklist encontrou 29 itens não atendidos. A versão ajustada passou nos 34 testes, teve nota 100 em todas as páginas e atendeu 29 dos 30 itens. O item que falta (C6) exige conferir a leitura com pessoas.</p>
 <h2 id="como-a-avaliacao-foi-feita">Como a avaliação foi feita<a class="headerlink" href="#como-a-avaliacao-foi-feita" title="Link para esta seção">&para;</a></h2>
 <p>O plano previa auditar 5 serviços reais com dois avaliadores e fazer um teste piloto com colegas. Sem tempo para envolver outras pessoas antes da entrega final, ele foi substituído por uma <strong>avaliação analítica</strong>, feita pelo autor, sobre um portal fictício construído para isso.</p>
 <p><strong>O portal da Clínica Exemplo</strong> tem 7 páginas e 7 tarefas, cada uma pensada para exercitar um grupo de dificuldades (<a href="../demo/">ver a demonstração</a>):</p>
@@ -1576,12 +1598,12 @@
 </tr>
 <tr>
 <td>Entender o resultado de um exame</td>
-<td>Resultados de exames</td>
+<td>Resultado de exame</td>
 <td>Leitura e linguagem, números, percepção</td>
 </tr>
 <tr>
 <td>Pagar, à vista ou parcelado</td>
-<td>Pagamentos</td>
+<td>Pagamento</td>
 <td>Números e cálculo, atenção</td>
 </tr>
 <tr>
@@ -1592,17 +1614,100 @@
 </tbody>
 </table>
 <ul>
-<li>A <a href="../demo/original/">versão original</a> reúne, de propósito, barreiras comuns em serviços reais.</li>
+<li>A <a href="../demo/original/">versão original</a> parece um portal moderno e bem-acabado. Ela foi feita como faria uma equipe que cuida do básico técnico — campos e ícones com nome acessível, textos alternativos — mas não da cognição. Por isso reúne, de propósito, barreiras comuns em serviços reais.</li>
 <li>A <a href="../demo/ajustada/">versão ajustada</a> faz as mesmas tarefas aplicando os princípios e o checklist do CLARO.</li>
+<li><strong>As duas versões têm a mesma marca, as mesmas fontes, cores e componentes.</strong> Assim, a diferença entre elas não é de estética, e sim das decisões que afetam a atenção, a memória, a leitura e o planejamento.</li>
 </ul>
-<p><strong>Três instrumentos:</strong></p>
+<p><strong>Quatro instrumentos:</strong></p>
 <ol>
-<li><strong>33 testes automatizados.</strong> Um script com navegador automatizado (Playwright) faz cada tarefa como uma pessoa faria e registra o que acontece — inclusive esperando 70 segundos ou 3 minutos, com o relógio do navegador controlado. O script está no repositório (<code>avaliacao/medir.py</code>) e os números brutos em <a href="../assets/avaliacao-demo-medidas.json">avaliacao-demo-medidas.json</a>.</li>
+<li><strong>Dados de acessibilidade por página</strong>, de três ferramentas automáticas que o autor não controla: <strong>axe-core 4</strong> (Deque), <strong>HTML_CodeSniffer 2.5</strong> (Squiz, padrão WCAG2AA) e a nota de acessibilidade do <strong>Lighthouse 12</strong> (Google), todas com os critérios A e AA da WCAG.</li>
+<li><strong>34 testes por tarefa.</strong> Um script com navegador automatizado (Playwright) faz cada tarefa como uma pessoa faria e registra o que acontece — inclusive esperando 70 segundos ou 3 minutos, com o relógio do navegador controlado.</li>
 <li><strong>Checklist de 30 itens e rubrica</strong>, aplicados ao portal inteiro, com justificativa item a item (<a href="../assets/avaliacao-demo-checklist.csv">planilha da pontuação</a>).</li>
 <li><strong>Cobertura por dificuldade</strong>: para cada perfil, quantos dos seus itens prioritários do checklist foram atendidos.</li>
 </ol>
-<h2 id="testes-automatizados">Testes automatizados<a class="headerlink" href="#testes-automatizados" title="Link para esta seção">&para;</a></h2>
-<p>A versão original passou em <strong>0 dos 33</strong> testes; a ajustada, em <strong>33 dos 33</strong>.</p>
+<p>Os scripts estão no repositório (<code>avaliacao/medir.py</code> e <code>avaliacao/resumir.py</code>). Os números brutos estão em <a href="../assets/avaliacao-demo-medidas.json">avaliacao-demo-medidas.json</a> e os dados por página em <a href="../assets/avaliacao-demo-paginas.csv">avaliacao-demo-paginas.csv</a>.</p>
+<h2 id="dados-de-acessibilidade-por-pagina">Dados de acessibilidade por página<a class="headerlink" href="#dados-de-acessibilidade-por-pagina" title="Link para esta seção">&para;</a></h2>
+<p>Cada célula mostra <strong>versão original → versão ajustada</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Página</th>
+<th>Lighthouse (0 a 100)</th>
+<th>axe-core: problemas</th>
+<th>HTML_CodeSniffer: erros</th>
+<th>Testes do CLARO reprovados</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Início</td>
+<td>91 → 100</td>
+<td>13 → 0</td>
+<td>9 → 0</td>
+<td>4 de 4 → 0 de 4</td>
+</tr>
+<tr>
+<td>Entrar</td>
+<td>94 → 100</td>
+<td>5 → 0</td>
+<td>3 → 0</td>
+<td>6 de 6 → 0 de 6</td>
+</tr>
+<tr>
+<td>Marcar consulta</td>
+<td>96 → 100</td>
+<td>12 → 0</td>
+<td>11 → 0</td>
+<td>6 de 6 → 0 de 6</td>
+</tr>
+<tr>
+<td>Minhas consultas</td>
+<td>94 → 100</td>
+<td>12 → 0</td>
+<td>11 → 0</td>
+<td>4 de 4 → 0 de 4</td>
+</tr>
+<tr>
+<td>Resultado de exame</td>
+<td>94 → 100</td>
+<td>14 → 0</td>
+<td>13 → 0</td>
+<td>4 de 4 → 0 de 4</td>
+</tr>
+<tr>
+<td>Pagamento</td>
+<td>96 → 100</td>
+<td>8 → 0</td>
+<td>7 → 0</td>
+<td>5 de 5 → 0 de 5</td>
+</tr>
+<tr>
+<td>Atendimento</td>
+<td>94 → 100</td>
+<td>7 → 0</td>
+<td>6 → 0</td>
+<td>3 de 3 → 0 de 3</td>
+</tr>
+<tr>
+<td><strong>Portal</strong></td>
+<td><strong>média 94,1 → 100</strong></td>
+<td><strong>71 → 0</strong></td>
+<td><strong>60 → 0</strong></td>
+<td><strong>34 de 34 → 0 de 34</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Os 2 testes que valem para o portal inteiro (axe-core e ordem do menu) estão no total, não nas páginas.</p>
+<ul>
+<li><strong>O que as ferramentas encontraram na versão original</strong> são problemas reais, mas técnicos: 55 textos com <strong>contraste</strong> insuficiente, 14 controles cujo <strong>nome acessível</strong> é diferente do texto visível (o sino de notificações e o avatar) e 2 <strong>alvos pequenos</strong> demais (pontos do carrossel). O HTML_CodeSniffer só apontou contraste.</li>
+<li><strong>Medidas simples também separam as versões:</strong> a menor fonte da versão original tem 10,5 px; a da ajustada, 15 px. A original tem de 10 a 15 controles só com ícone por página; a ajustada, nenhum. Na original, 3 páginas mudam sozinhas em 7 segundos sem nenhuma ação; na ajustada, nenhuma.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">As ferramentas e o CLARO se completam</p>
+<p>Os problemas de contraste, nome acessível e alvo pequeno não fazem parte do checklist do CLARO — eles já são cobertos pela WCAG técnica e pelas ferramentas. O CLARO cobre o que as ferramentas não veem. Um serviço precisa passar nos dois.</p>
+</div>
+<h2 id="testes-por-tarefa">Testes por tarefa<a class="headerlink" href="#testes-por-tarefa" title="Link para esta seção">&para;</a></h2>
+<p>A versão original passou em <strong>0 dos 34</strong> testes; a ajustada, em <strong>34 dos 34</strong>.</p>
 <table>
 <thead>
 <tr>
@@ -1616,7 +1721,7 @@
 <tr>
 <td>Geral</td>
 <td>Nenhuma violação do axe-core (7 páginas)</td>
-<td>✗ 14 (só contraste)</td>
+<td>✗ 71 (contraste, nome acessível, alvo pequeno)</td>
 <td>✓ 0</td>
 </tr>
 <tr>
@@ -1628,7 +1733,7 @@
 <tr>
 <td>Início</td>
 <td>Nada muda na tela em 7 s sem ação</td>
-<td>✗ 3 mudanças</td>
+<td>✗ 7 mudanças</td>
 <td>✓ 0 mudanças</td>
 </tr>
 <tr>
@@ -1640,7 +1745,7 @@
 <tr>
 <td></td>
 <td>Nenhum link só com ícone</td>
-<td>✗ 7 links</td>
+<td>✗ 10 links</td>
 <td>✓ 0 links</td>
 </tr>
 <tr>
@@ -1666,6 +1771,12 @@
 <td>CPF sem pontos aceito</td>
 <td>✗ não</td>
 <td>✓ sim</td>
+</tr>
+<tr>
+<td></td>
+<td>Diz em que passo a pessoa está</td>
+<td>✗ não</td>
+<td>✓ passo 1 de 2</td>
 </tr>
 <tr>
 <td></td>
@@ -1813,10 +1924,10 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Legibilidade (Flesch adaptado ao português, aproximado):</strong> texto de abertura do agendamento −16,7 na original e 84,1 na ajustada; primeiro texto do resultado de exame −19,1 na original e 72,7 na ajustada.</p>
+<p><strong>Legibilidade (Flesch adaptado ao português, aproximado):</strong> texto de abertura do agendamento −16,7 na original e 87,0 na ajustada; primeiro texto do resultado de exame −19,1 na original e 74,4 na ajustada.</p>
 <div class="admonition warning">
-<p class="admonition-title">Como ler o placar de 33 a 0</p>
-<p>Os testes foram escritos pelo mesmo autor que construiu as duas versões, a partir do checklist. O placar mostra que a versão ajustada cumpre o que o CLARO pede — <strong>não</strong> prova que ela funciona melhor para pessoas. O resultado mais independente da tabela é o primeiro: uma ferramenta que o autor não controla (o axe-core) só viu problemas de contraste.</p>
+<p class="admonition-title">Como ler o placar de 34 a 0</p>
+<p>Os testes foram escritos pelo mesmo autor que construiu as duas versões, a partir do checklist. O placar mostra que a versão ajustada cumpre o que o CLARO pede — <strong>não</strong> prova que ela funciona melhor para pessoas. Os resultados mais independentes são os das três ferramentas automáticas, que o autor não controla: elas deram nota alta à versão original e não viram nenhuma das barreiras da tabela acima.</p>
 </div>
 <h2 id="checklist-e-rubrica">Checklist e rubrica<a class="headerlink" href="#checklist-e-rubrica" title="Link para esta seção">&para;</a></h2>
 <table>
@@ -1862,14 +1973,14 @@
 <td><strong>O</strong> Orientação</td>
 <td>0 de 6</td>
 <td>0 · Bloqueante</td>
-<td>5 de 6</td>
-<td>3 · Bom</td>
+<td>6 de 6</td>
+<td>4 · Exemplar</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
 <td><strong>1 de 30</strong></td>
 <td></td>
-<td><strong>28 de 30</strong></td>
+<td><strong>29 de 30</strong></td>
 <td></td>
 </tr>
 </tbody>
@@ -1910,7 +2021,7 @@
 <tr>
 <td>Planejamento e organização</td>
 <td>0 de 6</td>
-<td>5 de 6</td>
+<td>6 de 6</td>
 </tr>
 <tr>
 <td>Velocidade de processamento</td>
@@ -1935,17 +2046,17 @@
 </tbody>
 </table>
 <h2 id="falhas-encontradas-na-versao-ajustada">Falhas encontradas na versão ajustada<a class="headerlink" href="#falhas-encontradas-na-versao-ajustada" title="Link para esta seção">&para;</a></h2>
-<p>O checklist também apontou problemas na versão que foi construída para atendê-lo — sinal de que ele funciona como instrumento, e não só como lista de boas intenções:</p>
+<p>O checklist também aponta problemas na versão que foi construída para atendê-lo — sinal de que ele funciona como instrumento, e não só como lista de boas intenções:</p>
 <ul>
-<li><strong>C6 — nível de leitura não conferido com o público.</strong> Os textos têm frases curtas e boa pontuação no índice de Flesch, mas o item exige conferir a compreensão com pessoas. A revisão de literatura mostra que o índice sozinho não prevê compreensão (<a href="../literatura/#leitura-e-linguagem">Fajardo et al., 2014</a>).</li>
-<li><strong>O1 — login sem indicação de etapa.</strong> O login tem 2 passos (senha e código do SMS), mas não diz "passo 1 de 2". Quem se perde no meio não sabe quanto falta.</li>
+<li><strong>C6 — nível de leitura não conferido com o público.</strong> Os textos têm frases curtas e boa pontuação no índice de Flesch, mas o item exige conferir a compreensão com pessoas. A revisão de literatura mostra que o índice sozinho não prevê compreensão (<a href="../literatura/#leitura-e-linguagem">Fajardo et al., 2014</a>). Esta falha só se resolve com o teste com pessoas.</li>
+<li><strong>O1 — login sem indicação de etapa (corrigida).</strong> Na primeira rodada da avaliação, o checklist apontou que o login tinha 2 passos sem dizer "passo 1 de 2". A falha foi corrigida nesta versão e virou um dos 34 testes.</li>
 </ul>
 <h2 id="o-que-os-resultados-mostram">O que os resultados mostram<a class="headerlink" href="#o-que-os-resultados-mostram" title="Link para esta seção">&para;</a></h2>
 <ol>
-<li><strong>As ferramentas automáticas não veem barreiras cognitivas.</strong> Nas 7 páginas da original, o axe-core encontrou 14 problemas — todos de contraste. CAPTCHA, código que expira, sessão que apaga o formulário, cancelamento sem volta, resultado de exame só por cor e robô sem saída passaram despercebidos.</li>
+<li><strong>As ferramentas automáticas não veem barreiras cognitivas.</strong> Lighthouse, axe-core e HTML_CodeSniffer deram nota média 94 à versão original e apontaram só contraste, nome acessível e alvo pequeno. CAPTCHA, código que expira, sessão que apaga o formulário, cancelamento sem volta, resultado de exame só por cor e robô sem saída passaram despercebidos pelas três.</li>
 <li><strong>O checklist separa um serviço com barreiras de um serviço ajustado</strong> — e também encontra falhas no serviço ajustado.</li>
 <li><strong>Boa parte do checklist pode virar teste automatizado.</strong> Perda de dados, limites de tempo, mudanças sem ação, confirmação antes de ações destrutivas, siglas sem explicação e status só por cor foram medidos por script — um caminho para levar o CLARO à integração contínua.</li>
-<li><strong>Mudanças simples resolvem barreiras graves.</strong> Nenhuma correção exigiu tecnologia nova: guardar o rascunho, tirar limites de tempo, explicar siglas, mostrar o total em reais, pedir confirmação e oferecer uma pessoa por escrito.</li>
+<li><strong>Mudanças simples resolvem barreiras graves.</strong> Nenhuma correção exigiu tecnologia nova nem mudança de visual: guardar o rascunho, tirar limites de tempo, explicar siglas, mostrar o total em reais, pedir confirmação e oferecer uma pessoa por escrito.</li>
 </ol>
 <h2 id="limitacoes">Limitações<a class="headerlink" href="#limitacoes" title="Link para esta seção">&para;</a></h2>
 <div class="admonition warning">
@@ -2079,6 +2190,8 @@
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/tabelas.js"></script>
       
     
   </body>

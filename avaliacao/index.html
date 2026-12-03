@@ -1531,10 +1531,10 @@
 
 
 <h1 id="como-sabemos-que-funciona">Como sabemos que funciona<a class="headerlink" href="#como-sabemos-que-funciona" title="Link para esta seção">&para;</a></h1>
-<p>Na entrega final (3 de dezembro de 2026), o CLARO foi avaliado de forma <strong>analítica</strong>: um portal fictício de clínica, com 7 páginas e 7 tarefas, em duas versões, medido com 33 testes automatizados, o checklist e a rubrica. Os resultados estão em <a href="../resultados/">Resultados da avaliação</a>.</p>
+<p>Na entrega final (3 de dezembro de 2026), o CLARO foi avaliado de forma <strong>analítica</strong>: um portal fictício de clínica, com 7 páginas e 7 tarefas, em duas versões com a mesma marca, medido com três ferramentas automáticas, 34 testes por tarefa, o checklist e a rubrica. Os resultados estão em <a href="../resultados/">Resultados da avaliação</a>.</p>
 <p>A auditoria com dois avaliadores e os testes com pessoas, previstos no plano, não couberam no prazo — eles dependem de outras pessoas. Ficaram como <a href="../conclusao/#trabalho-futuro">trabalho futuro</a>, com o método e o <a href="#kit-de-avaliacao">kit</a> prontos nesta página.</p>
 <div class="claro-timeline">
-  <div><strong>Feito · 03/12</strong>Avaliação analítica: portal em duas versões, 33 testes</div>
+  <div><strong>Feito · 03/12</strong>Avaliação analítica: portal em duas versões, 34 testes</div>
   <div><strong>Próximo</strong>Auditoria de 5 serviços com 2 avaliadores</div>
   <div><strong>Depois</strong>Teste piloto com colegas</div>
   <div><strong>Depois</strong>Estudo com 12 pessoas, após o Comitê de Ética</div>
@@ -1700,8 +1700,8 @@
 <td>Material para o teste com pessoas: 7 páginas e 7 tarefas</td>
 </tr>
 <tr>
-<td>Script <code>avaliacao/medir.py</code> (no repositório)</td>
-<td>Os 33 testes automatizados da avaliação analítica</td>
+<td>Scripts <code>avaliacao/medir.py</code> e <code>avaliacao/resumir.py</code> (no repositório)</td>
+<td>Os 34 testes por tarefa e os dados de acessibilidade por página (axe-core, HTML_CodeSniffer e Lighthouse)</td>
 </tr>
 <tr>
 <td>Roteiro, triagem e termo</td>
@@ -1880,6 +1880,8 @@
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/tabelas.js"></script>
       
     
   </body>
