@@ -1,0 +1,80 @@
+<!-- titulo: Entrar · Clínica Exemplo -->
+<!--@cabecalho-->
+<main id="conteudo" class="login-a">
+<aside class="login-arte" aria-labelledby="t-arte">
+<h2 id="t-arte">Para entrar você vai precisar de:</h2>
+<ul>
+<li>seu CPF;</li>
+<li>sua senha;</li>
+<li>o celular cadastrado, para receber um código por SMS.</li>
+</ul>
+<p>São 2 passos. Você pode levar o tempo que precisar: se o código do SMS vencer, é só pedir outro.</p>
+{{ilustra:1}}
+</aside>
+<div class="login-lado">
+<div class="login-caixa">
+<!-- Passo 1: sem CAPTCHA, colar permitido, gerenciador de senhas funciona (A2, 3.3.8) -->
+<form id="passo1" novalidate>
+<p class="passo">Passo 1 de 2: CPF e senha</p>
+<h1 id="t1" tabindex="-1">Entrar</h1>
+<div class="campo">
+<label for="cpf">CPF</label>
+<p class="dica" id="cpf-dica">Os 11 números. Pode digitar com ou sem pontos.</p>
+<input type="text" id="cpf" name="cpf" inputmode="numeric" autocomplete="username" aria-describedby="cpf-dica cpf-erro">
+<p class="erro" id="cpf-erro"></p>
+</div>
+<div class="campo">
+<label for="senha">Senha</label>
+<input type="password" id="senha" name="senha" autocomplete="current-password" aria-describedby="senha-erro">
+<p class="erro" id="senha-erro"></p>
+<label class="mostrar"><input type="checkbox" id="mostrar"> Mostrar a senha</label>
+</div>
+<div class="acoes"><button type="submit" class="btn btn-primario">Continuar {{i:arrow-right}}</button></div>
+<p style="margin-top:18px">Esqueceu a senha? <button type="button" class="link-botao" id="link-email">Receber um link de acesso por e-mail</button></p>
+</form>
+
+<!-- Passo 2: código vale 10 minutos, o campo não é apagado e colar funciona -->
+<form id="passo2" novalidate hidden>
+<p class="passo">Passo 2 de 2: código do SMS</p>
+<h1 id="t2" tabindex="-1">Digite o código</h1>
+<p>Enviamos um código de 6 números por SMS para o celular terminado em 5678. Ele vale por <b>10 minutos</b>.</p>
+<div class="campo" style="margin-top:18px">
+<label for="codigo">Código do SMS</label>
+<input type="text" id="codigo" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" aria-describedby="codigo-erro">
+<p class="erro" id="codigo-erro"></p>
+</div>
+<div class="acoes">
+<button type="submit" class="btn btn-primario">Entrar</button>
+<button type="button" class="btn btn-contorno" id="reenviar">Enviar outro código</button>
+</div>
+</form>
+<p class="status" role="status" id="status"></p>
+</div>
+</div>
+</main>
+<!--@rodape-->
+
+<script src="comum.js"></script>
+<script>
+const p1 = document.getElementById('passo1'), p2 = document.getElementById('passo2'), st = document.getElementById('status');
+document.getElementById('mostrar').addEventListener('change', (e) => { senha.type = e.target.checked ? 'text' : 'password'; });
+p1.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const n = claroDigitos(cpf.value).length;
+  const ok = [
+    claroErro('cpf-erro', n === 11 ? '' : (n ? `O CPF tem 11 números. Você digitou ${n}.` : 'Digite seu CPF.'), cpf),
+    claroErro('senha-erro', senha.value ? '' : 'Digite sua senha.', senha),
+  ].every(Boolean);
+  if (!ok) { st.textContent = 'Há campos para corrigir. O que você digitou foi mantido.'; return; }
+  p1.hidden = true; p2.hidden = false; st.textContent = ''; document.getElementById('t2').focus();
+});
+document.getElementById('link-email').addEventListener('click', () => { st.textContent = 'Enviamos um link de acesso para o seu e-mail cadastrado. Ele vale por 1 hora.'; });
+document.getElementById('reenviar').addEventListener('click', () => { st.textContent = 'Enviamos um novo código. Ele vale por 10 minutos.'; });
+p2.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const c = claroDigitos(codigo.value);
+  if (!claroErro('codigo-erro', c.length === 6 ? '' : `O código tem 6 números. Você digitou ${c.length}.`, codigo)) return;
+  if (c !== '482913') { claroErro('codigo-erro', 'Esse código não confere. Confira o SMS ou peça outro código.', codigo); return; }
+  location.href = 'index.html';
+});
+</script>

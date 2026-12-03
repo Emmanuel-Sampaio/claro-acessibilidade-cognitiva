@@ -25,9 +25,10 @@ Atenção · Memória · Leitura e linguagem · Números e cálculo · Planejame
 - `docs/normas/` — WCAG 2.2, COGA e matriz normativa
 - `docs/literatura.md` — revisão de literatura com referências comentadas
 - `docs/resultados.md` e `docs/conclusao.md` — avaliação analítica e conclusão do projeto
-- `docs/demo/` — portal fictício da Clínica Exemplo em duas versões (original e ajustada), 7 páginas cada
+- `docs/demo/` — portal fictício da Clínica Exemplo em duas versões (original e ajustada), 7 páginas cada, com a mesma marca
+- `demo-fonte/` — fonte das páginas da demonstração; `python3 demo-fonte/gerar.py` gera `docs/demo/`
 - `relatorios/` — relatórios de progresso da 2ª entrega e relatório final (LaTeX e PDF)
-- `avaliacao/medir.py` — script da avaliação analítica
+- `avaliacao/medir.py` e `avaliacao/resumir.py` — scripts da avaliação analítica (34 testes por tarefa e dados de acessibilidade por página)
 - `docs/checklist.md` — checklist de 30 itens com base de evidência (versão 1.0)
 - `docs/avaliacao.md` — método de avaliação e rubrica de 0 a 4
 - `docs/assets/` — pitch em PDF e modelo de planilha de avaliação

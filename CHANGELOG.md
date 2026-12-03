@@ -8,9 +8,9 @@ Entrega final da disciplina.
 
 ### Adicionado
 
-- **Avaliação analítica**: portal fictício da Clínica Exemplo, com 7 páginas e 7 tarefas (achar o que fazer, entrar, marcar consulta, cancelar, ver exame, pagar e atendimento), em duas versões — uma com barreiras comuns e outra ajustada pelo CLARO. Medido com 33 testes automatizados (0 de 33 na original, 33 de 33 na ajustada), o checklist (1 de 30 contra 28 de 30) e cobertura por dificuldade. O axe-core só encontrou problemas de contraste na versão original.
+- **Avaliação analítica**: portal fictício da Clínica Exemplo, com 7 páginas e 7 tarefas (achar o que fazer, entrar, marcar consulta, cancelar, ver exame, pagar e atendimento), em duas versões — uma com barreiras comuns e outra ajustada pelo CLARO. As duas versões têm a mesma marca e o mesmo visual, com fontes e ícones próprios. Medido com três ferramentas automáticas por página (axe-core, HTML_CodeSniffer e Lighthouse: nota média 94 na original e 100 na ajustada), 34 testes por tarefa (0 de 34 na original, 34 de 34 na ajustada), o checklist (1 de 30 contra 29 de 30) e cobertura por dificuldade. As ferramentas só encontraram problemas técnicos na versão original (contraste, nome acessível e alvo pequeno), nenhuma barreira cognitiva.
 - Páginas **Resultados da avaliação** e **Conclusão**.
-- **Demonstração** navegável das duas versões do portal, planilha com a pontuação item a item e script de medição.
+- **Demonstração** navegável das duas versões do portal (gerada por `demo-fonte/gerar.py`), planilha com a pontuação item a item, dados de acessibilidade por página e scripts de medição.
 - **Kit de avaliação completo**: roteiro de auditoria, roteiro do teste com pessoas, triagem por dificuldade e termo de consentimento em linguagem simples.
 
 ### Alterado

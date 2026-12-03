@@ -1,0 +1,82 @@
+<!-- titulo: Agendamento eletivo · Clínica Exemplo -->
+<!--@cabecalho-->
+<main id="conteudo" class="pagina">
+<div class="container">
+<div class="cab-pagina">
+<div>
+<ol class="trilha"><li><a href="index.html">Início</a> /</li><li>Serviços /</li><li>Agendamento eletivo</li></ol>
+<h1>Agendamento eletivo</h1>
+</div>
+<span class="sessao">{{i:clock}} <span id="timer">Sessão expira em 03:00</span></span>
+</div>
+<p id="intro" class="texto-denso" style="max-width:90ch;margin-bottom:18px">Proceda ao preenchimento dos dados cadastrais do beneficiário titular ou dependente para efetivação do agendamento eletivo, observando-se que a não conformidade das informações prestadas com a base cadastral da operadora poderá ensejar o indeferimento da solicitação, sem prejuízo das demais cominações previstas no regulamento do plano.</p>
+<p class="erro-geral" id="erro-geral" role="alert" style="margin-bottom:14px"></p>
+<form id="form" class="cartao form-denso" novalidate>
+<h2 class="titulo-secao">Dados do beneficiário</h2>
+<div class="grade">
+<input type="text" id="nome" aria-label="Nome completo do beneficiário" placeholder="Nome completo do beneficiário">
+<input type="text" id="cpf" aria-label="CPF" placeholder="CPF">
+<input type="text" id="nasc" aria-label="Data de nascimento" placeholder="Data de nascimento">
+<input type="tel" id="tel" aria-label="Telefone" placeholder="Telefone">
+<input type="email" id="email" aria-label="E-mail" placeholder="E-mail">
+<input type="email" id="email2" aria-label="Confirme o e-mail" placeholder="Confirme o e-mail" onpaste="return false">
+</div>
+<h2 class="titulo-secao">Dados do atendimento</h2>
+<div class="grade">
+<select id="esp" aria-label="Especialidade"><option value="">Especialidade</option><option>Clínica geral</option><option>Cardiologia</option><option>Dermatologia</option></select>
+<select id="unidade" aria-label="Unidade"><option value="">Unidade</option><option>Centro</option><option>Aldeota</option><option>Messejana</option></select>
+<input type="text" id="data" aria-label="Data pretendida" placeholder="Data pretendida">
+<select id="hora" aria-label="Horário"><option value="">Horário</option><option>08:00</option><option>09:30</option><option>14:00</option></select>
+<select id="conv" aria-label="Plano"><option value="">Plano</option><option>Básico</option><option>Plus</option><option>Particular</option></select>
+<input type="text" id="cart" aria-label="Número da carteirinha" placeholder="Nº carteirinha (CNS/Carteira)">
+</div>
+<h2 class="titulo-secao">Endereço</h2>
+<div class="grade">
+<input type="text" id="cep" aria-label="CEP" placeholder="CEP">
+<input type="text" id="end" aria-label="Endereço" placeholder="Endereço">
+<input type="text" id="cid" aria-label="Cidade" placeholder="Cidade">
+</div>
+<h2 class="titulo-secao">Validação</h2>
+<div class="grade">
+<input type="text" id="captcha" aria-label="Quanto é 7 + 5?" placeholder="Quanto é 7 + 5?">
+</div>
+<textarea id="obs" aria-label="Observações" placeholder="Observações" style="margin-top:12px"></textarea>
+<div class="rodape-form">
+<p class="miudo" style="max-width:60ch">Coparticipação de 30% sobre o valor de referência da consulta, conforme tabela vigente. Sujeito a análise cadastral e disponibilidade de agenda.</p>
+<button type="submit" class="btn btn-primario">Enviar solicitação</button>
+</div>
+</form>
+</div>
+<div class="toast" id="sucesso" role="status"></div>
+</main>
+<!--@rodape-->
+
+<script>
+// Sessão de 3 minutos: quando acaba, apaga o formulário sem aviso
+let resta = 180;
+const relogio = setInterval(() => {
+  resta--;
+  const m = String(Math.floor(resta / 60)).padStart(2, '0'), s = String(resta % 60).padStart(2, '0');
+  document.getElementById('timer').textContent = `Sessão expira em ${m}:${s}`;
+  if (resta <= 0) { document.getElementById('form').reset(); resta = 180; }
+}, 1000);
+
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  let ok = true;
+  document.querySelectorAll('#form input, #form select').forEach((c) => c.classList.remove('invalido'));
+  ['nome', 'cpf', 'nasc', 'tel', 'email', 'email2', 'esp', 'unidade', 'data', 'hora', 'conv', 'cart', 'cep', 'end', 'cid', 'captcha'].forEach((id) => {
+    const c = document.getElementById(id); if (!c.value.trim()) { c.classList.add('invalido'); ok = false; }
+  });
+  if (!/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(cpf.value)) { cpf.classList.add('invalido'); ok = false; }
+  if (email.value !== email2.value) { email2.classList.add('invalido'); ok = false; }
+  if (captcha.value.trim() !== '12') { captcha.classList.add('invalido'); ok = false; }
+  // Erro genérico, sem dizer qual campo nem como corrigir
+  if (!ok) { document.getElementById('erro-geral').textContent = 'Erro 422: dados inválidos.'; return; }
+  document.getElementById('erro-geral').textContent = '';
+  const msg = document.getElementById('sucesso');
+  msg.textContent = 'Solicitação registrada. Protocolo 48213-AG. Redirecionando...';
+  // A confirmação some em 3 segundos e o formulário é limpo
+  setTimeout(() => { msg.textContent = ''; document.getElementById('form').reset(); }, 3000);
+});
+</script>

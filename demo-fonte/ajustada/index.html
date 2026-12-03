@@ -1,0 +1,42 @@
+<!-- titulo: Início · Clínica Exemplo -->
+<!--@cabecalho-->
+<main id="conteudo">
+<section class="boas-vindas" aria-labelledby="t-inicio">
+<div class="container">
+<div class="painel">
+<p class="eyebrow">Portal do paciente</p>
+<h1 id="t-inicio">O que você quer fazer hoje?</h1>
+<p>Escolha uma das opções abaixo. Você pode voltar para esta página a qualquer momento pelo menu.</p>
+</div>
+{{ilustra:1}}
+</div>
+</section>
+
+<section class="secao-a" aria-labelledby="t-tarefas">
+<div class="container">
+<h2 id="t-tarefas" class="sr">Opções</h2>
+<!-- Cada tarefa tem nome, explicação e tempo: ícone nunca sozinho (C4, perfil Percepção) -->
+<ul class="tarefas">
+<li><a href="agendar.html"><span class="ic-caixa">{{i:calendar-plus}}</span><span><b>Marcar uma consulta</b><span class="desc">Leva cerca de 4 minutos.</span></span><span class="seta">{{i:chevron-right}}</span></a></li>
+<li><a href="consultas.html"><span class="ic-caixa">{{i:calendar-days}}</span><span><b>Ver ou cancelar minhas consultas</b><span class="desc">Suas consultas marcadas e o que fazer se não puder ir.</span></span><span class="seta">{{i:chevron-right}}</span></a></li>
+<li><a href="exame.html"><span class="ic-caixa">{{i:file-text}}</span><span><b>Ver o resultado de um exame</b><span class="desc">Com um resumo em linguagem simples.</span></span><span class="seta">{{i:chevron-right}}</span></a></li>
+<li><a href="pagamento.html"><span class="ic-caixa">{{i:wallet}}</span><span><b>Pagar a parte da consulta</b><span class="desc">Veja quanto falta pagar e até quando.</span></span><span class="seta">{{i:chevron-right}}</span></a></li>
+<li><a href="atendimento.html"><span class="ic-caixa">{{i:message-square-text}}</span><span><b>Falar com a clínica</b><span class="desc">Por escrito, com uma pessoa da equipe.</span></span><span class="seta">{{i:chevron-right}}</span></a></li>
+</ul>
+</div>
+</section>
+
+<!-- Aviso parado: sem carrossel e sem pop-up (L4, R3) -->
+<section class="secao-a" aria-labelledby="t-aviso">
+<div class="container">
+<div class="cartao aviso">
+<span class="ic-caixa">{{i:syringe}}</span>
+<div>
+<h2 id="t-aviso">Vacina da gripe</h2>
+<p>Até 19 de dezembro, nas três unidades. Não precisa marcar: é só chegar com a carteirinha.</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!--@rodape-->

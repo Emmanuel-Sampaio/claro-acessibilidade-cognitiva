@@ -52,6 +52,9 @@ hooks:
 extra_css:
   - stylesheets/claro.css
 
+extra_javascript:
+  - javascripts/tabelas.js
+
 plugins:
   - search:
       lang: pt

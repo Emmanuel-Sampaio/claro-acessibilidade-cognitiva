@@ -2,16 +2,24 @@
 
 Uso:
     python3 -m http.server 8766 -d docs          # em outro terminal
-    python3 avaliacao/medir.py http://localhost:8766 saida.json caminho/para/axe.min.js
+    python3 avaliacao/medir.py http://localhost:8766 saida.json axe.min.js HTMLCS.js [lighthouse]
 
-Requer: pip install playwright (com o Chromium instalado) e npm i axe-core@4.
-Cada teste faz a tarefa como uma pessoa faria e registra o que aconteceu.
-O relógio do navegador é controlado (page.clock) para simular esperas de minutos.
+Requer: pip install playwright (com o Chromium instalado), npm i axe-core@4 html_codesniffer@2
+e, opcionalmente, npm i lighthouse@12 (passe o caminho do executável como 5º argumento;
+o Chrome usado é o da variável CHROME_PATH).
+
+Duas partes:
+1. Dados de acessibilidade por página: axe-core, HTML_CodeSniffer e Lighthouse (WCAG A/AA),
+   mais medidas simples (palavras, menor fonte, controles só com ícone, mudanças sem ação).
+2. Os 33 testes por tarefa: cada um faz a tarefa como uma pessoa faria e registra o que aconteceu.
+   O relógio do navegador é controlado (page.clock) para simular esperas de minutos.
 """
-import asyncio, json, re, sys
+import asyncio, json, os, re, subprocess, sys, tempfile
 from playwright.async_api import async_playwright
 
-BASE, SAIDA, AXE_JS = sys.argv[1], sys.argv[2], open(sys.argv[3]).read()
+BASE, SAIDA = sys.argv[1], sys.argv[2]
+AXE_JS, HTMLCS_JS = open(sys.argv[3]).read(), open(sys.argv[4]).read()
+LIGHTHOUSE = sys.argv[5] if len(sys.argv) > 5 else None
 PAGINAS = ['index', 'entrar', 'agendar', 'consultas', 'exame', 'pagamento', 'atendimento']
 VOGAIS = re.compile(r'[aeiouáéíóúâêôãõàüy]+', re.I)
 SIGLAS = ['GJ', 'HbA1c', 'CT', 'LDL', 'HDL', 'TG', 'TSH', 'VR', 'CLG', 'CTR', 'CARD', 'ALD', 'DERM', 'MSJ', 'AG', 'CNS', 'CET']
@@ -32,8 +40,8 @@ def url(v, p):
     return f'{BASE}/demo/{v}/{p}.html'
 
 
-async def nova(b, v, p, relogio=False, limpar=True):
-    pg = await b.new_page(viewport={'width': 1280, 'height': 900})
+async def nova(b, v, p, relogio=False, limpar=True, largura=1280):
+    pg = await b.new_page(viewport={'width': largura, 'height': 900})
     if relogio:
         await pg.clock.install()
     await pg.goto(url(v, p))
@@ -44,8 +52,32 @@ async def nova(b, v, p, relogio=False, limpar=True):
 
 async def axe(pg):
     await pg.add_script_tag(content=AXE_JS)
-    return await pg.evaluate("axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']})"
-                             ".then(r=>r.violations.map(v=>({id:v.id,ocorrencias:v.nodes.length})))")
+    return await pg.evaluate("""axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']})
+      .then(r=>r.violations.map(v=>({id:v.id, impacto:v.impact, ocorrencias:v.nodes.length,
+        wcag:v.tags.filter(t=>/^wcag\\d{3,4}$/.test(t))})))""")
+
+
+async def htmlcs(pg):
+    """HTML_CodeSniffer (Squiz), padrão WCAG2AA: erros (tipo 1) e avisos (tipo 2)."""
+    await pg.add_script_tag(content=HTMLCS_JS)
+    return await pg.evaluate("""() => new Promise(ok => HTMLCS.process('WCAG2AA', document, () => {
+        const m = HTMLCS.getMessages().filter(x => !(x.element && x.element.closest && x.element.closest('.faixa-demo')));
+        const erros = m.filter(x => x.type === 1), avisos = m.filter(x => x.type === 2);
+        const porRegra = {}; erros.forEach(x => { const c = x.code.split('.').slice(3, 5).join('.'); porRegra[c] = (porRegra[c] || 0) + 1; });
+        ok({erros: erros.length, avisos: avisos.length, regras_erro: porRegra});
+      }))""")
+
+
+def lighthouse(endereco):
+    if not LIGHTHOUSE:
+        return None
+    with tempfile.NamedTemporaryFile(suffix='.json', delete=False) as f:
+        saida = f.name
+    subprocess.run([LIGHTHOUSE, endereco, '--only-categories=accessibility', '--output=json', f'--output-path={saida}', '--quiet',
+                    '--chrome-flags=--headless=new --no-sandbox'], check=True, timeout=180)
+    d = json.load(open(saida)); os.unlink(saida)
+    reprovadas = sorted(k for k, a in d['audits'].items() if a.get('score') == 0 and a.get('scoreDisplayMode') == 'binary')
+    return {'nota': round(d['categories']['accessibility']['score'] * 100), 'auditorias_reprovadas': reprovadas}
 
 
 async def mudancas_sem_acao(pg, ms=7000):
@@ -57,23 +89,57 @@ async def mudancas_sem_acao(pg, ms=7000):
 
 async def texto_visivel(pg, seletor='main'):
     # Intl.NumberFormat usa espaço não separável depois de "R$": normaliza para comparar
-    return (await pg.evaluate(f"document.querySelector('{seletor}').innerText")).replace('\u00a0', ' ')
+    return (await pg.evaluate(f"document.querySelector('{seletor}').innerText")).replace(' ', ' ')
 
 
-async def geral(b, v):
-    r = {'axe_por_pagina': {}, 'menus': []}
-    for p in PAGINAS:
-        pg = await nova(b, v, p)
-        r['axe_por_pagina'][p] = await axe(pg)
-        r['menus'].append(await pg.evaluate("[...document.querySelectorAll('header nav a')].map(a=>a.textContent.trim()).join(' | ')"))
-        await pg.close()
-    r['ordens_de_menu_diferentes'] = len(set(r['menus']))
-    r['violacoes_axe_total'] = sum(sum(x['ocorrencias'] for x in l) for l in r['axe_por_pagina'].values())
-    r['regras_axe'] = sorted({x['id'] for l in r['axe_por_pagina'].values() for x in l})
+async def textos(pg, seletor):
+    """Junta o texto de vários elementos (parágrafos, itens de lista) para medir a legibilidade."""
+    return ' '.join(await pg.evaluate(f"[...document.querySelectorAll('{seletor}')].map(e => e.innerText.trim())"))
+
+
+# checkVisibility conta também elementos fixos na tela (bolha de chat, avisos) e ignora slides escondidos do carrossel
+SO_ICONE = """[...document.querySelectorAll('a, button')].filter(e => e.checkVisibility({checkOpacity: true, checkVisibilityCSS: true}) && !e.closest('.faixa-demo')
+    && !/[A-Za-zÀ-ÿ]/.test(e.innerText)).length"""
+MENOR_FONTE = """Math.min(...[...document.querySelectorAll('body *')].filter(e => !e.closest('.faixa-demo, .marca, .sr') && e.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})
+    && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).map(e => parseFloat(getComputedStyle(e).fontSize)))"""
+
+
+async def dados_da_pagina(b, v, p):
+    """Dados de acessibilidade de uma página: ferramentas automáticas e medidas simples."""
+    pg = await nova(b, v, p, relogio=True)
+    r = {'mudancas_sem_acao_7s': await mudancas_sem_acao(pg)}
+    await pg.close()
+    pg = await nova(b, v, p)
+    r['axe'] = await axe(pg)
+    r['axe_ocorrencias'] = sum(x['ocorrencias'] for x in r['axe'])
+    r['htmlcs'] = await htmlcs(pg)
+    r['palavras'] = len(re.findall(r"[A-Za-zÀ-ÿ0-9]+", await texto_visivel(pg)))
+    r['menor_fonte_px'] = await pg.evaluate(MENOR_FONTE)
+    r['controles_so_com_icone'] = await pg.evaluate(SO_ICONE)
+    r['menu'] = await pg.evaluate("[...document.querySelectorAll('header nav a')].map(a=>(a.getAttribute('aria-label')||a.innerText).trim()).join(' | ')")
+    await pg.close()
+    r['lighthouse'] = lighthouse(url(v, p))
+    return r
+
+
+async def geral(paginas):
+    r = {'ordens_de_menu_diferentes': len({d['menu'] for d in paginas.values()}),
+         'violacoes_axe_total': sum(d['axe_ocorrencias'] for d in paginas.values()),
+         'regras_axe': sorted({x['id'] for d in paginas.values() for x in d['axe']}),
+         'erros_htmlcs_total': sum(d['htmlcs']['erros'] for d in paginas.values())}
+    if all(d['lighthouse'] for d in paginas.values()):
+        notas = [d['lighthouse']['nota'] for d in paginas.values()]
+        r['lighthouse_media'] = round(sum(notas) / len(notas), 1)
+        r['lighthouse_min'] = min(notas)
+    return r
+
+
+async def inicio(b, v):
+    r = {}
     pg = await nova(b, v, 'index', relogio=True)
     r['inicio_mudancas_sem_acao_7s'] = await mudancas_sem_acao(pg)
     r['inicio_popup_abriu_sozinho'] = await pg.evaluate("!!document.getElementById('popup') && getComputedStyle(document.getElementById('popup')).display !== 'none'")
-    r['inicio_links_so_com_icone'] = await pg.evaluate("[...document.querySelectorAll('main a, a.bolha')].filter(a => !/[A-Za-zÀ-ÿ]/.test(a.textContent)).length")
+    r['inicio_links_so_com_icone'] = await pg.evaluate(SO_ICONE.replace("'a, button'", "'a'"))
     r['inicio_animacao_continua'] = await pg.evaluate("[...document.querySelectorAll('*')].some(e => getComputedStyle(e).animationIterationCount === 'infinite')")
     return r
 
@@ -83,6 +149,7 @@ async def entrar(b, v):
     pg = await nova(b, v, 'entrar', relogio=True)
     r['captcha_exigido'] = await pg.locator('#captcha').count() > 0
     r['colar_senha_bloqueado'] = not await pg.evaluate("document.getElementById('senha').dispatchEvent(new ClipboardEvent('paste',{cancelable:true,bubbles:true}))")
+    r['indica_o_passo'] = bool(re.search(r'passo 1 de 2', await texto_visivel(pg), re.I))
     # CPF sem pontos
     await pg.fill('#cpf', '12345678909'); await pg.fill('#senha', 'segredo')
     if r['captcha_exigido']:
@@ -107,8 +174,8 @@ async def agendar(b, v):
     r = {}
     if v == 'original':
         pg = await nova(b, v, 'agendar', relogio=True)
-        r['campos_por_tela_max'] = await pg.evaluate("[...document.querySelectorAll('input,select,textarea')].filter(e=>e.offsetParent).length")
-        r['legibilidade'] = flesch_pt(await pg.evaluate("document.querySelector('main p').innerText"))
+        r['campos_por_tela_max'] = await pg.evaluate("[...document.querySelectorAll('main input,main select,main textarea')].filter(e=>e.offsetParent).length")
+        r['legibilidade'] = flesch_pt(await textos(pg, '#intro'))
         for i, val in [('nome', 'Ana Souza'), ('cpf', '123.456.789-09'), ('tel', '85912345678')]:
             await pg.fill('#' + i, val)
         await pg.clock.run_for(185_000)
@@ -118,7 +185,7 @@ async def agendar(b, v):
             await pg2.fill('#' + i, val)
         await pg2.reload()
         r['campos_mantidos_apos_recarregar'] = await pg2.evaluate("['nome','cpf','tel'].filter(i=>document.getElementById(i).value).length")
-        await pg2.click('button[type=submit]')
+        await pg2.click('#form button[type=submit]')
         r['campos_com_erro'] = await pg2.evaluate("document.querySelectorAll('.invalido').length")
         r['campos_com_erro_explicado'] = 0
         r['mensagem_de_erro'] = await texto_visivel(pg2, '#erro-geral')
@@ -129,7 +196,7 @@ async def agendar(b, v):
             await pg3.fill('#' + k, val)
         for k, val in [('esp', 'Clínica geral'), ('unidade', 'Centro'), ('hora', '08:00'), ('conv', 'Básico')]:
             await pg3.select_option('#' + k, val)
-        await pg3.click('button[type=submit]')
+        await pg3.click('#form button[type=submit]')
         r['dados_pedidos'] = len(dados) + 4
         r['concluiu'] = 'Protocolo' in await texto_visivel(pg3, '#sucesso')
         await pg3.clock.run_for(4000)
@@ -137,11 +204,11 @@ async def agendar(b, v):
         r['valor_em_reais'] = bool(re.search(r'R\$\s?\d', await texto_visivel(pg3)))
         return r
     pg = await nova(b, v, 'agendar', relogio=True)
-    r['legibilidade'] = flesch_pt(await pg.evaluate("document.getElementById('inicio').innerText"))
+    r['legibilidade'] = flesch_pt(await textos(pg, '#inicio p, #inicio li'))
     await pg.click('#comecar')
     maximo, n = 0, 0
     for etapa in (1, 2, 3, 4):
-        maximo = max(maximo, await pg.evaluate("""[...document.querySelectorAll('input,select,textarea')].filter(e=>e.offsetParent)
+        maximo = max(maximo, await pg.evaluate("""[...document.querySelectorAll('main input,main select,main textarea')].filter(e=>e.offsetParent)
             .map(e=>e.type==='radio'?'r:'+e.name:e.id).filter((x,i,a)=>a.indexOf(x)===i).length"""))
         if etapa == 1:
             await pg.click('#avancar')
@@ -179,21 +246,22 @@ async def consultas(b, v):
     texto = await texto_visivel(pg)
     r['siglas_sem_explicacao'] = sorted({s for s in SIGLAS if re.search(r'\b' + re.escape(s) + r'\b', texto)} -
                                         set(await pg.evaluate("[...document.querySelectorAll('abbr[title]')].map(a=>a.textContent)")))
-    antes = await pg.evaluate("document.querySelectorAll('#lista tr, #lista section').length")
+    contar = "document.querySelectorAll('#lista [data-consulta]').length"
+    antes = await pg.evaluate(contar)
     await pg.click('.lixeira >> nth=0' if v == 'original' else '[data-cancelar] >> nth=0')
-    depois = await pg.evaluate("document.querySelectorAll('#lista tr, #lista section').length")
+    depois = await pg.evaluate(contar)
     r['pede_confirmacao_antes'] = depois == antes
     if r['pede_confirmacao_antes']:
         r['diz_consequencias'] = 'custo' in (await texto_visivel(pg)).lower()
         await pg.click('[data-sim]')
-    r['cancelou'] = await pg.evaluate("document.querySelectorAll('#lista tr, #lista section').length") == antes - 1
+    r['cancelou'] = await pg.evaluate(contar) == antes - 1
     await pg.clock.run_for(4000)
     r['aviso_visivel_apos_4s'] = await pg.evaluate("[...document.querySelectorAll('#toast, #status')].some(e => e.offsetParent && e.textContent.trim())")
     desfazer = pg.get_by_role('button', name=re.compile('Desfazer'))
     r['pode_desfazer'] = await desfazer.count() > 0
     if r['pode_desfazer']:
         await desfazer.click()
-        r['desfazer_restaurou'] = await pg.evaluate("document.querySelectorAll('#lista section').length") == antes
+        r['desfazer_restaurou'] = await pg.evaluate(contar) == antes
     return r
 
 
@@ -202,15 +270,13 @@ async def exame(b, v):
     pg = await nova(b, v, 'exame')
     texto = await texto_visivel(pg)
     r['tem_resumo'] = await pg.locator('#resumo').count() > 0
-    alvo = '#resumo' if r['tem_resumo'] else '#texto-laudo'
-    r['legibilidade_primeiro_texto'] = flesch_pt(await texto_visivel(pg, alvo))
+    r['legibilidade_primeiro_texto'] = flesch_pt(await textos(pg, '#resumo p' if r['tem_resumo'] else '#texto-laudo'))
     r['situacao_em_texto'] = await pg.evaluate("[...document.querySelectorAll('tbody tr')].filter(tr => /esperado|acima|abaixo|normal|alterado/i.test(tr.lastElementChild.textContent)).length")
     r['linhas'] = await pg.evaluate("document.querySelectorAll('tbody tr').length")
     explicadas = set(await pg.evaluate("[...document.querySelectorAll('abbr[title]')].map(a=>a.textContent)"))
     presentes = {s for s in SIGLAS if re.search(r'\b' + re.escape(s) + r'(\b|-)', texto)}
     r['siglas_sem_explicacao'] = sorted(presentes - explicadas)
     r['diz_o_que_fazer'] = 'o que fazer' in texto.lower()
-    # Teste em tons de cinza: o status continua legível sem cor?
     r['status_so_por_cor'] = r['situacao_em_texto'] == 0
     return r
 
@@ -225,7 +291,7 @@ async def pagamento(b, v):
     r['mudancas_sem_acao_7s'] = await mudancas_sem_acao(pg)
     r['contagem_regressiva'] = await pg.locator('#oferta').count() > 0
     await pg.check("input[value='vista']")
-    await pg.click('button[type=submit]')
+    await pg.click('#form button[type=submit]')
     await pg.clock.run_for(4000)
     r['boleto_visivel_apos_4s'] = bool(re.search(r'\d{20,}|\d{5}\.\d{5}', await texto_visivel(pg)))
     return r
@@ -235,17 +301,17 @@ async def atendimento(b, v):
     r = {}
     pg = await nova(b, v, 'atendimento')
     r['canal_escrito_com_pessoa'] = await pg.get_by_role('button', name=re.compile('pessoa', re.I)).count() > 0
-    campo = '#texto'
+    conversa = '#conversa' if v == 'ajustada' else '#chat'
     tentativas = None
     for i in range(1, 6):
-        await pg.fill(campo, 'meu filho precisa de uma declaração de comparecimento')
-        await pg.press(campo, 'Enter')
+        await pg.fill('#texto', 'meu filho precisa de uma declaração de comparecimento')
+        await pg.press('#texto', 'Enter')
         await pg.wait_for_timeout(100)
-        if re.search(r'pessoa da equipe', await texto_visivel(pg, '#conversa' if v == 'ajustada' else '#chat')):
+        if re.search(r'pessoa da equipe', await texto_visivel(pg, conversa)):
             tentativas = i
             break
     r['mensagens_ate_oferecer_pessoa'] = tentativas if tentativas else 'nunca (5 tentativas)'
-    r['emoji_nas_respostas'] = bool(re.search(r'[\U0001F300-\U0001FAFF]', await texto_visivel(pg, '#conversa' if v == 'ajustada' else '#chat')))
+    r['emoji_nas_respostas'] = bool(re.search(r'[\U0001F300-\U0001FAFF]', await texto_visivel(pg, conversa)))
     return r
 
 
@@ -254,11 +320,12 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         for v in ('original', 'ajustada'):
-            out[v] = {'geral': await geral(b, v), 'entrar': await entrar(b, v), 'agendar': await agendar(b, v),
-                      'consultas': await consultas(b, v), 'exame': await exame(b, v),
+            paginas = {pg: await dados_da_pagina(b, v, pg) for pg in PAGINAS}
+            out[v] = {'paginas': paginas, 'geral': await geral(paginas), 'inicio': await inicio(b, v), 'entrar': await entrar(b, v),
+                      'agendar': await agendar(b, v), 'consultas': await consultas(b, v), 'exame': await exame(b, v),
                       'pagamento': await pagamento(b, v), 'atendimento': await atendimento(b, v)}
         await b.close()
     json.dump(out, open(SAIDA, 'w'), ensure_ascii=False, indent=2)
-    print(json.dumps(out, ensure_ascii=False, indent=1))
+    print(json.dumps({v: {k: x for k, x in d.items() if k != 'paginas'} for v, d in out.items()}, ensure_ascii=False, indent=1))
 
 asyncio.run(main())

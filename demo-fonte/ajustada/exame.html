@@ -1,0 +1,51 @@
+<!-- titulo: Resultado do exame · Clínica Exemplo -->
+<!--@cabecalho-->
+<main id="conteudo" class="pagina">
+<div class="container medio">
+<ol class="trilha"><li><a href="index.html">Início</a> ›</li><li>Resultados de exames</li></ol>
+<div class="cab-pagina">
+<h1>Resultado do exame de sangue</h1>
+<p class="dica">Coletado em 20 de novembro de 2026. Pedido pela Dra. Marta Lima.</p>
+</div>
+
+<!-- Resumo primeiro, em linguagem simples (C1, COGA 4.4.8; perfis Leitura e Fadiga) -->
+<section class="cartao resumo-exame destaque" aria-labelledby="t-resumo" id="resumo">
+<h2 id="t-resumo">{{i:info}} Resumo</h2>
+<div class="contagem"><span class="c-ok">6 dentro do esperado</span><span class="c-acima">2 acima do esperado</span></div>
+<p>6 dos 8 valores estão dentro do esperado.</p>
+<p>2 estão acima do esperado: a glicose e a hemoglobina glicada. As duas medem o açúcar no sangue.</p>
+<p><b>O que fazer:</b> mostre este resultado ao seu médico. Se ainda não tem consulta, <a href="agendar.html">marque uma</a>.</p>
+<p class="dica">Este resumo ajuda a entender o laudo, mas não substitui a avaliação do seu médico.</p>
+</section>
+
+<!-- Situação em texto, não só em cor (O3, perfil Percepção); siglas explicadas (C3) -->
+<h2 style="font-size:28px;margin-top:36px">Todos os valores</h2>
+<div class="cartao tabela-a">
+<table class="tabela" role="table">
+<caption>Seu resultado comparado com o valor esperado para adultos.</caption>
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Exame</th><th scope="col" role="columnheader">Seu resultado</th><th scope="col" role="columnheader">Esperado</th><th scope="col" role="columnheader">Situação</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td role="cell">Glicose em jejum</td><td role="cell" data-rotulo="Seu resultado">112 mg/dL</td><td role="cell" data-rotulo="Esperado">de 70 a 99</td><td role="cell" data-rotulo="Situação"><span class="situacao acima">▲ Acima do esperado</span></td></tr>
+<tr role="row"><td role="cell">Hemoglobina glicada (<abbr title="hemoglobina glicada">HbA1c</abbr>)</td><td role="cell" data-rotulo="Seu resultado">6,1%</td><td role="cell" data-rotulo="Esperado">menos de 5,7%</td><td role="cell" data-rotulo="Situação"><span class="situacao acima">▲ Acima do esperado</span></td></tr>
+<tr role="row"><td role="cell">Colesterol total</td><td role="cell" data-rotulo="Seu resultado">180 mg/dL</td><td role="cell" data-rotulo="Esperado">menos de 190</td><td role="cell" data-rotulo="Situação"><span class="situacao dentro">✓ Dentro do esperado</span></td></tr>
+<tr role="row"><td role="cell">Colesterol “ruim” (<abbr title="lipoproteína de baixa densidade">LDL</abbr>)</td><td role="cell" data-rotulo="Seu resultado">98 mg/dL</td><td role="cell" data-rotulo="Esperado">menos de 130</td><td role="cell" data-rotulo="Situação"><span class="situacao dentro">✓ Dentro do esperado</span></td></tr>
+<tr role="row"><td role="cell">Colesterol “bom” (<abbr title="lipoproteína de alta densidade">HDL</abbr>)</td><td role="cell" data-rotulo="Seu resultado">52 mg/dL</td><td role="cell" data-rotulo="Esperado">mais de 40</td><td role="cell" data-rotulo="Situação"><span class="situacao dentro">✓ Dentro do esperado</span></td></tr>
+<tr role="row"><td role="cell">Triglicerídeos (gordura no sangue)</td><td role="cell" data-rotulo="Seu resultado">140 mg/dL</td><td role="cell" data-rotulo="Esperado">menos de 150</td><td role="cell" data-rotulo="Situação"><span class="situacao dentro">✓ Dentro do esperado</span></td></tr>
+<tr role="row"><td role="cell">Tireoide (<abbr title="hormônio estimulante da tireoide">TSH</abbr>)</td><td role="cell" data-rotulo="Seu resultado">2,1 mUI/L</td><td role="cell" data-rotulo="Esperado">de 0,4 a 4,0</td><td role="cell" data-rotulo="Situação"><span class="situacao dentro">✓ Dentro do esperado</span></td></tr>
+<tr role="row"><td role="cell">Creatinina (função dos rins)</td><td role="cell" data-rotulo="Seu resultado">0,9 mg/dL</td><td role="cell" data-rotulo="Esperado">de 0,6 a 1,1</td><td role="cell" data-rotulo="Situação"><span class="situacao dentro">✓ Dentro do esperado</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<details>
+<summary>O que significa “mg/dL”?</summary>
+<p>É a unidade de medida: miligramas em cada decilitro de sangue. Você não precisa fazer nenhuma conta: compare o seu resultado com o valor esperado na mesma linha.</p>
+</details>
+<details>
+<summary>Ver o laudo completo, com o texto técnico</summary>
+<p>Valores de referência para a população adulta. Podem variar entre laboratórios conforme o método. A interpretação cabe ao médico que pediu o exame.</p>
+</details>
+<p style="margin-top:18px">Ficou com dúvida? <a href="atendimento.html">Fale com uma pessoa da equipe por escrito</a>.</p>
+</div>
+</main>
+<!--@rodape-->

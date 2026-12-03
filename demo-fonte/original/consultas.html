@@ -1,0 +1,35 @@
+<!-- titulo: Gestão de agendamentos · Clínica Exemplo -->
+<!--@cabecalho-->
+<main id="conteudo" class="pagina">
+<div class="container">
+<div class="cab-pagina">
+<div>
+<ol class="trilha"><li><a href="index.html">Início</a> /</li><li>Gestão de agendamentos</li></ol>
+<h1>Gestão de agendamentos</h1>
+</div>
+<div class="filtros" aria-hidden="true"><span class="on">Ativos</span><span>Histórico</span><span>Todos</span></div>
+</div>
+<div class="cartao tabela-o">
+<table class="tabela">
+<thead><tr><th scope="col">Data</th><th scope="col">Hora</th><th scope="col">Esp.</th><th scope="col">Unid.</th><th scope="col">Prof.</th><th scope="col">St.</th><th scope="col"><span class="sr">Ações</span></th></tr></thead>
+<tbody id="lista">
+<tr data-consulta="1"><td>04/12</td><td>08:00</td><td>CLG</td><td>CTR</td><td>Dra. M. Lima</td><td><span class="pill st-ag">AG</span></td><td><button type="button" class="lixeira" aria-label="Excluir">{{i:trash-2}}</button></td></tr>
+<tr data-consulta="2"><td>11/12</td><td>14:00</td><td>CARD</td><td>ALD</td><td>Dr. P. Rocha</td><td><span class="pill st-ag">AG</span></td><td><button type="button" class="lixeira" aria-label="Excluir">{{i:trash-2}}</button></td></tr>
+<tr data-consulta="3"><td>18/12</td><td>09:30</td><td>DERM</td><td>MSJ</td><td>Dra. A. Costa</td><td><span class="pill st-ag">AG</span></td><td><button type="button" class="lixeira" aria-label="Excluir">{{i:trash-2}}</button></td></tr>
+</tbody>
+</table>
+</div>
+<p class="miudo" style="margin-top:14px;max-width:90ch">Cancelamentos com menos de 24h de antecedência estão sujeitos a cobrança, conforme cláusula 14.3 do regulamento. Em caso de não comparecimento, poderá ser aplicada a política de no-show vigente.</p>
+</div>
+<div class="toast" id="toast" role="status" hidden>{{i:circle-check}} Registro excluído.</div>
+</main>
+<!--@rodape-->
+
+<script>
+// Excluir apaga na hora, sem confirmação e sem desfazer; o aviso some em 2 segundos
+document.querySelectorAll('.lixeira').forEach((b) => b.addEventListener('click', () => {
+  b.closest('tr').remove();
+  const t = document.getElementById('toast'); t.hidden = false;
+  setTimeout(() => { t.hidden = true; }, 2000);
+}));
+</script>

@@ -1,0 +1,70 @@
+<!-- titulo: Pagamentos · Clínica Exemplo -->
+<!--@cabecalho-->
+<main id="conteudo" class="pagina">
+<div class="container estreito">
+<ol class="trilha"><li><a href="index.html">Início</a> ›</li><li>Pagamentos</li></ol>
+<div class="cab-pagina"><h1>Pagar a parte da consulta</h1></div>
+
+<!-- O sistema faz a conta e diz o prazo com dia da semana (A3, perfil Números) -->
+<section class="cartao bloco" aria-labelledby="t-valor">
+<p class="eyebrow">Valor a pagar</p>
+<h2 id="t-valor" class="valor-devido" style="margin:8px 0 10px">Você deve <span id="valor">R$ 150,00</span></h2>
+<p>Da consulta de clínica geral de 20 de novembro.</p>
+<p>Vence <b id="prazo"></b>.</p>
+<p class="dica" style="margin-top:6px">Não há multa se você pagar até essa data.</p>
+</section>
+
+<form id="form" class="cartao bloco" novalidate>
+<fieldset>
+<legend>Como você quer pagar?</legend>
+<label class="opcao"><input type="radio" name="forma" value="vista"> <span>À vista: R$ 150,00<small>Recomendado: é o menor valor.</small></span></label>
+<label class="opcao"><input type="radio" name="forma" value="12x"> <span>12 parcelas de R$ 14,90<small id="texto-parcelas"></small></span></label>
+<p class="erro" id="forma-erro"></p>
+</fieldset>
+<div class="acoes"><button type="submit" class="btn btn-primario" id="gerar">Gerar boleto</button></div>
+</form>
+
+<!-- O resultado fica na tela, com botão para copiar (R1, O6) -->
+<section class="cartao bloco sucesso" id="boleto" hidden aria-labelledby="t-boleto">
+<p class="passo" style="color:var(--ok)">{{i:circle-check}} Pronto</p>
+<h2 id="t-boleto" tabindex="-1" style="margin:6px 0 10px">Boleto pronto</h2>
+<p id="boleto-texto"></p>
+<p style="margin-top:12px">Código para pagar no app do banco:</p>
+<p style="margin-top:6px"><code id="codigo">23793381286000000000300000000400199990000015000</code></p>
+<div class="acoes" style="margin-top:16px"><button type="button" class="btn btn-contorno" id="copiar">{{i:copy}} Copiar código</button></div>
+<p class="status" role="status" id="status"></p>
+</section>
+</div>
+</main>
+<!--@rodape-->
+
+<script src="comum.js"></script>
+<script>
+// Valores em centavos: o total e a diferença são calculados, não digitados
+const AVISTA = 15000, PARCELA = 1490, N = 12;
+const total = PARCELA * N, diferenca = total - AVISTA;
+document.getElementById('texto-parcelas').textContent =
+  `Total: ${claroReal.format(total / 100)}. São ${claroReal.format(diferenca / 100)} a mais do que à vista.`;
+document.getElementById('prazo').textContent = claroPrazo('2026-12-15');
+
+const form = document.getElementById('form');
+form.addEventListener('change', () => {
+  const f = form.forma.value;
+  document.getElementById('gerar').textContent = f === '12x' ? `Gerar 12 boletos de ${claroReal.format(PARCELA / 100)}` : `Gerar boleto de ${claroReal.format(AVISTA / 100)}`;
+});
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!claroErro('forma-erro', form.forma.value ? '' : 'Escolha à vista ou parcelado.')) return;
+  const vista = form.forma.value === 'vista';
+  document.getElementById('boleto-texto').textContent = vista
+    ? `Valor: R$ 150,00. Pague até ${claroPrazo('2026-12-15')}.`
+    : `Primeira parcela: R$ 14,90, até ${claroPrazo('2026-12-15')}. As outras 11 vencem no dia 15 de cada mês. Total: ${claroReal.format(total / 100)}.`;
+  document.getElementById('boleto').hidden = false;
+  document.getElementById('t-boleto').focus();
+});
+document.getElementById('copiar').addEventListener('click', async () => {
+  const st = document.getElementById('status');
+  try { await navigator.clipboard.writeText(document.getElementById('codigo').textContent); st.textContent = 'Código copiado.'; }
+  catch (err) { st.textContent = 'Não foi possível copiar. Selecione o código e copie manualmente.'; }
+});
+</script>

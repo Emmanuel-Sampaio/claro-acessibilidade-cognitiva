@@ -1,12 +1,5 @@
-// DEMONSTRAÇÃO CLARO — funções comuns da versão ajustada.
-
-// Marca no menu a página atual (orientação: onde estou)
-(function () {
-  const atual = location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.menu a').forEach((a) => {
-    if (a.getAttribute('href') === atual) a.setAttribute('aria-current', 'page');
-  });
-})();
+// DEMONSTRAÇÃO CLARO — funções comuns da versão ajustada da Clínica Exemplo.
+// O menu já vem com a página atual marcada (aria-current), gerado por demo-fonte/gerar.py.
 
 // Rascunho guardado neste aparelho: nada se perde ao recarregar ou parar
 function claroRascunho(form, chave) {

@@ -1,0 +1,75 @@
+<!-- titulo: Minhas consultas · Clínica Exemplo -->
+<!--@cabecalho-->
+<main id="conteudo" class="pagina">
+<div class="container estreito">
+<ol class="trilha"><li><a href="index.html">Início</a> ›</li><li>Minhas consultas</li></ol>
+<div class="cab-pagina">
+<h1 id="t-lista" tabindex="-1">Minhas consultas</h1>
+<p>Você tem <b id="qtd">3 consultas marcadas</b>. Cancelar com pelo menos 1 dia de antecedência não tem custo.</p>
+</div>
+<div id="lista" class="lista-consultas"></div>
+<p class="status" role="status" id="status"></p>
+<p style="margin-top:20px"><a class="btn btn-contorno" href="agendar.html">{{i:calendar-plus}} Marcar outra consulta</a></p>
+</div>
+</main>
+<!--@rodape-->
+
+<script src="comum.js"></script>
+<script>
+// Dados completos, sem siglas: especialidade, profissional e endereço por extenso (C3)
+const consultas = [
+  { id: 1, data: '2026-12-04', hora: '08:00', esp: 'Clínica geral', prof: 'Dra. Marta Lima', unid: 'Centro — Rua A, 100' },
+  { id: 2, data: '2026-12-11', hora: '14:00', esp: 'Cardiologia', prof: 'Dr. Paulo Rocha', unid: 'Aldeota — Avenida B, 250' },
+  { id: 3, data: '2026-12-18', hora: '09:30', esp: 'Dermatologia', prof: 'Dra. Ana Costa', unid: 'Messejana — Rua C, 30' },
+];
+const canceladas = new Set();
+const lista = document.getElementById('lista'), st = document.getElementById('status');
+const diaSemana = new Intl.DateTimeFormat('pt-BR', { weekday: 'short' });
+const mes = new Intl.DateTimeFormat('pt-BR', { month: 'short' });
+
+function bloco(iso) {
+  const [a, m, d] = iso.split('-').map(Number); const dt = new Date(a, m - 1, d);
+  return `<div class="data-bloco" aria-hidden="true"><span>${diaSemana.format(dt).replace('.', '')}</span><b>${d}</b><span>${mes.format(dt).replace('.', '')}</span></div>`;
+}
+
+function desenhar() {
+  lista.innerHTML = '';
+  consultas.filter((c) => !canceladas.has(c.id)).forEach((c) => {
+    const s = document.createElement('section'); s.className = 'cartao consulta'; s.dataset.consulta = c.id; s.setAttribute('aria-labelledby', 'c' + c.id);
+    s.innerHTML = `${bloco(c.data)}<div><h2 id="c${c.id}">${c.esp}</h2>
+<p>${claroPrazo(c.data)}, às ${c.hora}<br>${c.prof}<br>Unidade ${c.unid}</p>
+<div class="acoes"><button type="button" class="btn btn-contorno" data-cancelar="${c.id}">Cancelar esta consulta</button></div></div>`;
+    lista.append(s);
+  });
+  const n = consultas.length - canceladas.size;
+  document.getElementById('qtd').textContent = n === 1 ? '1 consulta marcada' : `${n} consultas marcadas`;
+  lista.querySelectorAll('[data-cancelar]').forEach((b) => b.addEventListener('click', () => revisar(Number(b.dataset.cancelar), b)));
+}
+
+// Antes de cancelar: diz o que vai acontecer e pede confirmação (O4, 3.3.4)
+function revisar(id, botao) {
+  const c = consultas.find((x) => x.id === id);
+  const caixa = document.createElement('div'); caixa.className = 'confirmar';
+  caixa.innerHTML = `<p><b>Cancelar a consulta de ${c.esp}, ${claroPrazo(c.data)}, às ${c.hora}?</b></p>
+<p>Não há custo. O horário fica livre para outra pessoa. Você pode marcar de novo quando quiser.</p>
+<div class="acoes" style="margin-top:14px"><button type="button" class="btn btn-primario" data-sim>Sim, cancelar</button>
+<button type="button" class="btn btn-contorno" data-nao>Não, manter a consulta</button></div>`;
+  botao.closest('.acoes').replaceWith(caixa);
+  caixa.querySelector('[data-sim]').focus();
+  caixa.querySelector('[data-nao]').addEventListener('click', desenhar);
+  caixa.querySelector('[data-sim]').addEventListener('click', () => cancelar(c));
+}
+
+// Depois de cancelar: mensagem que fica e botão de desfazer (O4, O6, R1)
+function cancelar(c) {
+  canceladas.add(c.id);
+  desenhar();
+  st.innerHTML = '';
+  st.append(`Consulta de ${c.esp} cancelada. `);
+  const d = document.createElement('button'); d.type = 'button'; d.className = 'btn btn-contorno'; d.style.marginLeft = '8px'; d.textContent = 'Desfazer o cancelamento';
+  d.addEventListener('click', () => { canceladas.delete(c.id); desenhar(); st.textContent = `A consulta de ${c.esp} voltou para a sua lista.`; });
+  st.append(d);
+  document.getElementById('t-lista').focus();
+}
+desenhar();
+</script>

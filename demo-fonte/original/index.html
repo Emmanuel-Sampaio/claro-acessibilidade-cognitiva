@@ -1,0 +1,120 @@
+<!-- titulo: Clínica Exemplo · Portal do Beneficiário -->
+<div class="promo-barra"><p id="promo">Vacina da gripe 2026 já disponível nas unidades participantes*</p></div>
+<!--@cabecalho-->
+<main id="conteudo">
+<h1 class="sr">Portal do Beneficiário</h1>
+<section class="hero-o" aria-label="Destaques">
+<div class="container">
+<div class="carrossel" id="carrossel">
+<div class="slide slide-1 ativo">
+<div>
+<p class="eyebrow">Novidade</p>
+<h2>Sua saúde em um só lugar</h2>
+<p class="sub">Agende, acompanhe laudos e gerencie sua jornada assistencial pelo novo Portal do Beneficiário.</p>
+<a class="btn btn-primario" href="#">Saiba mais {{i:arrow-right}}</a>
+</div>
+{{ilustra:1}}
+</div>
+<div class="slide slide-2">
+<div>
+<p class="eyebrow">Campanha</p>
+<h2>Check-up completo com 20% OFF</h2>
+<p class="sub">Condição exclusiva para beneficiários elegíveis. Consulte o regulamento.</p>
+<a class="btn btn-primario" href="agendar.html">Aproveitar {{i:arrow-right}}</a>
+</div>
+{{ilustra:2}}
+</div>
+<div class="slide slide-3">
+<div>
+<p class="eyebrow">App</p>
+<h2>A clínica no seu bolso</h2>
+<p class="sub">Baixe o app e tenha acesso a todas as funcionalidades onde estiver.</p>
+<a class="btn btn-primario" href="#">Baixar agora {{i:arrow-right}}</a>
+</div>
+{{ilustra:3}}
+</div>
+<div class="pontos"><button type="button" class="ativo" aria-label="Slide 1"></button><button type="button" aria-label="Slide 2"></button><button type="button" aria-label="Slide 3"></button></div>
+<div class="progresso"><span></span></div>
+</div>
+</div>
+</section>
+
+<section class="secao-o" aria-labelledby="t-acesso">
+<div class="container">
+<h2 id="t-acesso">Acesso rápido</h2>
+<ul class="tiles">
+<li><a href="agendar.html"><span class="ic-caixa">{{i:calendar-plus}}</span><b>Agendamento eletivo</b></a></li>
+<li><a href="consultas.html"><span class="ic-caixa">{{i:clipboard-list}}</span><b>Gestão de agendamentos</b></a></li>
+<li><a href="exame.html"><span class="ic-caixa">{{i:flask-conical}}</span><b>Hub de laudos</b></a></li>
+<li><a href="pagamento.html"><span class="ic-caixa">{{i:wallet}}</span><b>Wallet</b></a></li>
+<li><a href="atendimento.html"><span class="ic-caixa">{{i:headset}}</span><b>Care Center</b></a></li>
+<li><a href="entrar.html"><span class="ic-caixa">{{i:shield-check}}</span><b>Autenticação</b></a></li>
+</ul>
+</div>
+</section>
+
+<section class="secao-o" aria-labelledby="t-inst">
+<div class="container institucional">
+<div>
+<p class="eyebrow">Institucional</p>
+<h2 id="t-inst">Excelência assistencial com foco no beneficiário</h2>
+<div class="numeros">
+<div><b>+25</b><span>anos</span></div>
+<div><b>3</b><span>unidades</span></div>
+<div><b>98%</b><span>NPS</span></div>
+</div>
+</div>
+<p class="texto-denso">Utilize os atalhos acima para acessar as funcionalidades do portal. Para maiores informações acerca das coberturas contratuais, carências, coparticipações e demais condições aplicáveis, consulte o regulamento do plano disponível na área do beneficiário, observados os prazos e procedimentos estabelecidos pela operadora e pela regulamentação vigente.</p>
+</div>
+</section>
+
+<section class="secao-o" aria-labelledby="t-blog">
+<div class="container">
+<div class="titulo-linha"><h2 id="t-blog">Blog Saúde</h2><a href="#">Ver todos</a></div>
+<div class="posts">
+<article class="cartao post"><div class="capa capa-1"></div><div class="corpo"><p class="miudo">Prevenção · 4 min</p><h3>Check-up anual: o que avaliar em cada fase da vida</h3><a href="#">Leia mais</a></div></article>
+<article class="cartao post"><div class="capa capa-2"></div><div class="corpo"><p class="miudo">Bem-estar · 3 min</p><h3>Sono e produtividade: entenda a relação</h3><a href="#">Leia mais</a></div></article>
+<article class="cartao post"><div class="capa capa-3"></div><div class="corpo"><p class="miudo">Vacinação · 2 min</p><h3>Calendário vacinal do adulto em 2026</h3><a href="#">Leia mais</a></div></article>
+</div>
+</div>
+</section>
+</main>
+<!--@rodape-->
+
+<a class="bolha-chat" href="atendimento.html" aria-label="Chat">{{i:message-circle}}</a>
+
+<div class="cookie cartao" id="cookie" role="region" aria-label="Cookies">
+<p>Utilizamos cookies e tecnologias semelhantes para melhorar a sua experiência, personalizar conteúdos e anúncios, nos termos da nossa Política de Privacidade.</p>
+<div class="botoes"><button type="button" class="btn btn-primario" id="aceitar">Aceitar todos</button><button type="button" class="link" id="configurar">Configurações</button></div>
+</div>
+
+<div class="modal" id="popup" hidden>
+<div class="modal-cartao" role="dialog" aria-modal="true" aria-labelledby="t-popup">
+<button type="button" class="fechar" aria-label="Fechar">{{i:x}}</button>
+<div class="modal-topo"><h2 id="t-popup">Ganhe 15% OFF no seu check-up!</h2><p>Cadastre seu e-mail e receba ofertas exclusivas.</p></div>
+<div class="modal-corpo">
+<input type="email" aria-label="E-mail" placeholder="Seu melhor e-mail">
+<button type="button" class="btn btn-destaque">Quero meu cupom</button>
+<p class="miudo">Ao continuar, você concorda com os Termos de Uso.</p>
+</div>
+</div>
+</div>
+
+<script>
+// Barra promocional: troca de texto a cada 3 segundos, sem botão de pausa
+const frases = ['Vacina da gripe 2026 já disponível nas unidades participantes*', 'Novo app! Baixe agora e ganhe benefícios exclusivos', 'Check-up completo com 20% OFF — só este mês'];
+let f = 0;
+setInterval(() => { f = (f + 1) % frases.length; document.getElementById('promo').textContent = frases[f]; }, 3000);
+
+// Carrossel: avança sozinho a cada 4 segundos
+const slides = [...document.querySelectorAll('.slide')], pontos = [...document.querySelectorAll('.pontos button')];
+let s = 0;
+function mostrar(n) { s = n; slides.forEach((el, i) => el.classList.toggle('ativo', i === n)); pontos.forEach((b, i) => b.classList.toggle('ativo', i === n)); }
+pontos.forEach((b, i) => b.addEventListener('click', () => mostrar(i)));
+setInterval(() => mostrar((s + 1) % slides.length), 4000);
+
+// Pop-up depois de 5 segundos
+setTimeout(() => { document.getElementById('popup').hidden = false; }, 5000);
+document.querySelector('#popup .fechar').addEventListener('click', () => { document.getElementById('popup').hidden = true; });
+document.getElementById('aceitar').addEventListener('click', () => { document.getElementById('cookie').hidden = true; });
+</script>

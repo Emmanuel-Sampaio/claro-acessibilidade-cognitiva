@@ -5,12 +5,12 @@ description: Como avaliar o CLARO — a avaliação analítica feita na entrega 
 
 # Como sabemos que funciona
 
-Na entrega final (3 de dezembro de 2026), o CLARO foi avaliado de forma **analítica**: um portal fictício de clínica, com 7 páginas e 7 tarefas, em duas versões, medido com 33 testes automatizados, o checklist e a rubrica. Os resultados estão em [Resultados da avaliação](resultados.md).
+Na entrega final (3 de dezembro de 2026), o CLARO foi avaliado de forma **analítica**: um portal fictício de clínica, com 7 páginas e 7 tarefas, em duas versões com a mesma marca, medido com três ferramentas automáticas, 34 testes por tarefa, o checklist e a rubrica. Os resultados estão em [Resultados da avaliação](resultados.md).
 
 A auditoria com dois avaliadores e os testes com pessoas, previstos no plano, não couberam no prazo — eles dependem de outras pessoas. Ficaram como [trabalho futuro](conclusao.md#trabalho-futuro), com o método e o [kit](#kit-de-avaliacao) prontos nesta página.
 
 <div class="claro-timeline">
-  <div><strong>Feito · 03/12</strong>Avaliação analítica: portal em duas versões, 33 testes</div>
+  <div><strong>Feito · 03/12</strong>Avaliação analítica: portal em duas versões, 34 testes</div>
   <div><strong>Próximo</strong>Auditoria de 5 serviços com 2 avaliadores</div>
   <div><strong>Depois</strong>Teste piloto com colegas</div>
   <div><strong>Depois</strong>Estudo com 12 pessoas, após o Comitê de Ética</div>
@@ -86,7 +86,7 @@ Tudo o que é preciso para repetir a avaliação ou fazer a auditoria e os teste
 | [Planilha de auditoria (CSV)](assets/kit-avaliacao-claro.csv) | Nota de 0 a 4 por princípio, por serviço, com evidência |
 | [Pontuação da demonstração (CSV)](assets/avaliacao-demo-checklist.csv) | Exemplo preenchido: os 30 itens nas duas versões, com justificativa |
 | [Portal da Clínica Exemplo](demo/index.html): versão original e ajustada | Material para o teste com pessoas: 7 páginas e 7 tarefas |
-| Script `avaliacao/medir.py` (no repositório) | Os 33 testes automatizados da avaliação analítica |
+| Scripts `avaliacao/medir.py` e `avaliacao/resumir.py` (no repositório) | Os 34 testes por tarefa e os dados de acessibilidade por página (axe-core, HTML_CodeSniffer e Lighthouse) |
 | Roteiro, triagem e termo | Abaixo |
 
 ??? note "Roteiro de auditoria (por serviço)"
