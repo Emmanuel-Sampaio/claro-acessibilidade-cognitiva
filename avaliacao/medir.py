@@ -144,6 +144,10 @@ async def inicio(b, v):
     return r
 
 
+# Lê os caracteres da imagem do CAPTCHA, como faria uma pessoa que enxerga (a imagem muda a cada tentativa errada)
+LER_CAPTCHA = "[...document.querySelectorAll('#captcha-img text')].map(t => t.textContent).join('')"
+
+
 async def entrar(b, v):
     r = {}
     pg = await nova(b, v, 'entrar', relogio=True)
@@ -153,12 +157,12 @@ async def entrar(b, v):
     # CPF sem pontos
     await pg.fill('#cpf', '12345678909'); await pg.fill('#senha', 'segredo')
     if r['captcha_exigido']:
-        await pg.fill('#captcha', 'x7Kp2')
+        await pg.fill('#captcha', await pg.evaluate(LER_CAPTCHA))
     await pg.click('#passo1 button[type=submit]')
     r['cpf_sem_pontos_aceito'] = await pg.is_visible('#passo2')
     if not r['cpf_sem_pontos_aceito']:
         r['mensagem_de_erro_login'] = await texto_visivel(pg, '#erro1')
-        await pg.fill('#cpf', '123.456.789-09'); await pg.fill('#senha', 'segredo'); await pg.fill('#captcha', 'x7Kp2')
+        await pg.fill('#cpf', '123.456.789-09'); await pg.fill('#senha', 'segredo'); await pg.fill('#captcha', await pg.evaluate(LER_CAPTCHA))
         await pg.click('#passo1 button[type=submit]')
     r['colar_codigo_bloqueado'] = not await pg.evaluate("document.getElementById('codigo').dispatchEvent(new ClipboardEvent('paste',{cancelable:true,bubbles:true}))")
     await pg.fill('#codigo', '482913')
