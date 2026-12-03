@@ -1,5 +1,5 @@
 {
-  "original": {
+  "versao-com-barreiras": {
     "paginas": {
       "index": {
         "mudancas_sem_acao_7s": 7,
@@ -389,7 +389,7 @@
       "emoji_nas_respostas": true
     }
   },
-  "ajustada": {
+  "versao-com-claro": {
     "paginas": {
       "index": {
         "mudancas_sem_acao_7s": 0,

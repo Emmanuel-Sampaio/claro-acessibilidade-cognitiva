@@ -1,4 +1,4 @@
-﻿Item;Original atende (1/0);Justificativa original;Ajustada atende (1/0);Justificativa ajustada
+﻿Item;Com barreiras atende (1/0);Justificativa (com barreiras);Com o CLARO atende (1/0);Justificativa (com o CLARO)
 C1;0;"Agendamento abre com uma frase de 47 palavras; laudo do exame com frases de 28,5 palavras em média";1;"Frases curtas nos textos medidos: 4,7 palavras por frase no agendamento e 6,8 no resumo do exame"
 C2;0;"Robô responde 'Hmm, não entendi 🤔' e usa emoji e tom informal; pagamento usa 🔥 e 'Parcele em até 12x!' para pressionar";1;Mensagens literais, sem emoji, dizendo o que fazer
 C3;0;"8 siglas sem explicação no exame (GJ, CT, VR...) e 7 em Gestão de agendamentos (CLG, CTR, AG...); nomes internos no menu (Wallet, Care Center, Hub de laudos); 'Erro 422', 'cód. 401'";1;"Nomes por extenso; siglas do exame com explicação (abbr) e nome comum; menu com nomes de tarefa"

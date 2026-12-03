@@ -4,11 +4,11 @@
    "pagina": "geral",
    "tarefa": "Geral",
    "teste": "Nenhuma violação do axe-core (7 páginas)",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "71 (contraste, nome acessível diferente do texto, alvo pequeno)"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "0"
    }
@@ -17,11 +17,11 @@
    "pagina": "geral",
    "tarefa": "Geral",
    "teste": "Menu na mesma ordem em todas as páginas",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "4 ordens"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "1 ordem"
    }
@@ -30,11 +30,11 @@
    "pagina": "index",
    "tarefa": "Início",
    "teste": "Nada muda na tela em 7 s sem ação",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "7 mudanças"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "0 mudanças"
    }
@@ -43,11 +43,11 @@
    "pagina": "index",
    "tarefa": "Início",
    "teste": "Nenhum pop-up abre sozinho",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "abriu"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "não abre"
    }
@@ -56,11 +56,11 @@
    "pagina": "index",
    "tarefa": "Início",
    "teste": "Nenhum link só com ícone",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "10 links"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "0 links"
    }
@@ -69,11 +69,11 @@
    "pagina": "index",
    "tarefa": "Início",
    "teste": "Nenhuma animação contínua",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "há"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "não há"
    }
@@ -82,11 +82,11 @@
    "pagina": "entrar",
    "tarefa": "Entrar",
    "teste": "Sem CAPTCHA",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "exige"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "não exige"
    }
@@ -95,11 +95,11 @@
    "pagina": "entrar",
    "tarefa": "Entrar",
    "teste": "Colar na senha funciona",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "bloqueado"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "funciona"
    }
@@ -108,11 +108,11 @@
    "pagina": "entrar",
    "tarefa": "Entrar",
    "teste": "CPF sem pontos aceito",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "não"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -121,11 +121,11 @@
    "pagina": "entrar",
    "tarefa": "Entrar",
    "teste": "Diz em que passo a pessoa está",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "não"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "passo 1 de 2"
    }
@@ -134,11 +134,11 @@
    "pagina": "entrar",
    "tarefa": "Entrar",
    "teste": "Colar o código do SMS funciona",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "bloqueado"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "funciona"
    }
@@ -147,11 +147,11 @@
    "pagina": "entrar",
    "tarefa": "Entrar",
    "teste": "Código continua no campo após 70 s",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "apagado"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -160,11 +160,11 @@
    "pagina": "agendar",
    "tarefa": "Marcar consulta",
    "teste": "No máximo 8 campos por tela",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "17 campos"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "4 campos"
    }
@@ -173,11 +173,11 @@
    "pagina": "agendar",
    "tarefa": "Marcar consulta",
    "teste": "Dados mantidos após 3 min parado",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "0 de 3"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "3 de 3"
    }
@@ -186,11 +186,11 @@
    "pagina": "agendar",
    "tarefa": "Marcar consulta",
    "teste": "Dados mantidos após recarregar",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "0 de 3"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "3 de 3"
    }
@@ -199,11 +199,11 @@
    "pagina": "agendar",
    "tarefa": "Marcar consulta",
    "teste": "Todo campo com erro tem explicação",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "0 de 16"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "4 de 4"
    }
@@ -212,11 +212,11 @@
    "pagina": "agendar",
    "tarefa": "Marcar consulta",
    "teste": "Valor a pagar em reais",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "não"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -225,11 +225,11 @@
    "pagina": "agendar",
    "tarefa": "Marcar consulta",
    "teste": "Confirmação visível após 4 s",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "sumiu"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -238,11 +238,11 @@
    "pagina": "consultas",
    "tarefa": "Minhas consultas",
    "teste": "Pede confirmação antes de cancelar",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "apaga na hora"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -251,11 +251,11 @@
    "pagina": "consultas",
    "tarefa": "Minhas consultas",
    "teste": "Cancelamento pode ser desfeito",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "não"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -264,11 +264,11 @@
    "pagina": "consultas",
    "tarefa": "Minhas consultas",
    "teste": "Aviso visível após 4 s",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "sumiu"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -277,11 +277,11 @@
    "pagina": "consultas",
    "tarefa": "Minhas consultas",
    "teste": "Nenhuma sigla sem explicação",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "7 siglas"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "0 siglas"
    }
@@ -290,11 +290,11 @@
    "pagina": "exame",
    "tarefa": "Resultado de exame",
    "teste": "Tem resumo em linguagem simples",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "não"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -303,11 +303,11 @@
    "pagina": "exame",
    "tarefa": "Resultado de exame",
    "teste": "Situação em texto, não só em cor",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "0 de 8"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "8 de 8"
    }
@@ -316,11 +316,11 @@
    "pagina": "exame",
    "tarefa": "Resultado de exame",
    "teste": "Nenhuma sigla sem explicação",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "8 siglas"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "0 siglas"
    }
@@ -329,11 +329,11 @@
    "pagina": "exame",
    "tarefa": "Resultado de exame",
    "teste": "Diz o que fazer",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "não"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -342,11 +342,11 @@
    "pagina": "pagamento",
    "tarefa": "Pagamento",
    "teste": "Parcelado mostra o total",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "não"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -355,11 +355,11 @@
    "pagina": "pagamento",
    "tarefa": "Pagamento",
    "teste": "Mostra a diferença em reais",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "não"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -368,11 +368,11 @@
    "pagina": "pagamento",
    "tarefa": "Pagamento",
    "teste": "Prazo com dia da semana",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "só 15/12"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -381,11 +381,11 @@
    "pagina": "pagamento",
    "tarefa": "Pagamento",
    "teste": "Sem contagem regressiva",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "há"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "não há"
    }
@@ -394,11 +394,11 @@
    "pagina": "pagamento",
    "tarefa": "Pagamento",
    "teste": "Código do boleto visível após 4 s",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "sumiu"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -407,11 +407,11 @@
    "pagina": "atendimento",
    "tarefa": "Atendimento",
    "teste": "Canal por escrito com uma pessoa",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "só telefone"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sim"
    }
@@ -420,11 +420,11 @@
    "pagina": "atendimento",
    "tarefa": "Atendimento",
    "teste": "Robô passa para uma pessoa",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "nunca, em 5 tentativas"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "após 2 mensagens"
    }
@@ -433,11 +433,11 @@
    "pagina": "atendimento",
    "tarefa": "Atendimento",
    "teste": "Respostas sem emoji no lugar de palavras",
-   "original": {
+   "com_barreiras": {
     "passou": false,
     "texto": "com emoji"
    },
-   "ajustada": {
+   "com_claro": {
     "passou": true,
     "texto": "sem emoji"
    }
@@ -447,7 +447,7 @@
   {
    "pagina": "index",
    "nome": "Início",
-   "original": {
+   "com_barreiras": {
     "lighthouse": 91,
     "axe": 13,
     "axe_regras": [
@@ -464,7 +464,7 @@
     "testes": 4,
     "testes_reprovados": 4
    },
-   "ajustada": {
+   "com_claro": {
     "lighthouse": 100,
     "axe": 0,
     "axe_regras": [],
@@ -481,7 +481,7 @@
   {
    "pagina": "entrar",
    "nome": "Entrar",
-   "original": {
+   "com_barreiras": {
     "lighthouse": 94,
     "axe": 5,
     "axe_regras": [
@@ -497,7 +497,7 @@
     "testes": 6,
     "testes_reprovados": 6
    },
-   "ajustada": {
+   "com_claro": {
     "lighthouse": 100,
     "axe": 0,
     "axe_regras": [],
@@ -514,7 +514,7 @@
   {
    "pagina": "agendar",
    "nome": "Marcar consulta",
-   "original": {
+   "com_barreiras": {
     "lighthouse": 96,
     "axe": 12,
     "axe_regras": [
@@ -530,7 +530,7 @@
     "testes": 6,
     "testes_reprovados": 6
    },
-   "ajustada": {
+   "com_claro": {
     "lighthouse": 100,
     "axe": 0,
     "axe_regras": [],
@@ -547,7 +547,7 @@
   {
    "pagina": "consultas",
    "nome": "Minhas consultas",
-   "original": {
+   "com_barreiras": {
     "lighthouse": 94,
     "axe": 12,
     "axe_regras": [
@@ -563,7 +563,7 @@
     "testes": 4,
     "testes_reprovados": 4
    },
-   "ajustada": {
+   "com_claro": {
     "lighthouse": 100,
     "axe": 0,
     "axe_regras": [],
@@ -580,7 +580,7 @@
   {
    "pagina": "exame",
    "nome": "Resultado de exame",
-   "original": {
+   "com_barreiras": {
     "lighthouse": 94,
     "axe": 14,
     "axe_regras": [
@@ -596,7 +596,7 @@
     "testes": 4,
     "testes_reprovados": 4
    },
-   "ajustada": {
+   "com_claro": {
     "lighthouse": 100,
     "axe": 0,
     "axe_regras": [],
@@ -613,7 +613,7 @@
   {
    "pagina": "pagamento",
    "nome": "Pagamento",
-   "original": {
+   "com_barreiras": {
     "lighthouse": 96,
     "axe": 8,
     "axe_regras": [
@@ -629,7 +629,7 @@
     "testes": 5,
     "testes_reprovados": 5
    },
-   "ajustada": {
+   "com_claro": {
     "lighthouse": 100,
     "axe": 0,
     "axe_regras": [],
@@ -646,7 +646,7 @@
   {
    "pagina": "atendimento",
    "nome": "Atendimento",
-   "original": {
+   "com_barreiras": {
     "lighthouse": 94,
     "axe": 7,
     "axe_regras": [
@@ -662,7 +662,7 @@
     "testes": 3,
     "testes_reprovados": 3
    },
-   "ajustada": {
+   "com_claro": {
     "lighthouse": 100,
     "axe": 0,
     "axe_regras": [],
@@ -678,7 +678,7 @@
   }
  ],
  "totais": {
-  "original": {
+  "com_barreiras": {
    "testes_aprovados": 0,
    "testes": 34,
    "lighthouse_media": 94.1,
@@ -692,7 +692,7 @@
     "target-size": 2
    }
   },
-  "ajustada": {
+  "com_claro": {
    "testes_aprovados": 34,
    "testes": 34,
    "lighthouse_media": 100.0,

@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      - name: Montar o portal de demonstração (demonstracao/ → documentacao/demo/)
-        run: python demonstracao/gerar.py
+      - name: Montar o portal de exemplo (portal-de-exemplo/ → site/portal-de-exemplo/)
+        run: python portal-de-exemplo/montar_portal.py
       - name: Construir e publicar na branch gh-pages
         run: mkdocs gh-deploy --force --strict

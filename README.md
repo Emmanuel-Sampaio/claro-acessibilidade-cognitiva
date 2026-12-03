@@ -1,98 +1,75 @@
-# CLARO
+# CLARO — acessibilidade cognitiva na prática
 
-**Framework de boas práticas para acessibilidade cognitiva e de aprendizagem.**
+Guia em português que traduz a WCAG 2.2 e o W3C COGA em decisões de design, conteúdo e código, organizado por **dificuldade** (atenção, memória, leitura…), e não por diagnóstico.
 
-Um guia em português para times de produto traduzirem o W3C COGA e a WCAG 2.2 em decisões concretas de design, conteúdo e código, organizado por **dificuldade** (atenção, memória, leitura…), e não por diagnóstico.
+- **Site do guia:** <https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/>
+- **Portal de exemplo** (a mesma clínica fictícia, com barreiras e com o CLARO): <https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/portal-de-exemplo/>
+- **Resultados da avaliação:** <https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/resultados/>
 
-- 📖 **Site:** <https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/>
-- 🧪 **Demonstração (o mesmo portal em duas versões):** <https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/demo/>
-- 📊 **Resultados da avaliação:** <https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/resultados/>
+## O que tem em cada pasta
 
-| | Princípio | Em uma frase |
-|---|---|---|
-| **C** | Clareza | Linguagem simples e direta. |
-| **L** | Leveza | Uma tarefa por tela. |
-| **A** | Apoio à memória | Nada de decorar. |
-| **R** | Ritmo | A pessoa controla o tempo. |
-| **O** | Orientação | Onde estou, o que fazer, como desfazer. |
+| Pasta | O que é |
+|---|---|
+| [`site/`](site/) | **O texto do guia**, que vira o site: princípios, perfis por dificuldade, normas, checklist, avaliação, resultados e conclusão. É a única pasta com arquivos `.md`: cada um é uma página do site. |
+| [`portal-de-exemplo/`](portal-de-exemplo/) | **O código da clínica fictícia** usada na avaliação, em duas versões que fazem as mesmas 7 tarefas. |
+| [`avaliacao/`](avaliacao/) | **Os scripts que medem as duas versões** e os resultados que eles produziram. |
+| [`relatorios/`](relatorios/) | **As entregas da disciplina**: relatório da 2ª entrega, relatório final e slides da apresentação final. |
+| [`configuracao-do-site/`](configuracao-do-site/) | Um ajuste de acessibilidade aplicado ao site quando ele é construído. |
 
-## Onde fica cada coisa
+Na raiz ficam só a configuração do site (`mkdocs.yml`), as dependências (`requirements.txt`) e a licença.
 
-```text
-claro-acessibilidade-cognitiva/
-│
-├── documentacao/          O SITE: todo o texto do CLARO, em Markdown
-│   ├── index.md             página inicial
-│   ├── principios/          os 5 princípios
-│   ├── perfis/              os 9 perfis por dificuldade, com código de exemplo
-│   ├── normas/              WCAG 2.2, COGA e a matriz que liga tudo
-│   ├── checklist.md         checklist de 30 itens
-│   ├── avaliacao.md         método, rubrica e kit de avaliação
-│   ├── resultados.md        resultados da avaliação
-│   ├── conclusao.md         conclusão do projeto
-│   ├── arquivos/            arquivos para baixar (pitch em PDF, planilha do kit)
-│   └── tema/                ajustes de visual e acessibilidade do site (CSS e JS)
-│
-├── demonstracao/          O PORTAL DE DEMONSTRAÇÃO (Clínica Exemplo, fictícia)
-│   ├── original/            versão COM barreiras: páginas, estilo e lógica (js/)
-│   ├── ajustada/            versão ajustada pelo CLARO: páginas, estilo e lógica (js/)
-│   ├── compartilhado/       o que as duas versões usam: estilo base, fontes, marca
-│   ├── modelos/             pedaços repetidos (cabeçalho, rodapé, ícones)
-│   ├── apresentacao/        a página que apresenta as duas versões
-│   └── gerar.py             monta tudo em documentacao/demo/
-│
-├── avaliacao/             A AVALIAÇÃO: scripts que medem as duas versões
-│   ├── medir.py             34 testes por tarefa + axe-core, HTML_CodeSniffer e Lighthouse
-│   ├── resumir.py           transforma as medidas em tabelas
-│   └── resultados/          medidas, dados por página e pontuação do checklist
-│
-├── relatorios/            ENTREGAS DA DISCIPLINA
-│   ├── 2a-entrega/          relatório de progresso (LaTeX e PDF)
-│   ├── entrega-final/       relatório final (LaTeX, PDF e figuras)
-│   └── apresentacao-final/  slides da entrega final (PDF e fonte em HTML)
-│
-├── ferramentas/           ajuste de acessibilidade aplicado ao site na construção
-├── mkdocs.yml             configuração do site
-├── requirements.txt       dependências do site
-└── .github/workflows/     publicação automática no GitHub Pages
-```
-
-Cada pasta principal tem um `README.md` explicando o que tem dentro e como usar.
-
-## Como as peças se ligam
+### Portal de exemplo
 
 ```text
-demonstracao/  ──gerar.py──▶  documentacao/demo/  ──mkdocs──▶  site no GitHub Pages
-                                     │
-                                     └──avaliacao/medir.py──▶  avaliacao/resultados/  ──▶  documentacao/resultados.md
+portal-de-exemplo/
+├── versao-com-barreiras/   a clínica com barreiras cognitivas comuns em serviços reais, de propósito
+│   ├── paginas/              o conteúdo de cada página (HTML)
+│   ├── logica/               o que cada página faz (JavaScript, um arquivo por página, com o mesmo nome)
+│   └── estilo.css            o visual próprio desta versão
+├── versao-com-claro/       a mesma clínica, aplicando o CLARO (mesma organização; logica/comum.js tem as funções de todas as páginas)
+├── comum-as-duas-versoes/  marca, cores e componentes (base.css), fontes e capturas de tela
+├── partes-repetidas/       cabeçalhos, rodapés, faixa do topo, ilustração e ícones, escritos uma vez só
+├── pagina-de-entrada/      a página que apresenta as duas versões
+└── montar_portal.py        junta tudo isso e monta o portal dentro do site
 ```
 
-- O texto do site é escrito em `documentacao/`.
-- O portal de demonstração é escrito em `demonstracao/` e montado por `gerar.py`. A pasta `documentacao/demo/` é gerada e **não fica no repositório**.
-- A avaliação mede o portal montado e grava os números em `avaliacao/resultados/`. Os números de `documentacao/resultados.md` e dos relatórios vêm de lá.
+As 7 páginas, com o mesmo nome em `paginas/` e `logica/`: `index` (início), `entrar`, `agendar` (marcar consulta), `consultas` (cancelar), `exame` (resultado de exame, sem lógica), `pagamento` e `atendimento`.
 
-## Rodar localmente
+**Para testar o login:** o código do SMS é **482913**. Na versão com o CLARO, vale qualquer CPF e senha. Na versão com barreiras, o CPF precisa de pontos e traço (`123.456.789-09`), a senha de pelo menos 4 caracteres e o CAPTCHA, de maiúsculas e minúsculas certas (a primeira imagem é `x7Kp2`).
+
+### Avaliação
+
+| Arquivo | O que faz |
+|---|---|
+| `avaliacao/medir.py` | Roda os 34 testes por tarefa e as ferramentas axe-core, HTML_CodeSniffer e Lighthouse nas duas versões |
+| `avaliacao/resumir.py` | Transforma as medidas nas tabelas do site e dos relatórios |
+| `avaliacao/resultados/` | `medidas.json` (tudo o que foi medido), `resumo.json`, `dados-por-pagina.csv` e `checklist-pontuacao.csv` (os 30 itens, com justificativa) |
+
+Resultado: a versão com barreiras teve nota média 94 no Lighthouse e passou em **0 de 34** testes; a versão com o CLARO teve nota 100 e passou em **34 de 34**.
+
+## Como rodar
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python demonstracao/gerar.py       # monta o portal de demonstração
-mkdocs serve                       # abre o site em http://127.0.0.1:8000
+python3 portal-de-exemplo/montar_portal.py     # monta o portal de exemplo dentro de site/
+mkdocs serve                                   # abre o site em http://127.0.0.1:8000
 ```
 
-Para refazer a avaliação, veja [`avaliacao/README.md`](avaliacao/README.md).
+Para refazer a avaliação:
+
+```bash
+pip install -r avaliacao/requirements.txt && python3 -m playwright install chromium
+npm install --prefix avaliacao                 # axe-core, HTML_CodeSniffer e Lighthouse
+python3 avaliacao/medir.py                     # uns 4 minutos
+python3 avaliacao/resumir.py
+```
+
+Para gerar os relatórios: `xelatex relatorio-final.tex` (duas vezes) dentro de `relatorios/entrega-final/`.
 
 ## Publicação
 
-Cada push na branch `main` monta a demonstração e publica o site no GitHub Pages ([`.github/workflows/publicar-site.yml`](.github/workflows/publicar-site.yml)).
-
-## Status
-
-Versão **1.0.0**, entrega final da disciplina *Tópicos em Acessibilidade Digital* (UFC, 2026.2). Veja o [CHANGELOG](CHANGELOG.md).
+Cada envio para a branch `main` monta o portal de exemplo e publica o site no GitHub Pages (`.github/workflows/publicar-site.yml`). O histórico de versões está na página [Histórico de versões](https://emmanuel-sampaio.github.io/claro-acessibilidade-cognitiva/historico/).
 
 ## Licença
 
-- Conteúdo: [CC BY 4.0](LICENSE)
-- Código: MIT
-- Fontes da demonstração: Fraunces, Figtree e Atkinson Hyperlegible (SIL Open Font License); ícones: Lucide (ISC)
+Conteúdo sob [CC BY 4.0](LICENSE); código sob MIT. Fontes do portal de exemplo: Fraunces, Figtree e Atkinson Hyperlegible (SIL Open Font License); ícones: Lucide (ISC). Disciplina *Tópicos em Acessibilidade Digital*, UFC, 2026.2.

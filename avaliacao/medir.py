@@ -3,7 +3,7 @@
 Uso (da raiz do repositório):
     pip install -r avaliacao/requirements.txt && python3 -m playwright install chromium
     npm install --prefix avaliacao            # axe-core, HTML_CodeSniffer e Lighthouse
-    python3 demonstracao/gerar.py             # monta as páginas em documentacao/demo/
+    python3 portal-de-exemplo/montar_portal.py   # monta as páginas em site/portal-de-exemplo/
     python3 avaliacao/medir.py                # mede e grava avaliacao/resultados/medidas.json
     python3 avaliacao/resumir.py              # gera as tabelas a partir das medidas
 
@@ -23,9 +23,9 @@ AQUI = pathlib.Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 MODULOS = AQUI / 'node_modules'
 
-parametros = argparse.ArgumentParser(description='Mede as duas versões do portal de demonstração.')
-parametros.add_argument('--paginas', default=RAIZ / 'documentacao', type=pathlib.Path,
-                        help='pasta servida (deve conter demo/); padrão: documentacao/')
+parametros = argparse.ArgumentParser(description='Mede as duas versões do portal de exemplo.')
+parametros.add_argument('--pasta', default=RAIZ / 'site', type=pathlib.Path,
+                        help='pasta servida, que contém portal-de-exemplo/; padrão: site/')
 parametros.add_argument('--saida', default=AQUI / 'resultados' / 'medidas.json', type=pathlib.Path)
 parametros.add_argument('--porta', default=8799, type=int)
 ARGS = parametros.parse_args()
@@ -35,6 +35,7 @@ SAIDA = ARGS.saida
 AXE_JS = (MODULOS / 'axe-core' / 'axe.min.js').read_text()
 HTMLCS_JS = (MODULOS / 'html_codesniffer' / 'build' / 'HTMLCS.js').read_text()
 LIGHTHOUSE = shutil.which('lighthouse', path=str(MODULOS / '.bin'))
+COM_BARREIRAS, COM_CLARO = 'versao-com-barreiras', 'versao-com-claro'  # pastas das duas versões
 PAGINAS = ['index', 'entrar', 'agendar', 'consultas', 'exame', 'pagamento', 'atendimento']
 VOGAIS = re.compile(r'[aeiouáéíóúâêôãõàüy]+', re.I)
 SIGLAS = ['GJ', 'HbA1c', 'CT', 'LDL', 'HDL', 'TG', 'TSH', 'VR', 'CLG', 'CTR', 'CARD', 'ALD', 'DERM', 'MSJ', 'AG', 'CNS', 'CET']
@@ -52,7 +53,7 @@ def flesch_pt(texto):
 
 
 def url(v, p):
-    return f'{BASE}/demo/{v}/{p}.html'
+    return f'{BASE}/portal-de-exemplo/{v}/{p}.html'
 
 
 async def nova(b, v, p, relogio=False, limpar=True, largura=1280):
@@ -76,7 +77,7 @@ async def htmlcs(pg):
     """HTML_CodeSniffer (Squiz), padrão WCAG2AA: erros (tipo 1) e avisos (tipo 2)."""
     await pg.add_script_tag(content=HTMLCS_JS)
     return await pg.evaluate("""() => new Promise(ok => HTMLCS.process('WCAG2AA', document, () => {
-        const m = HTMLCS.getMessages().filter(x => !(x.element && x.element.closest && x.element.closest('.faixa-demo')));
+        const m = HTMLCS.getMessages().filter(x => !(x.element && x.element.closest && x.element.closest('.faixa-topo')));
         const erros = m.filter(x => x.type === 1), avisos = m.filter(x => x.type === 2);
         const porRegra = {}; erros.forEach(x => { const c = x.code.split('.').slice(3, 5).join('.'); porRegra[c] = (porRegra[c] || 0) + 1; });
         ok({erros: erros.length, avisos: avisos.length, regras_erro: porRegra});
@@ -113,9 +114,9 @@ async def textos(pg, seletor):
 
 
 # checkVisibility conta também elementos fixos na tela (bolha de chat, avisos) e ignora slides escondidos do carrossel
-SO_ICONE = """[...document.querySelectorAll('a, button')].filter(e => e.checkVisibility({checkOpacity: true, checkVisibilityCSS: true}) && !e.closest('.faixa-demo')
+SO_ICONE = """[...document.querySelectorAll('a, button')].filter(e => e.checkVisibility({checkOpacity: true, checkVisibilityCSS: true}) && !e.closest('.faixa-topo')
     && !/[A-Za-zÀ-ÿ]/.test(e.innerText)).length"""
-MENOR_FONTE = """Math.min(...[...document.querySelectorAll('body *')].filter(e => !e.closest('.faixa-demo, .marca, .sr') && e.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})
+MENOR_FONTE = """Math.min(...[...document.querySelectorAll('body *')].filter(e => !e.closest('.faixa-topo, .marca, .sr') && e.checkVisibility({checkOpacity: true, checkVisibilityCSS: true})
     && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())).map(e => parseFloat(getComputedStyle(e).fontSize)))"""
 
 
@@ -191,7 +192,7 @@ async def entrar(b, v):
 
 async def agendar(b, v):
     r = {}
-    if v == 'original':
+    if v == COM_BARREIRAS:
         pg = await nova(b, v, 'agendar', relogio=True)
         r['campos_por_tela_max'] = await pg.evaluate("[...document.querySelectorAll('main input,main select,main textarea')].filter(e=>e.offsetParent).length")
         r['legibilidade'] = flesch_pt(await textos(pg, '#intro'))
@@ -267,7 +268,7 @@ async def consultas(b, v):
                                         set(await pg.evaluate("[...document.querySelectorAll('abbr[title]')].map(a=>a.textContent)")))
     contar = "document.querySelectorAll('#lista [data-consulta]').length"
     antes = await pg.evaluate(contar)
-    await pg.click('.lixeira >> nth=0' if v == 'original' else '[data-cancelar] >> nth=0')
+    await pg.click('.lixeira >> nth=0' if v == COM_BARREIRAS else '[data-cancelar] >> nth=0')
     depois = await pg.evaluate(contar)
     r['pede_confirmacao_antes'] = depois == antes
     if r['pede_confirmacao_antes']:
@@ -320,7 +321,7 @@ async def atendimento(b, v):
     r = {}
     pg = await nova(b, v, 'atendimento')
     r['canal_escrito_com_pessoa'] = await pg.get_by_role('button', name=re.compile('pessoa', re.I)).count() > 0
-    conversa = '#conversa' if v == 'ajustada' else '#chat'
+    conversa = '#conversa' if v == COM_CLARO else '#chat'
     tentativas = None
     for i in range(1, 6):
         await pg.fill('#texto', 'meu filho precisa de uma declaração de comparecimento')
@@ -345,15 +346,15 @@ def servir(pasta, porta):
 
 
 async def main():
-    if not (ARGS.paginas / 'demo').exists():
-        raise SystemExit('Páginas não encontradas. Rode antes: python3 demonstracao/gerar.py')
+    if not (ARGS.pasta / 'portal-de-exemplo').exists():
+        raise SystemExit('Páginas não encontradas. Rode antes: python3 portal-de-exemplo/montar_portal.py')
     if not LIGHTHOUSE:
         print('Aviso: Lighthouse não encontrado em avaliacao/node_modules; as notas dele ficam de fora.')
-    servidor = servir(ARGS.paginas, ARGS.porta)
+    servidor = servir(ARGS.pasta, ARGS.porta)
     out = {}
     async with async_playwright() as p:
         b = await p.chromium.launch()
-        for v in ('original', 'ajustada'):
+        for v in (COM_BARREIRAS, COM_CLARO):
             paginas = {pg: await dados_da_pagina(b, v, pg) for pg in PAGINAS}
             out[v] = {'paginas': paginas, 'geral': await geral(paginas), 'inicio': await inicio(b, v), 'entrar': await entrar(b, v),
                       'agendar': await agendar(b, v), 'consultas': await consultas(b, v), 'exame': await exame(b, v),

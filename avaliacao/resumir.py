@@ -5,14 +5,14 @@ Uso (da raiz do repositório, depois de avaliacao/medir.py):
 
 Lê avaliacao/resultados/medidas.json, grava avaliacao/resultados/resumo.json e
 avaliacao/resultados/dados-por-pagina.csv e imprime as tabelas em Markdown
-(as mesmas que estão em documentacao/resultados.md).
+(as mesmas que estão em site/resultados.md).
 """
 import csv, json, pathlib, sys
 
 PASTA = pathlib.Path(__file__).resolve().parent / 'resultados'
 ENTRADA = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else PASTA / 'medidas.json'
 d = json.load(open(ENTRADA))
-o, a = d['original'], d['ajustada']
+o, a = d['versao-com-barreiras'], d['versao-com-claro']
 NOMES = {'index': 'Início', 'entrar': 'Entrar', 'agendar': 'Marcar consulta', 'consultas': 'Minhas consultas',
          'exame': 'Resultado de exame', 'pagamento': 'Pagamento', 'atendimento': 'Atendimento'}
 REGRAS = {'color-contrast': 'contraste', 'label-content-name-mismatch': 'nome acessível diferente do texto', 'target-size': 'alvo pequeno'}
@@ -23,7 +23,7 @@ testes = []
 def teste(pagina, nome, f):
     (po, to), (pa, ta) = f(o), f(a)
     testes.append({'pagina': pagina, 'tarefa': NOMES.get(pagina, 'Geral'), 'teste': nome,
-                   'original': {'passou': po, 'texto': to}, 'ajustada': {'passou': pa, 'texto': ta}})
+                   'com_barreiras': {'passou': po, 'texto': to}, 'com_claro': {'passou': pa, 'texto': ta}})
 
 
 def sim_nao(passou, nao='não', sim='sim'):
@@ -81,7 +81,7 @@ teste('atendimento', 'Respostas sem emoji no lugar de palavras', lambda v: sim_n
 paginas = []
 for p, nome in NOMES.items():
     linha = {'pagina': p, 'nome': nome}
-    for vn, v in (('original', o), ('ajustada', a)):
+    for vn, v in (('com_barreiras', o), ('com_claro', a)):
         x = v['paginas'][p]
         meus = [t for t in testes if t['pagina'] == p]
         linha[vn] = {'lighthouse': x['lighthouse']['nota'] if x['lighthouse'] else None, 'axe': x['axe_ocorrencias'],
@@ -92,7 +92,7 @@ for p, nome in NOMES.items():
     paginas.append(linha)
 
 totais = {}
-for vn, v in (('original', o), ('ajustada', a)):
+for vn, v in (('com_barreiras', o), ('com_claro', a)):
     totais[vn] = {'testes_aprovados': sum(1 for t in testes if t[vn]['passou']), 'testes': len(testes),
                   'lighthouse_media': v['geral'].get('lighthouse_media'), 'lighthouse_min': v['geral'].get('lighthouse_min'),
                   'lighthouse_max': max(p[vn]['lighthouse'] for p in paginas),
@@ -110,24 +110,24 @@ with open(PASTA / 'dados-por-pagina.csv', 'w', newline='', encoding='utf-8-sig')
     w.writerow(['Página', 'Versão', 'Lighthouse (0-100)', 'axe-core: ocorrências', 'axe-core: regras', 'HTML_CodeSniffer: erros', 'HTML_CodeSniffer: avisos',
                 'Testes do CLARO reprovados', 'Testes do CLARO na página', 'Palavras', 'Menor fonte (px)', 'Controles só com ícone', 'Mudanças sem ação em 7 s'])
     for p in paginas:
-        for vn in ('original', 'ajustada'):
+        for vn in ('com_barreiras', 'com_claro'):
             x = p[vn]
-            w.writerow([p['nome'], vn, x['lighthouse'], x['axe'], ' '.join(x['axe_regras']), x['htmlcs_erros'], x['htmlcs_avisos'],
+            w.writerow([p['nome'], {'com_barreiras': 'com barreiras', 'com_claro': 'com o CLARO'}[vn], x['lighthouse'], x['axe'], ' '.join(x['axe_regras']), x['htmlcs_erros'], x['htmlcs_avisos'],
                         x['testes_reprovados'], x['testes'], x['palavras'], x['menor_fonte_px'], x['controles_so_com_icone'], x['mudancas_sem_acao_7s']])
 
 # Markdown
 print('| Página | Lighthouse | axe-core | HTML_CodeSniffer | Testes do CLARO reprovados |')
 print('|---|---|---|---|---|')
 for p in paginas:
-    O, A = p['original'], p['ajustada']
+    O, A = p['com_barreiras'], p['com_claro']
     print(f"| {p['nome']} | {O['lighthouse']} → {A['lighthouse']} | {O['axe']} → {A['axe']} | {O['htmlcs_erros']} → {A['htmlcs_erros']} | {O['testes_reprovados']} de {O['testes']} → {A['testes_reprovados']} de {A['testes']} |")
 print()
 ult = None
 for t in testes:
     nome = t['tarefa'] if t['tarefa'] != ult else ''
     ult = t['tarefa']
-    mo = ('✓ ' if t['original']['passou'] else '✗ ') + t['original']['texto']
-    ma = ('✓ ' if t['ajustada']['passou'] else '✗ ') + t['ajustada']['texto']
+    mo = ('✓ ' if t['com_barreiras']['passou'] else '✗ ') + t['com_barreiras']['texto']
+    ma = ('✓ ' if t['com_claro']['passou'] else '✗ ') + t['com_claro']['texto']
     print(f"| {nome} | {t['teste']} | {mo} | {ma} |")
 print()
 print(json.dumps(totais, ensure_ascii=False))
