@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcar consulta · Clínica Exemplo</title>
 <meta name="description" content="Demonstração do projeto CLARO: portal fictício da Clínica Exemplo, versão ajustada.">
-<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/base.css">
-<link rel="stylesheet" href="ajustada.css">
+<link rel="icon" href="../compartilhado/marca.svg" type="image/svg+xml">
+<link rel="preload" href="../compartilhado/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../compartilhado/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../compartilhado/base.css">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body class="v-ajustada">
 <div class="faixa-demo" role="region" aria-label="Sobre esta demonstração">
@@ -173,140 +173,7 @@
 </div>
 </div>
 </footer>
-
-<script src="comum.js"></script>
-<script>
-const $ = (s) => document.querySelector(s);
-const form = $('#form');
-const status = $('#status');
-const CHAVE = 'claro-demo-agendamento';
-const TITULOS = { 1: 'Seus dados', 2: 'Consulta', 3: 'Pagamento', 4: 'Revisão' };
-const MINUTOS = { 1: 1.5, 2: 1, 3: 0.5, 4: 1 };
-const PRECO = { basico: 'R$ 45,00', plus: 'R$ 0,00', particular: 'R$ 150,00' };
-const NOME_PAG = { basico: 'Plano Básico', plus: 'Plano Plus', particular: 'Sem plano' };
-let etapa = 1;
-
-// Dias disponíveis: data por extenso, com dia da semana e "em N dias" (perfil Números)
-(function montarDias() {
-  const rel = new Intl.RelativeTimeFormat('pt-BR', { numeric: 'auto' });
-  const ext = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  const caixa = $('#dias');
-  let n = 0, d = 2;
-  while (n < 3) {
-    const dia = new Date(hoje); dia.setDate(hoje.getDate() + d); d++;
-    if (dia.getDay() === 0 || dia.getDay() === 6) continue;
-    const dias = Math.round((dia - hoje) / 864e5);
-    ['08:00', '14:00'].forEach((h) => {
-      const valor = `${ext.format(dia)}, às ${h}`;
-      const l = document.createElement('label'); l.className = 'opcao';
-      l.innerHTML = `<input type="radio" name="dia" value="${valor}"> <span>${valor}<small>${rel.format(dias, 'day')}</small></span>`;
-      caixa.append(l);
-    });
-    n++;
-  }
-})();
-
-// Rascunho guardado neste aparelho (A6, perfil Fadiga)
-function salvar() {
-  const dados = { etapa };
-  for (const c of form.elements) {
-    if (!c.name) continue;
-    if (c.type === 'radio') { if (c.checked) dados[c.name] = c.value; } else dados[c.name] = c.value;
-  }
-  try { localStorage.setItem(CHAVE, JSON.stringify(dados)); } catch (e) {}
-}
-function restaurar() {
-  let d = null;
-  try { d = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (e) {}
-  if (!d) return false;
-  for (const c of form.elements) {
-    if (!c.name || !(c.name in d)) continue;
-    if (c.type === 'radio') c.checked = (c.value === d[c.name]); else c.value = d[c.name];
-  }
-  etapa = d.etapa || 1;
-  return true;
-}
-form.addEventListener('input', salvar);
-form.addEventListener('change', salvar);
-
-function mostrarEtapa(n) {
-  etapa = n;
-  form.querySelectorAll('fieldset').forEach((f) => { f.hidden = Number(f.dataset.etapa) !== n; });
-  form.querySelectorAll('.etapas li').forEach((li) => {
-    const e = Number(li.dataset.etapa);
-    if (e === n) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
-    li.classList.toggle('feita', e < n);
-  });
-  $('#t-etapa').textContent = `${TITULOS[n]} (etapa ${n} de 4)`;
-  const resta = Object.keys(MINUTOS).filter((k) => k > n).reduce((s, k) => s + MINUTOS[k], 0);
-  $('#falta').textContent = n === 4 ? 'Esta é a última etapa.' : `Depois desta, faltam ${4 - n} etapas: cerca de ${Math.ceil(resta)} minutos.`;
-  $('#voltar').hidden = n === 1;
-  $('#avancar').textContent = n === 4 ? 'Confirmar consulta' : 'Continuar';
-  if (n === 4) montarResumo();
-  salvar();
-  $('#t-etapa').focus();
-}
-
-// Erros: o que aconteceu + como corrigir, em texto, ligado ao campo (O2, O3)
-function validar(n) {
-  const r = [];
-  if (n === 1) {
-    const cpf = claroDigitos($('#cpf').value), cel = claroDigitos($('#cel').value);
-    r.push(claroErro('nome-erro', $('#nome').value.trim() ? '' : 'Digite seu nome completo.', $('#nome')));
-    r.push(claroErro('cpf-erro', cpf.length === 11 ? '' : (cpf.length ? `O CPF tem 11 números. Você digitou ${cpf.length}.` : 'Digite seu CPF.'), $('#cpf')));
-    r.push(claroErro('nasc-erro', $('#nasc').value ? '' : 'Escolha sua data de nascimento.', $('#nasc')));
-    r.push(claroErro('cel-erro', (cel.length === 11 || cel.length === 10) ? '' : 'O celular tem 11 números com o DDD. Exemplo: 85 91234-5678.', $('#cel')));
-  }
-  if (n === 2) {
-    r.push(claroErro('esp-erro', form.esp.value ? '' : 'Escolha uma especialidade.'));
-    r.push(claroErro('dia-erro', form.dia.value ? '' : 'Escolha um dia e horário.'));
-  }
-  if (n === 3) r.push(claroErro('pag-erro', form.pag.value ? '' : 'Escolha como você vai pagar.'));
-  const ok = r.every(Boolean);
-  if (!ok) {
-    status.textContent = 'Há campos para corrigir nesta etapa. O que você já digitou foi mantido.';
-    const primeiro = form.querySelector(`fieldset[data-etapa="${n}"] [aria-invalid="true"]`) || form.querySelector(`fieldset[data-etapa="${n}"] input`);
-    primeiro && primeiro.focus();
-  } else status.textContent = '';
-  return ok;
-}
-
-function montarResumo() {
-  const itens = [
-    ['Nome', form.nome.value, 1], ['Celular', form.cel.value, 1],
-    ['Especialidade', form.esp.value, 2], ['Dia e horário', form.dia.value, 2],
-    ['Pagamento', NOME_PAG[form.pag.value], 3],
-  ];
-  $('#resumo').innerHTML = '';
-  itens.forEach(([t, v, n]) => {
-    const dt = document.createElement('dt'); dt.textContent = t;
-    const dd = document.createElement('dd');
-    const s = document.createElement('span'); s.textContent = v;
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-contorno';
-    b.textContent = `Alterar ${t.toLowerCase()}`; b.addEventListener('click', () => mostrarEtapa(n));
-    dd.append(s, b); $('#resumo').append(dt, dd);
-  });
-  $('#total').textContent = `Você vai pagar ${PRECO[form.pag.value]} no dia da consulta.`;
-}
-
-$('#comecar').addEventListener('click', () => { $('#inicio').hidden = true; form.hidden = false; mostrarEtapa(etapa); });
-$('#voltar').addEventListener('click', () => mostrarEtapa(Math.max(1, etapa - 1)));
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  if (!validar(etapa)) return;
-  if (etapa < 4) return mostrarEtapa(etapa + 1);
-  form.hidden = true; $('#fim').hidden = false;
-  $('#fim-texto').textContent = `${form.esp.value}, ${form.dia.value}, na unidade Centro (Rua A, 100). Você vai pagar ${PRECO[form.pag.value]} no dia. Enviamos a confirmação por SMS.`;
-  try { localStorage.removeItem(CHAVE); } catch (e) {}
-  $('#t-fim').focus();
-});
-$('#copiar').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText($('#protocolo').textContent); status.textContent = 'Número copiado.'; }
-  catch (e) { status.textContent = 'Não foi possível copiar. O número é 48213.'; }
-});
-
-if (restaurar()) $('#retomar').hidden = false;
-</script>
+<script src="js/comum.js"></script>
+<script src="js/agendar.js"></script>
 </body>
 </html>

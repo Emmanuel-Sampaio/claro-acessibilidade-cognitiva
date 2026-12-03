@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gestão de agendamentos · Clínica Exemplo</title>
 <meta name="description" content="Demonstração do projeto CLARO: portal fictício da Clínica Exemplo, versão original.">
-<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/base.css">
-<link rel="stylesheet" href="original.css">
+<link rel="icon" href="../compartilhado/marca.svg" type="image/svg+xml">
+<link rel="preload" href="../compartilhado/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../compartilhado/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../compartilhado/base.css">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body class="v-original">
 <div class="faixa-demo" role="region" aria-label="Sobre esta demonstração">
@@ -78,14 +78,6 @@
 <p class="legal">© 2026 Clínica Exemplo (empresa fictícia). Registro ANS nº 00.000-0 (fictício) · CNPJ 00.000.000/0001-00 · Responsável técnico: Dr. Exemplo, CRM 00000. Central de relacionamento: 0800 000 0000 (seg. a sex., 8h às 17h). Imagens meramente ilustrativas. Condições sujeitas a alteração sem aviso prévio.</p>
 </div>
 </footer>
-
-<script>
-// Excluir apaga na hora, sem confirmação e sem desfazer; o aviso some em 2 segundos
-document.querySelectorAll('.lixeira').forEach((b) => b.addEventListener('click', () => {
-  b.closest('tr').remove();
-  const t = document.getElementById('toast'); t.hidden = false;
-  setTimeout(() => { t.hidden = true; }, 2000);
-}));
-</script>
+<script src="js/consultas.js"></script>
 </body>
 </html>

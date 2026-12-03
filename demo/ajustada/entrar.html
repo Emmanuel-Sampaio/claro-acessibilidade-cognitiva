@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entrar · Clínica Exemplo</title>
 <meta name="description" content="Demonstração do projeto CLARO: portal fictício da Clínica Exemplo, versão ajustada.">
-<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/base.css">
-<link rel="stylesheet" href="ajustada.css">
+<link rel="icon" href="../compartilhado/marca.svg" type="image/svg+xml">
+<link rel="preload" href="../compartilhado/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../compartilhado/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../compartilhado/base.css">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body class="v-ajustada">
 <div class="faixa-demo" role="region" aria-label="Sobre esta demonstração">
@@ -133,30 +133,7 @@
 </div>
 </div>
 </footer>
-
-<script src="comum.js"></script>
-<script>
-const p1 = document.getElementById('passo1'), p2 = document.getElementById('passo2'), st = document.getElementById('status');
-document.getElementById('mostrar').addEventListener('change', (e) => { senha.type = e.target.checked ? 'text' : 'password'; });
-p1.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const n = claroDigitos(cpf.value).length;
-  const ok = [
-    claroErro('cpf-erro', n === 11 ? '' : (n ? `O CPF tem 11 números. Você digitou ${n}.` : 'Digite seu CPF.'), cpf),
-    claroErro('senha-erro', senha.value ? '' : 'Digite sua senha.', senha),
-  ].every(Boolean);
-  if (!ok) { st.textContent = 'Há campos para corrigir. O que você digitou foi mantido.'; return; }
-  p1.hidden = true; p2.hidden = false; st.textContent = ''; document.getElementById('t2').focus();
-});
-document.getElementById('link-email').addEventListener('click', () => { st.textContent = 'Enviamos um link de acesso para o seu e-mail cadastrado. Ele vale por 1 hora.'; });
-document.getElementById('reenviar').addEventListener('click', () => { st.textContent = 'Enviamos um novo código. Ele vale por 10 minutos.'; });
-p2.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const c = claroDigitos(codigo.value);
-  if (!claroErro('codigo-erro', c.length === 6 ? '' : `O código tem 6 números. Você digitou ${c.length}.`, codigo)) return;
-  if (c !== '482913') { claroErro('codigo-erro', 'Esse código não confere. Confira o SMS ou peça outro código.', codigo); return; }
-  location.href = 'index.html';
-});
-</script>
+<script src="js/comum.js"></script>
+<script src="js/entrar.js"></script>
 </body>
 </html>

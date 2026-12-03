@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atendimento · Clínica Exemplo</title>
 <meta name="description" content="Demonstração do projeto CLARO: portal fictício da Clínica Exemplo, versão ajustada.">
-<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/base.css">
-<link rel="stylesheet" href="ajustada.css">
+<link rel="icon" href="../compartilhado/marca.svg" type="image/svg+xml">
+<link rel="preload" href="../compartilhado/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../compartilhado/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../compartilhado/base.css">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body class="v-ajustada">
 <div class="faixa-demo" role="region" aria-label="Sobre esta demonstração">
@@ -86,46 +86,7 @@
 </div>
 </div>
 </footer>
-
-<script src="comum.js"></script>
-<script>
-// Respostas literais: o que fazer e onde clicar, sem emoji no lugar de palavras
-const RESPOSTAS = {
-  remarcar: 'Para remarcar, abra Minhas consultas, cancele a consulta atual e marque outra. Cancelar com 1 dia de antecedência não tem custo.',
-  resultado: 'Abra Resultados de exames. No topo há um resumo em linguagem simples. Se a dúvida continuar, posso chamar uma pessoa da equipe.',
-  boleto: 'Abra Pagamentos. Lá aparece quanto você deve, até quando, e o botão para gerar o boleto.',
-};
-const PALAVRAS = { remarcar: /remarc|mudar.*(dia|hor|data)|trocar.*(dia|hor|data)/i, resultado: /resultad|exame|laudo/i, boleto: /boleto|pagar|pagamento|parcel/i };
-const conversa = document.getElementById('conversa');
-let semEntender = 0, comPessoa = false;
-
-function falar(quem, texto) {
-  const p = document.createElement('p');
-  p.className = 'balao ' + quem;
-  p.textContent = (quem === 'pessoa' ? 'Você: ' : quem === 'humano' ? 'Equipe: ' : 'Assistente: ') + texto;
-  conversa.append(p);
-}
-function chamarPessoa() {
-  if (comPessoa) return;
-  comPessoa = true;
-  falar('robo', 'Vou passar sua conversa para uma pessoa da equipe. Ela responde por aqui, por escrito, em até 1 hora. Você pode fechar a página: avisamos por SMS quando houver resposta.');
-}
-// Depois de 2 mensagens sem entender, a própria conversa passa para uma pessoa
-function responder(texto) {
-  if (comPessoa) { falar('humano', 'Recebemos sua mensagem e respondemos em até 1 hora.'); return; }
-  const assunto = Object.keys(PALAVRAS).find((k) => PALAVRAS[k].test(texto));
-  if (assunto) { semEntender = 0; falar('robo', RESPOSTAS[assunto]); return; }
-  semEntender += 1;
-  if (semEntender >= 2) chamarPessoa();
-  else falar('robo', 'Não entendi. Escolha um dos assuntos acima ou escreva de outro jeito.');
-}
-document.querySelectorAll('[data-assunto]').forEach((b) => b.addEventListener('click', () => { falar('pessoa', b.textContent.trim()); falar('robo', RESPOSTAS[b.dataset.assunto]); }));
-document.getElementById('pessoa').addEventListener('click', chamarPessoa);
-document.getElementById('form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const t = texto.value.trim(); if (!t) return;
-  falar('pessoa', t); texto.value = ''; responder(t);
-});
-</script>
+<script src="js/comum.js"></script>
+<script src="js/atendimento.js"></script>
 </body>
 </html>

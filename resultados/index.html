@@ -24,7 +24,7 @@
         
       
       
-      <link rel="icon" href="../assets/favicon.svg">
+      <link rel="icon" href="../arquivos/favicon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
@@ -55,7 +55,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/claro.css">
+      <link rel="stylesheet" href="../tema/claro.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1554,7 +1554,7 @@
 
 
   
-    <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/edit/main/docs/resultados.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/edit/main/documentacao/resultados.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -1622,10 +1622,10 @@
 <ol>
 <li><strong>Dados de acessibilidade por página</strong>, de três ferramentas automáticas que o autor não controla: <strong>axe-core 4</strong> (Deque), <strong>HTML_CodeSniffer 2.5</strong> (Squiz, padrão WCAG2AA) e a nota de acessibilidade do <strong>Lighthouse 12</strong> (Google), todas com os critérios A e AA da WCAG.</li>
 <li><strong>34 testes por tarefa.</strong> Um script com navegador automatizado (Playwright) faz cada tarefa como uma pessoa faria e registra o que acontece — inclusive esperando 70 segundos ou 3 minutos, com o relógio do navegador controlado.</li>
-<li><strong>Checklist de 30 itens e rubrica</strong>, aplicados ao portal inteiro, com justificativa item a item (<a href="../assets/avaliacao-demo-checklist.csv">planilha da pontuação</a>).</li>
+<li><strong>Checklist de 30 itens e rubrica</strong>, aplicados ao portal inteiro, com justificativa item a item (<a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/blob/main/avaliacao/resultados/checklist-pontuacao.csv">planilha da pontuação</a>).</li>
 <li><strong>Cobertura por dificuldade</strong>: para cada perfil, quantos dos seus itens prioritários do checklist foram atendidos.</li>
 </ol>
-<p>Os scripts estão no repositório (<code>avaliacao/medir.py</code> e <code>avaliacao/resumir.py</code>). Os números brutos estão em <a href="../assets/avaliacao-demo-medidas.json">avaliacao-demo-medidas.json</a> e os dados por página em <a href="../assets/avaliacao-demo-paginas.csv">avaliacao-demo-paginas.csv</a>.</p>
+<p>Tudo o que é preciso para refazer a avaliação está na pasta <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/tree/main/avaliacao"><code>avaliacao/</code></a> do repositório: os scripts, as instruções e os resultados — <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/blob/main/avaliacao/resultados/medidas.json">medidas brutas (JSON)</a> e <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/blob/main/avaliacao/resultados/dados-por-pagina.csv">dados por página (CSV)</a>. O código das duas versões do portal está na pasta <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/tree/main/demonstracao"><code>demonstracao/</code></a>.</p>
 <h2 id="dados-de-acessibilidade-por-pagina">Dados de acessibilidade por página<a class="headerlink" href="#dados-de-acessibilidade-por-pagina" title="Link para esta seção">&para;</a></h2>
 <p>Cada célula mostra <strong>versão original → versão ajustada</strong>.</p>
 <table>
@@ -2191,7 +2191,7 @@
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../javascripts/tabelas.js"></script>
+        <script src="../tema/tabelas.js"></script>
       
     
   </body>

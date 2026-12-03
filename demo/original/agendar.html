@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agendamento eletivo · Clínica Exemplo</title>
 <meta name="description" content="Demonstração do projeto CLARO: portal fictício da Clínica Exemplo, versão original.">
-<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/base.css">
-<link rel="stylesheet" href="original.css">
+<link rel="icon" href="../compartilhado/marca.svg" type="image/svg+xml">
+<link rel="preload" href="../compartilhado/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../compartilhado/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../compartilhado/base.css">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body class="v-original">
 <div class="faixa-demo" role="region" aria-label="Sobre esta demonstração">
@@ -104,35 +104,6 @@
 <p class="legal">© 2026 Clínica Exemplo (empresa fictícia). Registro ANS nº 00.000-0 (fictício) · CNPJ 00.000.000/0001-00 · Responsável técnico: Dr. Exemplo, CRM 00000. Central de relacionamento: 0800 000 0000 (seg. a sex., 8h às 17h). Imagens meramente ilustrativas. Condições sujeitas a alteração sem aviso prévio.</p>
 </div>
 </footer>
-
-<script>
-// Sessão de 3 minutos: quando acaba, apaga o formulário sem aviso
-let resta = 180;
-const relogio = setInterval(() => {
-  resta--;
-  const m = String(Math.floor(resta / 60)).padStart(2, '0'), s = String(resta % 60).padStart(2, '0');
-  document.getElementById('timer').textContent = `Sessão expira em ${m}:${s}`;
-  if (resta <= 0) { document.getElementById('form').reset(); resta = 180; }
-}, 1000);
-
-document.getElementById('form').addEventListener('submit', (e) => {
-  e.preventDefault();
-  let ok = true;
-  document.querySelectorAll('#form input, #form select').forEach((c) => c.classList.remove('invalido'));
-  ['nome', 'cpf', 'nasc', 'tel', 'email', 'email2', 'esp', 'unidade', 'data', 'hora', 'conv', 'cart', 'cep', 'end', 'cid', 'captcha'].forEach((id) => {
-    const c = document.getElementById(id); if (!c.value.trim()) { c.classList.add('invalido'); ok = false; }
-  });
-  if (!/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(cpf.value)) { cpf.classList.add('invalido'); ok = false; }
-  if (email.value !== email2.value) { email2.classList.add('invalido'); ok = false; }
-  if (captcha.value.trim() !== '12') { captcha.classList.add('invalido'); ok = false; }
-  // Erro genérico, sem dizer qual campo nem como corrigir
-  if (!ok) { document.getElementById('erro-geral').textContent = 'Erro 422: dados inválidos.'; return; }
-  document.getElementById('erro-geral').textContent = '';
-  const msg = document.getElementById('sucesso');
-  msg.textContent = 'Solicitação registrada. Protocolo 48213-AG. Redirecionando...';
-  // A confirmação some em 3 segundos e o formulário é limpo
-  setTimeout(() => { msg.textContent = ''; document.getElementById('form').reset(); }, 3000);
-});
-</script>
+<script src="js/agendar.js"></script>
 </body>
 </html>

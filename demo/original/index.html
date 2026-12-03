@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clínica Exemplo · Portal do Beneficiário</title>
 <meta name="description" content="Demonstração do projeto CLARO: portal fictício da Clínica Exemplo, versão original.">
-<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/base.css">
-<link rel="stylesheet" href="original.css">
+<link rel="icon" href="../compartilhado/marca.svg" type="image/svg+xml">
+<link rel="preload" href="../compartilhado/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../compartilhado/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../compartilhado/base.css">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body class="v-original">
 <div class="faixa-demo" role="region" aria-label="Sobre esta demonstração">
@@ -225,24 +225,6 @@
 </div>
 </div>
 </div>
-
-<script>
-// Barra promocional: troca de texto a cada 3 segundos, sem botão de pausa
-const frases = ['Vacina da gripe 2026 já disponível nas unidades participantes*', 'Novo app! Baixe agora e ganhe benefícios exclusivos', 'Check-up completo com 20% OFF — só este mês'];
-let f = 0;
-setInterval(() => { f = (f + 1) % frases.length; document.getElementById('promo').textContent = frases[f]; }, 3000);
-
-// Carrossel: avança sozinho a cada 4 segundos
-const slides = [...document.querySelectorAll('.slide')], pontos = [...document.querySelectorAll('.pontos button')];
-let s = 0;
-function mostrar(n) { s = n; slides.forEach((el, i) => el.classList.toggle('ativo', i === n)); pontos.forEach((b, i) => b.classList.toggle('ativo', i === n)); }
-pontos.forEach((b, i) => b.addEventListener('click', () => mostrar(i)));
-setInterval(() => mostrar((s + 1) % slides.length), 4000);
-
-// Pop-up depois de 5 segundos
-setTimeout(() => { document.getElementById('popup').hidden = false; }, 5000);
-document.querySelector('#popup .fechar').addEventListener('click', () => { document.getElementById('popup').hidden = true; });
-document.getElementById('aceitar').addEventListener('click', () => { document.getElementById('cookie').hidden = true; });
-</script>
+<script src="js/index.js"></script>
 </body>
 </html>

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pagamentos · Clínica Exemplo</title>
 <meta name="description" content="Demonstração do projeto CLARO: portal fictício da Clínica Exemplo, versão ajustada.">
-<link rel="icon" href="../assets/marca.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/base.css">
-<link rel="stylesheet" href="ajustada.css">
+<link rel="icon" href="../compartilhado/marca.svg" type="image/svg+xml">
+<link rel="preload" href="../compartilhado/fontes/figtree-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../compartilhado/fontes/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../compartilhado/base.css">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body class="v-ajustada">
 <div class="faixa-demo" role="region" aria-label="Sobre esta demonstração">
@@ -93,36 +93,7 @@
 </div>
 </div>
 </footer>
-
-<script src="comum.js"></script>
-<script>
-// Valores em centavos: o total e a diferença são calculados, não digitados
-const AVISTA = 15000, PARCELA = 1490, N = 12;
-const total = PARCELA * N, diferenca = total - AVISTA;
-document.getElementById('texto-parcelas').textContent =
-  `Total: ${claroReal.format(total / 100)}. São ${claroReal.format(diferenca / 100)} a mais do que à vista.`;
-document.getElementById('prazo').textContent = claroPrazo('2026-12-15');
-
-const form = document.getElementById('form');
-form.addEventListener('change', () => {
-  const f = form.forma.value;
-  document.getElementById('gerar').textContent = f === '12x' ? `Gerar 12 boletos de ${claroReal.format(PARCELA / 100)}` : `Gerar boleto de ${claroReal.format(AVISTA / 100)}`;
-});
-form.addEventListener('submit', (e) => {
-  e.preventDefault();
-  if (!claroErro('forma-erro', form.forma.value ? '' : 'Escolha à vista ou parcelado.')) return;
-  const vista = form.forma.value === 'vista';
-  document.getElementById('boleto-texto').textContent = vista
-    ? `Valor: R$ 150,00. Pague até ${claroPrazo('2026-12-15')}.`
-    : `Primeira parcela: R$ 14,90, até ${claroPrazo('2026-12-15')}. As outras 11 vencem no dia 15 de cada mês. Total: ${claroReal.format(total / 100)}.`;
-  document.getElementById('boleto').hidden = false;
-  document.getElementById('t-boleto').focus();
-});
-document.getElementById('copiar').addEventListener('click', async () => {
-  const st = document.getElementById('status');
-  try { await navigator.clipboard.writeText(document.getElementById('codigo').textContent); st.textContent = 'Código copiado.'; }
-  catch (err) { st.textContent = 'Não foi possível copiar. Selecione o código e copie manualmente.'; }
-});
-</script>
+<script src="js/comum.js"></script>
+<script src="js/pagamento.js"></script>
 </body>
 </html>

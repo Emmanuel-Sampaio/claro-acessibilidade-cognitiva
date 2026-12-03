@@ -22,7 +22,7 @@
         
       
       
-      <link rel="icon" href="../assets/favicon.svg">
+      <link rel="icon" href="../arquivos/favicon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
@@ -53,7 +53,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/claro.css">
+      <link rel="stylesheet" href="../tema/claro.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -1326,6 +1326,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#101-2026-12-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.0.1] — 2026-12-03
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.0.1] — 2026-12-03">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mudado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mudado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#100-2026-12-03" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1544,6 +1572,34 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#101-2026-12-03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        [1.0.1] — 2026-12-03
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[1.0.1] — 2026-12-03">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mudado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mudado
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#100-2026-12-03" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1744,7 +1800,7 @@
 
 
   
-    <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/edit/main/docs/changelog.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
+    <a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/edit/main/documentacao/changelog.md" title="Editar esta página" class="md-content__button md-icon" rel="edit">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
     </a>
@@ -1754,13 +1810,24 @@
 
 <h1 id="changelog">Changelog<a class="headerlink" href="#changelog" title="Link para esta seção">&para;</a></h1>
 <p>Todas as mudanças relevantes do CLARO ficam registradas aqui. O formato segue o <a href="https://keepachangelog.com/pt-BR/1.1.0/">Keep a Changelog</a> e as versões seguem o <a href="https://semver.org/lang/pt-BR/">Versionamento Semântico</a>.</p>
+<h2 id="101-2026-12-03">[1.0.1] — 2026-12-03<a class="headerlink" href="#101-2026-12-03" title="Link para esta seção">&para;</a></h2>
+<p>Reorganização do repositório. O site e os resultados não mudaram.</p>
+<h3 id="mudado">Mudado<a class="headerlink" href="#mudado" title="Link para esta seção">&para;</a></h3>
+<ul>
+<li>Pastas com nomes que dizem o que contêm: <code>documentacao/</code> (texto do site), <code>demonstracao/</code> (código do portal), <code>avaliacao/</code> (scripts e resultados), <code>relatorios/</code> (entregas, uma pasta por entrega) e <code>ferramentas/</code>.</li>
+<li>Portal de demonstração: a lógica de cada página saiu de dentro do HTML para um arquivo próprio em <code>js/</code>; os pedaços repetidos (cabeçalho, rodapé, faixa, ilustração) foram para <code>demonstracao/modelos/</code>.</li>
+<li>As páginas montadas da demonstração não ficam mais no repositório: o GitHub Actions roda <code>demonstracao/gerar.py</code> antes de publicar.</li>
+<li><code>avaliacao/medir.py</code> roda com um comando só (sobe o próprio servidor e acha as ferramentas sozinho); dependências em <code>avaliacao/requirements.txt</code> e <code>avaliacao/package.json</code>.</li>
+<li>CAPTCHA da versão original: o botão de recarregar gera outra imagem.</li>
+<li><code>README.md</code> em cada pasta principal.</li>
+</ul>
 <h2 id="100-2026-12-03"><a href="https://github.com/Emmanuel-Sampaio/claro-acessibilidade-cognitiva/releases/tag/v1.0.0">1.0.0</a> — 2026-12-03<a class="headerlink" href="#100-2026-12-03" title="Link para esta seção">&para;</a></h2>
 <p>Entrega final da disciplina.</p>
 <h3 id="adicionado">Adicionado<a class="headerlink" href="#adicionado" title="Link para esta seção">&para;</a></h3>
 <ul>
 <li><strong>Avaliação analítica</strong>: portal fictício da Clínica Exemplo, com 7 páginas e 7 tarefas (achar o que fazer, entrar, marcar consulta, cancelar, ver exame, pagar e atendimento), em duas versões — uma com barreiras comuns e outra ajustada pelo CLARO. As duas versões têm a mesma marca e o mesmo visual, com fontes e ícones próprios. Medido com três ferramentas automáticas por página (axe-core, HTML_CodeSniffer e Lighthouse: nota média 94 na original e 100 na ajustada), 34 testes por tarefa (0 de 34 na original, 34 de 34 na ajustada), o checklist (1 de 30 contra 29 de 30) e cobertura por dificuldade. As ferramentas só encontraram problemas técnicos na versão original (contraste, nome acessível e alvo pequeno), nenhuma barreira cognitiva.</li>
 <li>Páginas <strong>Resultados da avaliação</strong> e <strong>Conclusão</strong>.</li>
-<li><strong>Demonstração</strong> navegável das duas versões do portal (gerada por <code>demo-fonte/gerar.py</code>), planilha com a pontuação item a item, dados de acessibilidade por página e scripts de medição.</li>
+<li><strong>Demonstração</strong> navegável das duas versões do portal (código em <code>demonstracao/</code>), planilha com a pontuação item a item, dados de acessibilidade por página e scripts de medição.</li>
 <li><strong>Kit de avaliação completo</strong>: roteiro de auditoria, roteiro do teste com pessoas, triagem por dificuldade e termo de consentimento em linguagem simples.</li>
 </ul>
 <h3 id="alterado">Alterado<a class="headerlink" href="#alterado" title="Link para esta seção">&para;</a></h3>
@@ -1932,7 +1999,7 @@
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
-        <script src="../javascripts/tabelas.js"></script>
+        <script src="../tema/tabelas.js"></script>
       
     
   </body>
